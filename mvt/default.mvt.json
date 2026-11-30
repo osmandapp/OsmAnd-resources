@@ -3678,20 +3678,6 @@
       "paint": {"line-color": "rgba(89, 89, 89, 1)", "line-width": 1.5}
     },
     {
-      "id": "railway-abandoned",
-      "type": "line",
-      "source": "osm",
-      "source-layer": "osmand",
-      "minzoom": 17,
-      "filter": ["all", ["in", ["get", "railway"], ["literal", ["abandoned", "disused"]]], ["!", ["has", "tunnel"]], ["!", ["has", "bridge"]]],
-      "layout": {"visibility": "visible", "line-cap": "butt", "line-join": "round"},
-      "paint": {
-        "line-color": "#91908E",
-        "line-width": 1,
-        "line-dasharray": [4, 2]
-      }
-    },
-    {
       "id": "railway-preserved",
       "type": "line",
       "source": "osm",
@@ -4558,7 +4544,7 @@
         [
           "in",
           ["get", "railway"],
-          ["literal", ["rail", "tram", "narrow_gauge"]]
+          ["literal", ["rail", "light_rail", "tram", "narrow_gauge"]]
         ],
         ["==", ["get", "bridge"], "yes"],
         ["!=", ["get", "construction"], "yes"],
@@ -4581,7 +4567,7 @@
         [
           "in",
           ["get", "railway"],
-          ["literal", ["rail", "tram", "narrow_gauge"]]
+          ["literal", ["rail", "light_rail", "tram", "narrow_gauge"]]
         ],
         ["==", ["get", "bridge"], "yes"],
         ["!=", ["get", "construction"], "yes"],
@@ -4604,7 +4590,7 @@
         [
           "in",
           ["get", "railway"],
-          ["literal", ["rail", "tram", "narrow_gauge"]]
+          ["literal", ["rail", "light_rail", "tram", "narrow_gauge"]]
         ],
         ["==", ["get", "bridge"], "yes"],
         ["!=", ["get", "construction"], "yes"],
@@ -4673,6 +4659,72 @@
         "line-color": "rgba(157, 157, 157, 1)",
         "line-width": 1.5,
         "line-dasharray": [6, 3]
+      }
+    },
+    {
+      "id": "railway-abandoned-bridge-casing",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["in", ["get", "railway"], ["literal", ["abandoned", "disused"]]], ["==", ["get", "bridge"], "yes"]],
+      "layout": {"visibility": "visible", "line-cap": "butt", "line-join": "round"},
+      "paint": {
+        "line-color": "#000000",
+        "line-width": 3.5
+      }
+    },
+    {
+      "id": "railway-abandoned-bridge-underlay",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["in", ["get", "railway"], ["literal", ["abandoned", "disused"]]], ["==", ["get", "bridge"], "yes"]],
+      "layout": {"visibility": "visible", "line-cap": "butt", "line-join": "round"},
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": 2.5
+      }
+    },
+    {
+      "id": "railway-abandoned-tunnel-casing",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["in", ["get", "railway"], ["literal", ["abandoned", "disused"]]], ["==", ["get", "tunnel"], "yes"]],
+      "layout": {"visibility": "visible", "line-cap": "butt", "line-join": "round"},
+      "paint": {
+        "line-color": "#000000",
+        "line-width": 3.5
+      }
+    },
+    {
+      "id": "railway-abandoned-tunnel-underlay",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["in", ["get", "railway"], ["literal", ["abandoned", "disused"]]], ["==", ["get", "tunnel"], "yes"]],
+      "layout": {"visibility": "visible", "line-cap": "butt", "line-join": "round"},
+      "paint": {
+        "line-color": "#ffffff",
+        "line-width": 2.5
+      }
+    },
+    {
+      "id": "railway-abandoned",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["in", ["get", "railway"], ["literal", ["abandoned", "disused"]]]],
+      "layout": {"visibility": "visible", "line-cap": "butt", "line-join": "round"},
+      "paint": {
+        "line-color": "#91908E",
+        "line-width": ["interpolate", ["linear"], ["zoom"], 17, 1, 19, 2],
+        "line-dasharray": [4, 2]
       }
     },
     {
