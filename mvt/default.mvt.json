@@ -825,6 +825,42 @@
       }
     },
     {
+      "id": "line-tree-row",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 15,
+      "filter": ["all", ["==", ["get", "natural"], "tree_row"]],
+      "layout": {"visibility": "visible", "line-cap": "round"},
+      "paint": {
+        "line-color": "#87cc70",
+        "line-width": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          15,
+          1.3,
+          16,
+          1.7,
+          17,
+          2.2,
+          18,
+          2.8
+        ],
+        "line-dasharray": [
+          "step",
+          ["zoom"],
+          ["literal", [1, 6]],
+          16,
+          ["literal", [1, 8]],
+          17,
+          ["literal", [1, 10]],
+          18,
+          ["literal", [1, 15]]
+        ]
+      }
+    },
+    {
       "id": "line-ridge",
       "type": "line",
       "source": "osm",
@@ -6746,6 +6782,216 @@
       }
     },
     {
+      "id": "poi-barrier",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        [
+          "in",
+          ["get", "barrier"],
+          [
+            "literal",
+            [
+              "yes",
+              "gate",
+              "sliding_gate",
+              "lift_gate",
+              "bollard",
+              "block",
+              "swing_gate",
+              "cycle_barrier",
+              "hampshire_gate",
+              "bump_gate",
+              "bus_trap",
+              "planter",
+              "spikes",
+              "wedge",
+              "sump_buster",
+              "chain",
+              "height_restrictor",
+              "motorcycle_barrier",
+              "turnstile",
+              "full-height_turnstile",
+              "stile",
+              "sally_port",
+              "kissing_gate",
+              "horse_stile",
+              "entrance",
+              "wicket_gate",
+              "coupure",
+              "tyres",
+              "tank_trap",
+              "debris",
+              "bar",
+              "barrier_board",
+              "log",
+              "jersey_barrier"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 17.1, ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "barrier"], "sliding_gate"],
+          "barrier_gate",
+          ["==", ["get", "barrier"], "lift_gate"],
+          "barrier_lift_gate",
+          ["==", ["get", "barrier"], "bollard"],
+          "barrier_bollard",
+          ["==", ["get", "barrier"], "block"],
+          "barrier_block",
+          ["==", ["get", "barrier"], "swing_gate"],
+          "barrier_swing_gate",
+          ["==", ["get", "barrier"], "cycle_barrier"],
+          "barrier_cycle_barrier",
+          ["==", ["get", "barrier"], "hampshire_gate"],
+          "barrier_hampshire_gate",
+          ["==", ["get", "barrier"], "bump_gate"],
+          "barrier_bump_gate",
+          ["==", ["get", "barrier"], "bus_trap"],
+          "barrier_bus_trap",
+          ["==", ["get", "barrier"], "planter"],
+          "barrier_planter",
+          ["==", ["get", "barrier"], "spikes"],
+          "barrier_spikes",
+          ["==", ["get", "barrier"], "wedge"],
+          "barrier_wedge",
+          ["==", ["get", "barrier"], "sump_buster"],
+          "barrier_sump_buster",
+          ["==", ["get", "barrier"], "chain"],
+          "barrier_chain",
+          ["==", ["get", "barrier"], "height_restrictor"],
+          "barrier_height_restrictor",
+          ["==", ["get", "barrier"], "motorcycle_barrier"],
+          "barrier_motorcycle_barrier",
+          ["==", ["get", "barrier"], "turnstile"],
+          "barrier_turnstile",
+          ["==", ["get", "barrier"], "full-height_turnstile"],
+          "barrier_turnstile",
+          ["==", ["get", "barrier"], "stile"],
+          "barrier_stile",
+          ["==", ["get", "barrier"], "sally_port"],
+          "barrier_sally_port",
+          ["==", ["get", "barrier"], "kissing_gate"],
+          "barrier_kissing_gate",
+          ["==", ["get", "barrier"], "horse_stile"],
+          "barrier_colored_horse_stile",
+          ["==", ["get", "barrier"], "entrance"],
+          "barrier_entrance",
+          ["==", ["get", "barrier"], "wicket_gate"],
+          "barrier_entrance",
+          ["==", ["get", "barrier"], "coupure"],
+          "barrier_coupure",
+          ["==", ["get", "barrier"], "tyres"],
+          "barrier_tyres",
+          ["==", ["get", "barrier"], "tank_trap"],
+          "barrier_tank_trap",
+          ["==", ["get", "barrier"], "debris"],
+          "barrier_colored_debris",
+          ["==", ["get", "barrier"], "bar"],
+          "barrier_bar",
+          ["==", ["get", "barrier"], "barrier_board"],
+          "barrier_barrier_board",
+          ["==", ["get", "barrier"], "log"],
+          "barrier_colored_log",
+          ["==", ["get", "barrier"], "jersey_barrier"],
+          "barrier_colored_jersey_barrier",
+          "barrier_gate"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#f1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-barrier-control",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 15,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["in", ["get", "barrier"], ["literal", ["border_control", "toll_booth"]]]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 17.1, ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "barrier"], "toll_booth"],
+          "toll_booth",
+          "barrier_border_control"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#f1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-barrier-detail",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["==", ["get", "barrier"], "cattle_grid"]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 17.1, ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": "barrier_cattle_grid",
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#f1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
       "id": "poi-highway-services",
       "type": "symbol",
       "source": "osm",
@@ -8529,6 +8775,213 @@
       }
     },
     {
+      "id": "poi-natural",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 15,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["in", ["get", "natural"], ["literal", ["cave_entrance", "fumarole", "sinkhole"]]]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 15.1, ["get", "name"]],
+        "text-font": ["Noto Sans Italic"],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [0, 0.7],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "natural"], "cave_entrance"],
+          "natural_cave_entrance",
+          ["==", ["get", "natural"], "fumarole"],
+          "fumarole",
+          ["==", ["get", "natural"], "sinkhole"],
+          "natural_sinkhole",
+          "natural_cave_entrance"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": [
+          "case",
+          ["==", ["get", "natural"], "fumarole"],
+          "#4e0d0d",
+          ["==", ["get", "natural"], "sinkhole"],
+          "#4e0d0d",
+          "#654321"
+        ],
+        "text-halo-color": "#aaf1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-natural-detail",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 15,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["in", ["get", "natural"], ["literal", ["hot_spring", "geyser", "blowhole", "arch"]]]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 15.1, ["get", "name"]],
+        "text-font": ["Noto Sans Italic"],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [0, 0.7],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "natural"], "hot_spring"],
+          "natural_hot_spring",
+          ["==", ["get", "natural"], "geyser"],
+          "natural_geyser",
+          ["==", ["get", "natural"], "blowhole"],
+          "natural_blowhole",
+          ["==", ["get", "natural"], "arch"],
+          "arch",
+          "natural_hot_spring"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#654321",
+        "text-halo-color": "#aaf1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-natural-stone",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["in", ["get", "natural"], ["literal", ["stone", "rock"]]]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 15.1, ["get", "name"]],
+        "text-font": ["Noto Sans Italic"],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [0, 0.7],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": "natural_stone",
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#f1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-natural-minor",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 18,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["==", ["get", "natural"], "tree"]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 15.1, ["get", "name"]],
+        "text-font": ["Noto Sans Italic"],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [0, 0.7],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "leaf_type"], "needleleaved"],
+          "natural_tree_needleleaved",
+          ["==", ["get", "leaf_type"], "leafless"],
+          "natural_tree_leafless",
+          ["==", ["get", "tree:type"], "palm"],
+          "natural_tree_palm",
+          "natural_tree_broadleaved"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#388738",
+        "text-halo-color": "#ccffffff",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-natural-minor-detail",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["in", ["get", "natural"], ["literal", ["shrub", "anthill", "termite_mound", "birds_nest"]]]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 15.1, ["get", "name"]],
+        "text-font": ["Noto Sans Italic"],
+        "text-size": 11,
+        "text-anchor": "top",
+        "text-offset": [0, 0.7],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "natural"], "shrub"],
+          "shrub_dot",
+          ["==", ["get", "natural"], "anthill"],
+          "anthill",
+          ["==", ["get", "natural"], "termite_mound"],
+          "termite_mound",
+          ["==", ["get", "natural"], "birds_nest"],
+          "birds_nest",
+          "shrub_dot"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#388738",
+        "text-halo-color": "#ccffffff",
+        "text-halo-width": 1
+      }
+    },
+    {
       "id": "building-housenumbers",
       "type": "symbol",
       "source": "osm",
@@ -9238,6 +9691,246 @@
         "text-color": "rgba(74, 138, 255, 1)",
         "text-halo-color": "rgba(239, 239, 239, 1)",
         "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "poi-man-made",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 16,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        [
+          "in",
+          ["get", "man_made"],
+          [
+            "literal",
+            [
+              "tower",
+              "mast",
+              "monitoring_station",
+              "survey_point",
+              "water_tower",
+              "windmill",
+              "watermill",
+              "petroleum_well",
+              "adit",
+              "cairn",
+              "cross",
+              "kiln",
+              "mineshaft",
+              "observatory",
+              "telescope",
+              "flare"
+            ]
+          ]
+        ]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 16.1, ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["all", ["==", ["get", "man_made"], "tower"], ["==", ["get", "tower:type"], "communication"]],
+          "communication_tower",
+          ["all", ["==", ["get", "man_made"], "tower"], ["==", ["get", "tower:type"], "cooling"]],
+          "cooling_tower",
+          ["all", ["==", ["get", "man_made"], "tower"], ["==", ["get", "tower:type"], "bell_tower"]],
+          "bell_tower",
+          ["all", ["==", ["get", "man_made"], "tower"], ["==", ["get", "tower:type"], "lighting"]],
+          "lighting_tower",
+          ["all", ["==", ["get", "man_made"], "tower"], ["==", ["get", "tower:type"], "observation"]],
+          "observation_tower",
+          ["==", ["get", "man_made"], "tower"],
+          "man_made_tower",
+          ["==", ["get", "man_made"], "mast"],
+          "man_made_mast",
+          ["==", ["get", "man_made"], "monitoring_station"],
+          "radar",
+          ["==", ["get", "man_made"], "survey_point"],
+          "man_made_survey_point",
+          ["==", ["get", "man_made"], "water_tower"],
+          "man_made_water_tower",
+          ["==", ["get", "man_made"], "windmill"],
+          "man_made_windmill",
+          ["==", ["get", "man_made"], "watermill"],
+          "watermill",
+          ["==", ["get", "man_made"], "petroleum_well"],
+          "man_made_petroleum_well",
+          ["==", ["get", "man_made"], "adit"],
+          "man_made_adit",
+          ["==", ["get", "man_made"], "cairn"],
+          "cairn",
+          ["==", ["get", "man_made"], "cross"],
+          "cross",
+          ["==", ["get", "man_made"], "kiln"],
+          "kiln",
+          ["==", ["get", "man_made"], "mineshaft"],
+          "man_made_mineshaft",
+          ["all", ["==", ["get", "man_made"], "observatory"], ["==", ["get", "observatory:type"], "astronomical"]],
+          "astronomical_observatory",
+          ["==", ["get", "man_made"], "observatory"],
+          "man_made_observatory",
+          ["all", ["==", ["get", "man_made"], "telescope"], ["==", ["get", "telescope:type"], "optical"]],
+          "telescope_type_optical",
+          ["==", ["get", "man_made"], "telescope"],
+          "telescope",
+          ["==", ["get", "man_made"], "flare"],
+          "flare",
+          "man_made_tower"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#f1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-man-made-detail",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        [
+          "in",
+          ["get", "man_made"],
+          ["literal", ["chimney", "beehive", "antenna", "satellite_dish", "cellar_entrance", "pumping_station"]]
+        ]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 15.1, ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "man_made"], "chimney"],
+          "man_made_chimney",
+          ["==", ["get", "man_made"], "beehive"],
+          "beehive",
+          ["==", ["get", "man_made"], "antenna"],
+          "man_made_antenna",
+          ["==", ["get", "man_made"], "satellite_dish"],
+          "satellite_dish",
+          ["==", ["get", "man_made"], "cellar_entrance"],
+          "cellar_entrance",
+          ["==", ["get", "man_made"], "pumping_station"],
+          "pumping_station",
+          "man_made_tower"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#f1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-man-made-minor",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        [
+          "in",
+          ["get", "man_made"],
+          ["literal", ["water_tap", "water_works"]]
+        ]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 15.1, ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "man_made"], "water_works"],
+          "water_works",
+          ["==", ["get", "man_made"], "water_tap"],
+          "water_tap",
+          "water_tap"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#f1eae4",
+        "text-halo-width": 1
+      }
+    },
+    {
+      "id": "poi-man-made-minor-detail",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 18,
+      "filter": [
+        "all",
+        ["==", ["geometry-type"], "Point"],
+        ["in", ["get", "man_made"], ["literal", ["street_cabinet", "crane", "ventilation_shaft"]]]
+      ],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "text-field": ["step", ["zoom"], "", 15.1, ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible",
+        "icon-image": [
+          "case",
+          ["==", ["get", "man_made"], "street_cabinet"],
+          "street_cabinet",
+          ["==", ["get", "man_made"], "crane"],
+          "crane",
+          ["==", ["get", "man_made"], "ventilation_shaft"],
+          "ventilation_shaft",
+          "street_cabinet"
+        ],
+        "icon-padding": [10, 10, 10, 10]
+      },
+      "paint": {
+        "text-color": "#444444",
+        "text-halo-color": "#f1eae4",
+        "text-halo-width": 1
       }
     },
     {
