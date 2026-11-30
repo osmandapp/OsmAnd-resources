@@ -74,6 +74,16 @@
       "paint": {"fill-color": "#d8d0c8", "fill-pattern": "bare_rock"}
     },
     {
+      "id": "area-stone",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["==", ["get", "natural"], "stone"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#ABABAB"}
+    },
+    {
       "id": "area-scree",
       "type": "fill",
       "source": "osm",
@@ -171,6 +181,16 @@
       "paint": {"fill-pattern": "quarry3"}
     },
     {
+      "id": "area-landfill",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "landuse"], "landfill"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#d9d5d2"}
+    },
+    {
       "id": "area-allotments",
       "type": "fill",
       "source": "osm",
@@ -183,7 +203,7 @@
       "type": "fill",
       "source": "osm",
       "source-layer": "osmand",
-      "filter": ["all", ["==", ["get", "landuse"], "farmland"]],
+      "filter": ["in", ["get", "landuse"], ["literal", ["farm", "farmland"]]],
       "paint": {"fill-color": "#e8e4b0"}
     },
     {
@@ -203,6 +223,23 @@
       "minzoom": 12,
       "filter": ["all", ["==", ["get", "landuse"], "industrial"]],
       "paint": {"fill-color": "rgba(228, 224, 219, 1)"}
+    },
+    {
+      "id": "area-port",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 12,
+      "filter": [
+        "all",
+        ["==", ["get", "landuse"], "industrial"],
+        ["==", ["get", "industrial"], "port"]
+      ],
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "fill-color": "rgba(217, 213, 210, 0.27)",
+        "fill-outline-color": "#AAAAAA"
+      }
     },
     {
       "id": "area-residential",
@@ -290,6 +327,30 @@
       }
     },
     {
+      "id": "area-education",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 16,
+      "filter": [
+        "any",
+        ["==", ["get", "landuse"], "education"],
+        ["in", ["get", "amenity"], ["literal", ["kindergarten", "school", "prep_school", "training", "music_school", "college", "university", "childcare", "driver_training", "research_institute"]]]
+      ],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#e5dfda"}
+    },
+    {
+      "id": "area-religious",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 14,
+      "filter": ["all", ["==", ["get", "landuse"], "religious"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "rgba(255, 167, 0, 0.24)"}
+    },
+    {
       "id": "area-meadow",
       "type": "fill",
       "source": "osm",
@@ -369,6 +430,16 @@
       "paint": {"fill-color": "#cfeca8"}
     },
     {
+      "id": "area-orchard",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["in", ["get", "landuse"], ["literal", ["orchard", "vineyard"]]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#87cc70"}
+    },
+    {
       "id": "area-water",
       "type": "fill",
       "source": "osm",
@@ -384,6 +455,26 @@
       "layout": {"visibility": "visible"},
       "paint": {"fill-color": "#80c0ff"},
       "note": "https://www.openstreetmap.org/relation/6200028 (place natural=water after landuse=residential)"
+    },
+    {
+      "id": "area-salt_pond",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 12,
+      "filter": ["all", ["==", ["get", "landuse"], "salt_pond"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#5cc3e5"}
+    },
+    {
+      "id": "area-salt_pond-pattern",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 14,
+      "filter": ["all", ["==", ["get", "landuse"], "salt_pond"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-pattern": "wetland_saltern"}
     },
     {
       "id": "area-reef",
@@ -467,6 +558,66 @@
       "paint": {"fill-color": "#c0e5a1"}
     },
     {
+      "id": "area-logging",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "landuse"], "logging"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#d9e0c3"}
+    },
+    {
+      "id": "area-plant_nursery",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "landuse"], "plant_nursery"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "rgba(246, 227, 207, 0.94)"}
+    },
+    {
+      "id": "area-plant_nursery-pattern",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "landuse"], "plant_nursery"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-pattern": "plant_nursery_small"}
+    },
+    {
+      "id": "area-greenhouse_horticulture",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "landuse"], "greenhouse_horticulture"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-color": "#f6e3cf"}
+    },
+    {
+      "id": "area-greenhouse_horticulture-pattern",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "landuse"], "greenhouse_horticulture"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-pattern": "greenhouse_horticulture"}
+    },
+    {
+      "id": "area-aquaculture",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "landuse"], "aquaculture"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-pattern": "aquaculture"}
+    },
+    {
       "id": "area-cemetery",
       "type": "fill",
       "source": "osm",
@@ -536,6 +687,34 @@
       "filter": ["all", ["==", ["get", "leisure"], "golf_course"]],
       "layout": {"visibility": "visible"},
       "paint": {"fill-color": "#DEF6C0", "fill-outline-color": "#BBE2AE"}
+    },
+    {
+      "id": "area-golf-rough",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 16,
+      "filter": ["all", ["==", ["get", "golf"], "rough"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-pattern": "golf_rough"}
+    },
+    {
+      "id": "area-golf",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 16,
+      "filter": ["in", ["get", "golf"], ["literal", ["green", "fairway", "tee", "bunker"]]],
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "fill-color": [
+          "match",
+          ["get", "golf"],
+          "green", "#89E0BE",
+          "bunker", "#F5E9C6",
+          "#BEE599"
+        ]
+      }
     },
     {
       "id": "area-pitch",
@@ -1048,6 +1227,63 @@
       }
     },
     {
+      "id": "line-construction",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["==", ["get", "landuse"], "construction"]],
+      "layout": {
+        "visibility": "visible",
+        "line-cap": "butt",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#666666",
+        "line-width": 0.5,
+        "line-dasharray": [8, 4]
+      }
+    },
+    {
+      "id": "line-golf-hole",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["==", ["get", "golf"], "hole"]],
+      "layout": {
+        "visibility": "visible",
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#999999",
+        "line-width": 1
+      }
+    },
+    {
+      "id": "label-golf-hole",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["==", ["get", "golf"], "hole"], ["has", "ref"]],
+      "layout": {
+        "symbol-placement": "line",
+        "text-field": ["get", "ref"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10,
+        "text-rotation-alignment": "map",
+        "text-pitch-alignment": "viewport",
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "#333333",
+        "text-halo-color": "rgba(255, 255, 255, 0.8)",
+        "text-halo-width": 1.2
+      }
+    },
+    {
       "id": "line-ridge",
       "type": "line",
       "source": "osm",
@@ -1327,11 +1563,50 @@
       "source": "osm",
       "source-layer": "osmand",
       "minzoom": 13,
-      "filter": ["all", ["==", "area:highway", "pedestrian"]],
+      "filter": ["in", ["get", "area:highway"], ["literal", ["pedestrian", "footway", "steps"]]],
       "layout": {"visibility": "visible"},
       "paint": {
         "fill-color": "#F7F3EF",
         "fill-outline-color": "rgba(201, 201, 201, 1)"
+      }
+    },
+    {
+      "id": "area-highway-main",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["in", ["get", "area:highway"], ["literal", ["motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential"]]],
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "fill-color": "#ffffff",
+        "fill-outline-color": "#969696"
+      }
+    },
+    {
+      "id": "area-highway-service",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 15,
+      "filter": ["in", ["get", "area:highway"], ["literal", ["service", "cycleway"]]],
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "fill-color": "#ececec",
+        "fill-outline-color": "#969696"
+      }
+    },
+    {
+      "id": "area-highway-track",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["==", ["get", "area:highway"], "track"]],
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "fill-color": "#e2b36f",
+        "fill-outline-color": "#a87a10"
       }
     },
     {
@@ -11247,6 +11522,108 @@
       "paint": {
         "text-color": "rgba(0, 77, 51, 1)",
         "text-halo-color": "rgba(241, 234, 228, 1)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "poi-golf",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["in", ["get", "golf"], ["literal", ["pin", "tee"]]],
+      "layout": {
+        "icon-size": ["match", ["get", "golf"], "pin", 0.3, 0.5],
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "icon-image": ["match", ["get", "golf"], "pin", "golf_pin", "tee", "golf_tee", "golf_pin"],
+        "text-field": ["case", ["==", ["get", "golf"], "tee"], "", ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(115, 74, 8, 1)",
+        "text-halo-color": "rgba(241, 234, 228, 1)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "poi-military",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 18,
+      "filter": ["in", ["get", "military"], ["literal", ["bunker", "checkpoint"]]],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "icon-image": ["match", ["get", "military"], "bunker", "military_bunker", "checkpoint", "military_checkpoint", "military_bunker"],
+        "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(93, 93, 93, 1)",
+        "text-halo-color": "rgba(255, 255, 255, 0.6)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "poi-cemetery",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 18,
+      "filter": ["all", ["==", ["get", "cemetery"], "grave"]],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "icon-image": "grave",
+        "text-field": ["get", "name"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(93, 93, 93, 1)",
+        "text-halo-color": "rgba(255, 255, 255, 0.6)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "label-cemetery_sector",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 17,
+      "filter": ["all", ["==", ["get", "cemetery"], "sector"]],
+      "layout": {
+        "text-field": ["coalesce", ["get", "ref"], ["get", "name"]],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 10.5,
+        "text-anchor": "center",
+        "text-max-width": 8,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(93, 93, 93, 1)",
+        "text-halo-color": "rgba(255, 255, 255, 0.6)",
         "text-halo-width": 1.5
       }
     },
