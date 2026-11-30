@@ -124,6 +124,16 @@
       "paint": {"fill-pattern": "beach2"}
     },
     {
+      "id": "area-shingle",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 15,
+      "filter": ["all", ["==", ["get", "natural"], "shingle"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-pattern": "shingle"}
+    },
+    {
       "id": "area-sand",
       "type": "fill",
       "source": "osm",
@@ -348,6 +358,35 @@
       "layout": {"visibility": "visible"},
       "paint": {"fill-color": "#80c0ff"},
       "note": "https://www.openstreetmap.org/relation/6200028 (place natural=water after landuse=residential)"
+    },
+    {
+      "id": "area-reef",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 7,
+      "filter": ["all", ["==", ["get", "natural"], "reef"]],
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "fill-pattern": [
+          "match",
+          ["get", "reef"],
+          "coral", "reef_coral",
+          "rock", "reef_rock",
+          "stone", "reef_rock",
+          "reef"
+        ]
+      }
+    },
+    {
+      "id": "area-shoal",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "natural"], "shoal"]],
+      "layout": {"visibility": "visible"},
+      "paint": {"fill-pattern": "shoal"}
     },
     {
       "id": "area-waterway-dam",
@@ -822,6 +861,24 @@
           17,
           ["literal", [14, 5]]
         ]
+      }
+    },
+    {
+      "id": "line-reef",
+      "type": "line",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 7,
+      "filter": [
+        "all",
+        ["==", ["get", "natural"], "reef"],
+        ["==", ["geometry-type"], "Polygon"]
+      ],
+      "layout": {"visibility": "visible", "line-join": "round"},
+      "paint": {
+        "line-color": "rgba(16, 159, 104, 0.6)",
+        "line-width": 1,
+        "line-dasharray": [3, 3]
       }
     },
     {
@@ -8144,6 +8201,59 @@
       }
     },
     {
+      "id": "arealabel-plateau",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 11,
+      "filter": [
+        "all",
+        ["==", ["get", "natural"], "plateau"],
+        ["!=", ["get", "hide_caption"], "yes"]
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": ["Noto Sans Italic"],
+        "text-size": ["interpolate", ["linear"], ["zoom"], 11, 18, 12, 20],
+        "text-max-width": 10,
+        "text-optional": true,
+        "text-padding": 10,
+        "visibility": "visible",
+        "symbol-placement": "point"
+      },
+      "paint": {
+        "text-color": "rgba(101, 67, 33, 1)",
+        "text-halo-color": "rgba(241, 234, 228, 0.67)",
+        "text-halo-width": 2
+      }
+    },
+    {
+      "id": "label-gorge",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        ["==", ["get", "natural"], "gorge"],
+        ["!=", ["get", "hide_caption"], "yes"]
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": ["Noto Sans Italic"],
+        "text-size": 12,
+        "text-max-width": 10,
+        "text-optional": true,
+        "visibility": "visible",
+        "symbol-placement": "point"
+      },
+      "paint": {
+        "text-color": "rgba(101, 67, 33, 1)",
+        "text-halo-color": "rgba(241, 234, 228, 0.67)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
       "id": "arealabel-playground",
       "type": "symbol",
       "source": "osm",
@@ -8300,6 +8410,58 @@
       "paint": {
         "text-color": "rgba(255, 255, 255, 1)",
         "text-halo-color": "rgba(85, 177, 251, 1)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "arealabel-reef",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 10,
+      "filter": [
+        "all",
+        ["==", ["get", "natural"], "reef"],
+        ["!=", ["get", "hide_caption"], "yes"]
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": ["Noto Sans Italic"],
+        "text-size": 11,
+        "text-max-width": 7,
+        "text-optional": true,
+        "visibility": "visible",
+        "symbol-placement": "point"
+      },
+      "paint": {
+        "text-color": "rgba(10, 70, 14, 1)",
+        "text-halo-color": "rgba(255, 255, 255, 0.54)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "arealabel-shoal",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        ["==", ["get", "natural"], "shoal"],
+        ["!=", ["get", "hide_caption"], "yes"]
+      ],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": ["Noto Sans Italic"],
+        "text-size": 11,
+        "text-max-width": 7,
+        "text-optional": true,
+        "visibility": "visible",
+        "symbol-placement": "point"
+      },
+      "paint": {
+        "text-color": "rgba(10, 70, 14, 1)",
+        "text-halo-color": "rgba(255, 255, 255, 0.54)",
         "text-halo-width": 1.5
       }
     },
