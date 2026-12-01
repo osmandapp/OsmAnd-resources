@@ -101,7 +101,7 @@ function populateDictionary(tts) {
     // OTHER PROMPTS
     dictionary["location_lost"] = tts? "אבד אות GPS": "location_lost.ogg";
     dictionary["location_recovered"] = tts? "אות GPS חזר": "location_recovered.ogg";
-    dictionary["off_route"] = tts? "סטית מהמסלול ב": "off_route.ogg";
+    dictionary["off_route"] = tts? "סטית מהמסלול במרחק": "off_route.ogg";
     dictionary["back_on_route"] = tts? "חזרת למסלול": "back_on_route.ogg";
 
     // STREET NAME PREPOSITIONS
