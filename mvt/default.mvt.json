@@ -662,6 +662,19 @@
       "paint": {"fill-color": "#ffe7ff"}
     },
     {
+      "id": "area-crater",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 10,
+      "filter": ["all", ["==", ["get", "natural"], "crater"]],
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "fill-color": "rgba(101, 63, 63, 0.13)",
+        "fill-outline-color": "rgba(106, 106, 106, 0.53)"
+      }
+    },
+    {
       "id": "area-brownfield",
       "type": "fill",
       "source": "osm",
@@ -1713,12 +1726,29 @@
       "filter": [
         "all",
         ["==", ["geometry-type"], "Polygon"],
-        ["has", "building"]
+        ["any",
+          ["has", "building"],
+          ["==", ["get", "historic"], "city_gate"],
+          ["in", ["get", "man_made"], ["literal", ["storage_tank", "silo", "reservoir_covered", "chimney", "tower"]]],
+          ["in", ["get", "military"], ["literal", ["bunker", "barracks"]]]
+        ]
       ],
       "layout": {"visibility": "visible"},
       "paint": {
         "fill-color": "#D6D2CE",
         "fill-outline-color": "rgba(157, 157, 157, 1)"
+      }
+    },
+    {
+      "id": "area-building-pyramid",
+      "type": "fill",
+      "source": "osm",
+      "source-layer": "osmand",
+      "filter": ["all", ["==", ["get", "building"], "pyramid"]],
+      "layout": {"visibility": "visible"},
+      "paint": {
+        "fill-color": "#be865d",
+        "fill-outline-color": "rgba(0, 0, 0, 1)"
       }
     },
     {
@@ -9341,6 +9371,50 @@
       }
     },
     {
+      "id": "label-crater",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 12,
+      "filter": ["all", ["==", ["get", "natural"], "crater"], ["!=", ["get", "hide_caption"], "yes"]],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 14,
+        "text-max-width": 10,
+        "text-optional": true,
+        "visibility": "visible",
+        "symbol-placement": "point"
+      },
+      "paint": {
+        "text-color": "rgba(78, 13, 13, 1)",
+        "text-halo-color": "rgba(241, 234, 228, 0.67)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "label-crevasse",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "natural"], "crevasse"], ["!=", ["get", "hide_caption"], "yes"]],
+      "layout": {
+        "text-field": "{name}",
+        "text-font": ["Noto Sans Regular"],
+        "text-size": 14,
+        "text-max-width": 10,
+        "text-optional": true,
+        "visibility": "visible",
+        "symbol-placement": "point"
+      },
+      "paint": {
+        "text-color": "rgba(78, 13, 13, 1)",
+        "text-halo-color": "rgba(241, 234, 228, 0.67)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
       "id": "arealabel-playground",
       "type": "symbol",
       "source": "osm",
@@ -10690,6 +10764,33 @@
       },
       "paint": {
         "text-color": "rgba(115, 74, 8, 1)",
+        "text-halo-color": "rgba(241, 234, 228, 1)",
+        "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "poi-special",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["in", ["get", "special_poi"], ["literal", ["big_ben", "brandenburg_gate", "chichen_itza", "colosseum", "eiffel_tower", "sagrada_familia", "statue_of_liberty", "taj_mahal", "us_capitol"]]]],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "icon-image": ["match", ["get", "special_poi"], "big_ben", "special_poi_big_ben", "brandenburg_gate", "special_poi_brandenburg_gate", "chichen_itza", "special_poi_chichen_itza", "colosseum", "special_poi_colosseum", "eiffel_tower", "special_poi_eiffel_tower", "sagrada_familia", "special_poi_sagrada_familia", "statue_of_liberty", "special_poi_statue_of_liberty", "taj_mahal", "special_poi_taj_mahal", "us_capitol", "special_poi_us_capitol", "poi"],
+        "text-field": ["case", ["==", ["get", "hide_caption"], "yes"], "", ["get", "name"]],
+        "text-font": ["Noto Sans Bold"],
+        "text-size": 12,
+        "text-anchor": "top",
+        "text-offset": [0, 1],
+        "text-optional": true,
+        "text-max-width": 8,
+        "visibility": "visible"
+      },
+      "paint": {
+        "text-color": "rgba(125, 15, 0, 1)",
         "text-halo-color": "rgba(241, 234, 228, 1)",
         "text-halo-width": 1.5
       }
@@ -12238,6 +12339,21 @@
         "text-color": "rgba(93, 93, 93, 1)",
         "text-halo-color": "rgba(255, 255, 255, 0.6)",
         "text-halo-width": 1.5
+      }
+    },
+    {
+      "id": "poi-building-pyramid",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 13,
+      "filter": ["all", ["==", ["get", "building"], "pyramid"]],
+      "layout": {
+        "icon-size": 0.5,
+        "icon-allow-overlap": false,
+        "icon-ignore-placement": false,
+        "icon-image": "building_pyramid",
+        "visibility": "visible"
       }
     },
     {
