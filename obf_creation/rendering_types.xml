@@ -2899,7 +2899,11 @@
 		<entity_convert pattern="tag_transform" from_tag="building" from_value="chapel" to_tag1="building" to_value1="place_of_worship" poi="no"/>
 		<entity_convert pattern="tag_transform" from_tag="historic" from_value="chapel" to_tag1="building" to_value1="place_of_worship" poi="no"/>
 		<entity_convert pattern="tag_transform" from_tag="building" from_value="church" to_tag1="building" to_value1="place_of_worship" poi="no"/>
-		<entity_convert pattern="tag_transform" from_tag="historic" from_value="church" to_tag1="building" to_value1="place_of_worship" poi="no"/>
+		<!-- historic=church: an active church (amenity=place_of_worship) is already a POI and keeps historic=yes; a former church becomes its own historic object -->
+		<entity_convert pattern="tag_transform" from_tag="historic" from_value="church" if_tag1="amenity" if_value1="place_of_worship" to_tag1="building" to_value1="place_of_worship" to_tag2="historic" to_value2="yes" poi="no"/>
+		<entity_convert pattern="tag_transform" from_tag="historic" from_value="church" if_tag1="amenity" if_value1="place_of_worship" to_tag1="historic" to_value1="yes" map="no"/>
+		<entity_convert pattern="tag_transform" from_tag="historic" from_value="church" if_not_tag1="amenity" if_not_value1="place_of_worship" to_tag1="historic" to_value1="church" to_tag2="building" to_value2="place_of_worship" poi="no"/>
+		<entity_convert pattern="tag_transform" from_tag="historic" from_value="temple" if_tag1="amenity" if_value1="place_of_worship" to_tag1="historic" to_value1="yes"/>
 		<entity_convert pattern="tag_transform" from_tag="building" from_value="mosque" to_tag1="building" to_value1="place_of_worship" poi="no"/>
 		<entity_convert pattern="tag_transform" from_tag="building" from_value="synagogue" to_tag1="building" to_value1="place_of_worship" to_tag2="religion" to_value2="jewish" poi="no"/>
 		<entity_convert pattern="tag_transform" from_tag="building" from_value="temple" to_tag1="building" to_value1="place_of_worship" poi="no"/>
@@ -5419,6 +5423,12 @@
 		<type tag="historic" value="aircraft" minzoom="15" />
 		<type tag="historic" value="spacecraft" minzoom="15" />
 		<type tag="historic" value="tank" minzoom="15" />
+		<type tag="historic" value="railway_car" minzoom="15" />
+		<type tag="historic" value="vehicle" minzoom="15" />
+		<type tag="historic" value="anchor" minzoom="15" />
+		<type tag="historic" value="church" minzoom="15" />
+		<type tag="historic" value="temple" minzoom="15" />
+		<type tag="historic" value="bomb_crater" minzoom="15" poi="false" />
 		<type tag="historic" value="archaeological_site" minzoom="14" order="75" />
 		<type tag="historic" value="battlefield" minzoom="15" />
 		<type tag="historic" value="boundary_stone" minzoom="15" />
