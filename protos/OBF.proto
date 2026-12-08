@@ -38,6 +38,10 @@ message OsmAndStructure {
 	// encoded as fixed32 length delimited
 	repeated OsmAndHHRoutingIndex hhRoutingIndex = 10;
 
+	// tile lists of the words of a name index, one for each address / poi index. A reader that does not know it skips it
+	// encoded as fixed32 length delimited
+	repeated OsmAndNameTileIndex nameTileIndex = 11;
+
 	// last field should version again (to check consistency)
 	required uint32 versionConfirm = 32;
 }
@@ -625,6 +629,76 @@ message OsmAndPoiNameIndexDataAtom {
 	optional fixed32 shiftToNextZ8Tile = 20;
 	optional fixed32 shiftToNextZ10Tile = 21;
 	optional fixed32 shiftToNextZ12Tile = 22;
+}
+
+///////////////////////////////
+////  Name tile index      ////
+///////////////////////////////
+
+// Lists of the words of one name index (OsmAndAddressNameIndexData, OsmAndPoiNameIndex): which tiles and which objects
+// have a word. The words (A) and the atoms (C) stay in the name index, this section only refers to them.
+// A search takes the candidates from the lists and reads only their atoms.
+//
+// Numbers of the section:
+//   object - 0..objectsCount-1, an address or poi object of the name index. It has one number, though it has an atom in
+//            the block of every key word of its names. Objects are numbered in the order of their tiles
+//   tile   - 0..tilesCount-1, a tile with objects (T), sorted by morton code of its top left zoom 16 tile, then by zoom
+//   block  - 0..blocksCount-1, a block of the name index (AddressNameIndexData / OsmAndPoiNameIndexData) in file order
+//   atom   - number of an atom in its block, the order of the block is kept
+//   word   - number of an entry of suffixesDictionary of the block
+//
+// Codes:
+//   ef(n, u)     - Elias-Fano list of n ascending numbers below u: l = n == 0 ? 0 : max(0, floor(log2(u / n))),
+//                  n * l low bits padded to a byte, then n + ((u - 1) >> l) + 1 high bits (unary) padded to a byte.
+//                  Nothing if n = 0
+//   packed(n, u) - n numbers below u, ceil(log2(u)) bits each, the list is padded to a byte
+//   Bits are written from the lowest bit of a byte
+message OsmAndNameTileIndex {
+	// 1. The section is ignored if the reader does not know the version
+	required uint32 version = 1;
+
+	// the index the section belongs to: address (false) or poi (true), its number among the indexes of this kind
+	required bool poi = 2;
+	required uint32 indexNumber = 3;
+	// length of that index in the file: the section is ignored if it differs
+	required uint64 indexLength = 4;
+
+	// zoom of T: an object is in the tile of this zoom, or in a larger one if its bbox does not fit
+	required uint32 tileZoom = 5;
+	required uint32 objectsCount = 6;
+
+	// T: {varint: morton code of the top left zoom 16 tile - the same of the previous tile, varint: zoom,
+	// varint: number of objects} for each tile
+	required uint32 tilesCount = 7;
+	required bytes tiles = 8;
+
+	// objects with eloRating: {varint: n, ef(n, objectsCount)}
+	required bytes ratedObjects = 9;
+
+	// ef(blocksCount, indexLength): block start (as IndexedStringTable points to it) - start of the index
+	required uint32 blocksCount = 10;
+	required bytes blockShifts = 11;
+	// {varint: u = length of blocks + 1, ef(blocksCount + 1, u)}: start of the lists of a block in blocks, the last one
+	// is the end
+	required bytes blockListShifts = 12;
+
+	// B and B' of the words of CommonIndexedStats in the same order: most of them are not a key of the name index, so the
+	// objects are the ones with the word anywhere in a name.
+	// commonWordShifts is {varint: u = length of commonWords + 1, ef(commonWordsCount + 1, u)}: start of the lists of a word
+	required uint32 commonWordsCount = 13;
+	required bytes commonWordShifts = 14;
+	// for each word {varint: n, if n >= 8 {varint: m, ef(m, tilesCount)}, ef(n, objectsCount)}
+	required bytes commonWords = 15;
+
+	// B and B' of the words of a block, for each block:
+	//   varint: number of atoms
+	//   varint: number of words w (the last word has the atoms with a name that does not start with suffixesDictionary)
+	//   w * varint: n, number of atoms with a name that starts with the word
+	//   B': for each word with n >= 8 {varint: m, ef(m, tilesCount)}
+	//   packed(atoms, objectsCount): the object of every atom
+	//   B: packed(sum of n, atoms): the atoms of the first word, of the second...
+	// tiles of a word with n < 8 are taken from its objects
+	required bytes blocks = 16;
 }
 
 message OsmAndCategoryTable {
