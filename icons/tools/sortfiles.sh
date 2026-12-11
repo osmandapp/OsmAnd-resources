@@ -2018,6 +2018,7 @@ icon_alias shop_furniture shopping_furniture
 icon_alias shop_garden_centre shopping_garden_centre
 icon_alias shop_yes shopping_general
 icon_alias shop_gift shopping_gift
+icon_alias shop_gold_buyer shopping_gold_buyer
 icon_alias shop_greengrocer shopping_greengrocer
 icon_alias shop_hairdresser shopping_hairdresser
 icon_alias shop_hardware shopping_diy
