@@ -6680,7 +6680,12 @@
 		<entity_convert pattern="tag_transform" from_tag="golf" from_value="water_hazard" if_not_tag1="natural" to_tag1="natural" to_value1="water"/>
 		<entity_convert pattern="tag_transform" from_tag="golf" from_value="lateral_water_hazard" if_not_tag1="natural" to_tag1="natural" to_value1="water"/>
 
-		<type tag="highway" value="via_ferrata" minzoom="12"/>
+		<type tag="osmand_highway" value="via_ferrata" minzoom="15" notosm="true"/>
+		<type tag="highway" value="via_ferrata" minzoom="12">
+			<!-- icon near both ends of every way (#26874): a way is mostly a whole via ferrata or one grade section of it -->
+			<propagate propagateToNodes="start" propagateToNodesPrefix="osmand_" propagateAlsoTags="name,via_ferrata_scale"/>
+			<propagate propagateToNodes="end" propagateToNodesPrefix="osmand_" propagateAlsoTags="name,via_ferrata_scale"/>
+		</type>
 		<type tag="via_ferrata_scale" value="0" minzoom="12" additional="true"/>
 		<type tag="via_ferrata_scale" value="1" minzoom="12" additional="true"/>
 		<type tag="via_ferrata_scale" value="2" minzoom="12" additional="true"/>
