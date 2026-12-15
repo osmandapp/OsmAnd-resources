@@ -3235,7 +3235,6 @@
 				<case tag="boundary" value="aboriginal_lands" order="9"/>
 				<case tag="boundary" value="border_zone" order="100"/>
 				<case tag="harbour" value="yes"/>
-				<case tag="waterway" value="dock"/>
 				<case tag="waterway" value="wadi"/>
 				<case tag="lock" value="yes"/>
 				<case tag="amenity" value="refugee_site"/>
@@ -3258,7 +3257,8 @@
 				<case tag="natural" value="blowhole"/>
 				<case tag="region:type" value="mountain_area"/>
 				<case tag="natural" value="plateau"/>
-				<case tag="natural" value="wetland" order="6"/>
+				<!-- above water: wetland is drawn by a pattern only, like osm-carto landcover-area-symbols -->
+				<case tag="natural" value="wetland" order="8"/>
 				<case tag="historic" value="archaeological_site" order="6"/>
 				<case tag="historic" value="memorial"/>
 				<case tag="historic" value="ruins"/>
@@ -3320,12 +3320,18 @@
 				<case tag="landuse" value="construction" order="4"/>
 				<case tag="historic" value="quarry"/>
 				<case tag="landuse" value="quarry"/>
-				<switch order="5">
+				<!-- water areas above landcover (order 4-6), like osm-carto water-areas -->
+				<switch order="7">
 					<case tag="natural" value="bay"/>
 					<case tag="natural" value="water"/>
+					<case tag="waterway" value="riverbank"/>
+					<case tag="waterway" value="dock"/>
+					<case tag="landuse" value="reservoir"/>
+					<case tag="landuse" value="basin"/>
+				</switch>
+				<switch order="5">
 					<case tag="natural" value="wood"/>
 					<case tag="landuse" value="forest"/>
-					<case tag="waterway" value="riverbank"/>
 					<case tag="abandoned:aeroway" value="runway"/>
 					<case tag="aeroway" value="runway"/>
 					<case tag="aeroway" value="apron"/>
