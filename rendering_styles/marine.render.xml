@@ -33,11 +33,22 @@
 
 	<renderingProperty attr="watercolor" name="Water Color" description="Color of Water" type="string" defaultValueDescription="default" possibleValues="blue,white,gray"/>
 
-	<renderingProperty attr="fairwayStyle" name="Fairway Color" description="Color of fairways" type="string" defaultValueDescription="white" possibleValues="whiter,gray,green,yellow"/>
+	<renderingProperty attr="fairwayStyle" name="Fairway Color" description="Fill colour of fairways." type="string" defaultValueDescription="white" possibleValues="whiter,gray,green,yellow">
+		<renderingPropertyValue value="" name="Faint white" description="Barely visible, the depth colours stay readable"/>
+		<renderingPropertyValue value="whiter" name="White" description="Clearly visible white"/>
+		<renderingPropertyValue value="gray" name="Gray" description="Semi-transparent gray"/>
+		<renderingPropertyValue value="green" description="Light green"/>
+		<renderingPropertyValue value="yellow" description="Semi-transparent yellow"/>
+	</renderingProperty>
 	<renderingProperty attr="hideFairways" name="Fairways" description="" type="boolean" possibleValues="" category="hide"/>
 	<renderingProperty attr="hideFerries" name="Ferry Routes" description="" type="boolean" possibleValues="" category="hide"/>
 
-	<renderingProperty attr="tidalFlatStyle" name="Tidal Flat Style" description="Style of Tidal Flats" type="string" defaultValueDescription="lightgreen" possibleValues="darkgreen,wetland,tidal"/>
+	<renderingProperty attr="tidalFlatStyle" name="Tidal Flat Style" description="How tidal flats (areas that dry out at low tide) are drawn." type="string" defaultValueDescription="lightgreen" possibleValues="darkgreen,wetland,tidal">
+		<renderingPropertyValue value="" name="Light green" description="Plain light green fill"/>
+		<renderingPropertyValue value="darkgreen" name="Dark green" description="Plain dark green fill, more contrast"/>
+		<renderingPropertyValue value="wetland" name="Wetland pattern" description="Light green with the wetland symbol pattern"/>
+		<renderingPropertyValue value="tidal" name="Tidal flat pattern" description="Light green with a tidal flat pattern"/>
+	</renderingProperty>
 
 	<renderingProperty attr="hideTidalFlats" name="Tidal Flats" description="" type="boolean" possibleValues="" category="hide"/>
 
@@ -49,7 +60,12 @@
 
 	<renderingProperty attr="showLNAMmarker" name="ENC marker" description="" type="boolean" possibleValues=""/>
 
-	<renderingProperty attr="shellsStyle" name="Shells Style" description="Style for Shells on Seabed" type="string" defaultValueDescription="gray" possibleValues="rocks,stones,red"/>
+	<renderingProperty attr="shellsStyle" name="Shells Style" description="How seabed areas with shells are drawn." type="string" defaultValueDescription="gray" possibleValues="rocks,stones,red">
+		<renderingPropertyValue value="" name="Faint" description="Faint dark fill"/>
+		<renderingPropertyValue value="rocks" name="Rock pattern" description="Same pattern as rocky seabed and coral"/>
+		<renderingPropertyValue value="stones" name="Stone pattern" description="Same pattern as stones and gravel"/>
+		<renderingPropertyValue value="red" description="Semi-transparent red fill"/>
+	</renderingProperty>
 
 	<renderingProperty attr="eleUnits" name="Elevation units" type="string" possibleValues="meters,feet" defaultValueDescription="default" category="ui_hidden"/>
 
@@ -247,13 +263,42 @@
 
 	<renderingProperty attr="depthContoursDashed" name="Dashed Depth Contours" description="" type="boolean" possibleValues="" defaultValueDescription=""/>
 
-	<renderingProperty attr="depthColorScheme" name="Depth Color Scheme" description="depth color scheme" type="string" possibleValues="ECDIS" defaultValueDescription="PAPER"/>
+	<renderingProperty attr="depthColorScheme" name="Depth Color Scheme" description="Colours of depth areas from the nautical depth maps." type="string" possibleValues="ECDIS" defaultValueDescription="PAPER">
+		<renderingPropertyValue value="" name="Paper chart" description="Shallow water dark blue, deeper water lighter; drying areas pale green, deeper than 10 m keeps the sea colour"/>
+		<renderingPropertyValue value="ECDIS" name="ECDIS" description="Colours of electronic navigational charts: drying areas green, shallow water blue, deep water almost white"/>
+	</renderingProperty>
 
-	<renderingProperty attr="spotSize" name="Spot Sounding Size" description="" type="string" possibleValues="10,12,14,16" defaultValueDescription="default"/>
+	<renderingProperty attr="spotSize" name="Spot Sounding Size" description="Text size of the depth numbers (spot soundings) and depth contour labels." type="string" possibleValues="10,12,14,16" defaultValueDescription="default">
+		<renderingPropertyValue value="" name="Standard" description="Size 14"/>
+		<renderingPropertyValue value="10" name="Very small" description="Size 10"/>
+		<renderingPropertyValue value="12" name="Small" description="Size 12"/>
+		<renderingPropertyValue value="14" name="Medium" description="Size 14, same as Standard"/>
+		<renderingPropertyValue value="16" name="Large" description="Size 16"/>
+	</renderingProperty>
 
-	<renderingProperty attr="spotDistance" name="Spot Sounding Distance" description="" type="string" possibleValues="0,5,10,15,30,60,120" defaultValueDescription="default"/>
+	<renderingProperty attr="spotDistance" name="Spot Sounding Distance" description="Free space kept around each depth number. More space shows fewer numbers." type="string" possibleValues="0,5,10,15,30,60,120" defaultValueDescription="default">
+		<renderingPropertyValue value="" name="Standard" description="Space 30"/>
+		<renderingPropertyValue value="0" name="All that fit" description="No extra space, numbers may touch"/>
+		<renderingPropertyValue value="5" name="Very dense" description="Space 5"/>
+		<renderingPropertyValue value="10" name="Dense" description="Space 10"/>
+		<renderingPropertyValue value="15" name="Denser" description="Space 15"/>
+		<renderingPropertyValue value="30" name="Medium" description="Space 30, same as Standard"/>
+		<renderingPropertyValue value="60" name="Sparse" description="Space 60"/>
+		<renderingPropertyValue value="120" name="Very sparse" description="Space 120"/>
+	</renderingProperty>
 
-	<renderingProperty attr="safetyContour" name="Safety Depth Contour" description="" type="string" possibleValues="0m,1m,2m,3m,4m,5m,10m" defaultValueDescription="off"/>
+	<renderingProperty attr="safetyContour" name="Safety Depth Contour" description="Marks water too shallow for your boat on the nautical depth maps." type="string" possibleValues="0m,1m,2m,3m,4m,5m,10m" defaultValueDescription="off">
+		<renderingPropertyGroup id="depth" footer="Hatching follows the depth areas of the map: drying, 0–2 m, 2–5 m and 5–10 m.">
+			<renderingPropertyValue value="" name="Off" description="No safety contour"/>
+			<renderingPropertyValue value="0m" name="0 m" description="Red line along the 0 m depth contour, drying areas hatched"/>
+			<renderingPropertyValue value="1m" name="1 m" description="Red line along the 1 m depth contour, drying areas hatched"/>
+			<renderingPropertyValue value="2m" name="2 m" description="Red line along the 2 m depth contour, areas up to 2 m hatched"/>
+			<renderingPropertyValue value="3m" name="3 m" description="Red line along the 3 m depth contour, areas up to 2 m hatched"/>
+			<renderingPropertyValue value="4m" name="4 m" description="Red line along the 4 m depth contour, areas up to 2 m hatched"/>
+			<renderingPropertyValue value="5m" name="5 m" description="Red line along the 5 m depth contour, areas up to 5 m hatched"/>
+			<renderingPropertyValue value="10m" name="10 m" description="Red line along the 10 m depth contour, areas up to 10 m hatched"/>
+		</renderingPropertyGroup>
+	</renderingProperty>
 
 	<renderingAttribute name="color0">
 		<!--  zero  -->
