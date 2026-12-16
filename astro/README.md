@@ -26,3 +26,7 @@ SELECT DISTINCT ?item ?itemLabel ?hipID ?constellationLabel ?mag WHERE {
 # Sort: Lower magnitude = Brighter star
 ORDER BY ASC(?mag)
 LIMIT 100000
+
+File catalog_descriptions.json
+Hand-written English descriptions of all catalogs (Catalogs.catalogDescription), keyed by catalog Wikidata id.
+create_db.py prints the catalogs that have no description yet: add them to the file.
