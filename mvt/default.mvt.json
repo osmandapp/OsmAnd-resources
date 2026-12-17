@@ -951,7 +951,11 @@
       "source": "osm",
       "source-layer": "osmand",
       "minzoom": 9,
-      "filter": ["all", ["==", ["get", "aeroway"], "aerodrome"]],
+      "filter": [
+        "all",
+        ["==", ["get", "aeroway"], "aerodrome"],
+        ["any", [">=", ["zoom"], 10], ["all", ["has", "iata"], ["!=", ["get", "aerodrome:type"], "military"]]]
+      ],
       "layout": {"visibility": "visible"},
       "paint": {"fill-color": "#e8e8e8", "fill-opacity": 0.6}
     },
@@ -14804,6 +14808,23 @@
       }
     },
     {
+      "id": "aerodrome-abandoned",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "any",
+          ["==", ["get", "abandoned:aeroway"], "aerodrome"],
+          ["all", ["==", ["get", "aeroway"], "aerodrome"], ["==", ["get", "abandoned"], "yes"]]
+        ],
+        ["!=", ["get", "hide_caption"], "yes"]
+      ],
+      "layout": {"icon-image": "aeroway_aerodrome_abandoned", "icon-size": 0.5}
+    },
+    {
       "id": "aerodrome-label",
       "type": "symbol",
       "source": "osm",
@@ -14813,6 +14834,8 @@
         "all",
         ["has", "name"],
         ["==", ["get", "aeroway"], "aerodrome"],
+        ["any", [">=", ["zoom"], 10], ["all", ["has", "iata"], ["!=", ["get", "aerodrome:type"], "military"]]],
+        ["!=", ["get", "abandoned:aeroway"], "aerodrome"],
         ["!=", ["get", "abandoned"], "yes"],
         ["!=", ["get", "hide_caption"], "yes"]
       ],
@@ -14824,7 +14847,18 @@
         "text-max-width": 10,
         "text-offset": [0, 1],
         "visibility": "visible",
-        "icon-image": "aeroway_aerodrome",
+        "icon-image": [
+          "case",
+          ["any", ["==", ["get", "large_aerodrome"], "yes"], ["has", "iata"], ["has", "icao"], ["has", "faa"]],
+          "aeroway_aerodrome",
+          "aeroway_aerodrome_small"
+        ],
+        "symbol-sort-key": [
+          "case",
+          ["any", ["==", ["get", "large_aerodrome"], "yes"], ["has", "iata"], ["has", "icao"], ["has", "faa"]],
+          71,
+          100
+        ],
         "text-justify": "auto",
         "text-radial-offset": 1,
         "icon-size": 0.5
