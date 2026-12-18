@@ -2,7 +2,7 @@
 //
 // (X) Basic navigation prompts: route (re)calculated (with distance and time support), turns, roundabouts, u-turns, straight/follow, arrival
 // (X) Announce nearby point names (destination / intermediate / GPX waypoint / favorites / POI)
-// (X) Attention prompts: SPEED_CAMERA; SPEED_LIMIT; BORDER_CONTROL; RAILWAY; TRAFFIC_CALMING; TOLL_BOOTH; STOP; PEDESTRIAN; MAXIMUM; TUNNEL
+// (X) Attention prompts: SPEED_CAMERA; SPEED_LIMIT; BORDER_CONTROL; RAILWAY; TRAM; TRAFFIC_CALMING; TOLL_BOOTH; STOP; PEDESTRIAN; MAXIMUM; TUNNEL
 // (X) Other prompts: gps lost, off route, back to route
 // (X) Street name and prepositions (onto / on / to) and street destination (toward) support
 // (X) Distance unit support (meters / feet / yard)
@@ -99,6 +99,7 @@ function populateDictionary(tts) {
 	dictionary["red_light_camera"] = tts ? "كاميرا الإشارة الحمراء" : "red_light_camera.ogg";
 	dictionary["border_control"] = tts ? "مُراقَبَةُ الحُدود" : "border_control.ogg";
 	dictionary["railroad_crossing"] = tts ? "تَقَاطُعُ الشِّكّةِ الحَدِيدِيَّة" : "railroad_crossing.ogg";
+	dictionary["tram_crossing"] = tts ? "تَقَاطُعُ التِّرَام" : "railroad_crossing.ogg";
 	dictionary["traffic_calming"] = tts ? "تَهدِئةُ حَرَكةِ المُرُور" : "traffic_calming.ogg";
 	dictionary["toll_booth"] = tts ? "نُقْطةُ تَحْصِيلِ الرُّسُوم" : "toll_booth.ogg";
 	dictionary["stop"] = tts ? "لاَفِتَةُ تَوَقُّفْ" : "stop.ogg";
@@ -832,6 +833,8 @@ function getAttentionString(type) {
 			return dictionary["border_control"];
 		case "RAILWAY":
 			return dictionary["railroad_crossing"];
+		case "TRAM":
+			return dictionary["tram_crossing"];
 		case "TRAFFIC_CALMING":
 			return dictionary["traffic_calming"];
 		case "TOLL_BOOTH":
