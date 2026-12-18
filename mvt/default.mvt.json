@@ -445,12 +445,16 @@
       "source": "osm",
       "source-layer": "osmand",
       "filter": [
-        "any",
-        ["==", ["get", "natural"], "water"],
-        ["==", ["get", "landuse"], "reservoir"],
-        ["==", ["get", "landuse"], "basin"],
-        ["==", ["get", "landuse"], "water"],
-        ["==", ["get", "waterway"], "riverbank"]
+        "all",
+        ["==", ["geometry-type"], "Polygon"],
+        [
+          "any",
+          ["==", ["get", "natural"], "water"],
+          ["==", ["get", "landuse"], "reservoir"],
+          ["==", ["get", "landuse"], "basin"],
+          ["==", ["get", "landuse"], "water"],
+          ["==", ["get", "waterway"], "riverbank"]
+        ]
       ],
       "layout": {"visibility": "visible"},
       "paint": {"fill-color": "#80c0ff"},
