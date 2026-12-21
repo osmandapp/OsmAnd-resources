@@ -1936,6 +1936,7 @@ icon seamark_pylon_power
 icon seamark_radar_reflector 
 icon seamark_waterfall 
 icon seamark_rescue_station 
+icon seamark_life_ring 
 icon_alias seamark_seaplane_landing_area seamark_small_seaplane_landing_area
 
 icon seamark_rock_awash 
