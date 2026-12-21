@@ -1937,6 +1937,7 @@ icon seamark_radar_reflector
 icon seamark_waterfall 
 icon seamark_rescue_station 
 icon seamark_life_ring 
+icon seamark_life_ring_night 
 icon_alias seamark_seaplane_landing_area seamark_small_seaplane_landing_area
 
 icon seamark_rock_awash 
