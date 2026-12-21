@@ -2163,7 +2163,7 @@
 
 		<type tag="highway" value="emergency_bay" minzoom="14"/>
 		<type tag="osmand_emergency_bay_stub" value="." minzoom="14" additional="text" notosm="true"/>
-		<entity_convert pattern="tag_transform" from_tag="highway" from_value="emergency_bay" to_tag1="highway" to_tag2="osmand_emergency_bay_stub" to_value2="." poi="no"/>
+		<entity_convert pattern="tag_transform" from_tag="highway" from_value="emergency_bay" to_tag1="highway" to_tag2="osmand_emergency_bay_stub" to_value2="." poi="no" apply_to="way"/>
 
 		<type tag="highway" value="construction" minzoom="14" />
 		<type tag="highway" value="proposed" minzoom="14" />
@@ -2180,6 +2180,7 @@
 		<type tag="highway" value="traffic_signals" minzoom="16"/>
 		<entity_convert pattern="tag_transform" from_tag="highway" from_value="traffic_signals" if_tag1="traffic_signals" if_value1="blink_mode"/>
 		<entity_convert pattern="tag_transform" from_tag="highway" from_value="traffic_signals" if_tag1="traffic_signals" if_value1="emergency" map="no" poi="no"/>
+		<entity_convert pattern="tag_transform" from_tag="highway" from_value="traffic_signals" if_tag1="traffic_signals" if_value1="stop" to_tag1="highway" to_value1="stop"/>
 		<type tag="highway" value="passing_place" minzoom="15" />
 		<type tag="highway" value="crossing" minzoom="15"/>
 		<type tag="highway" value="trailhead" minzoom="15"/>
@@ -2732,6 +2733,7 @@
 
 	<category name="sidewalk">
 		<type tag="sidewalk" value="yes" minzoom="15"/>
+		<entity_convert pattern="tag_transform" from_tag="sidewalk" if_tag1="demolished:highway"/>
 		<entity_convert pattern="tag_transform" from_tag="sidewalk" from_value="both" to_tag1="sidewalk" to_value1="yes"/>
 		<entity_convert pattern="tag_transform" from_tag="sidewalk" from_value="left" to_tag1="sidewalk" to_value1="yes"/>
 		<entity_convert pattern="tag_transform" from_tag="sidewalk" from_value="right" to_tag1="sidewalk" to_value1="yes"/>
@@ -4606,7 +4608,7 @@
 		<type tag="harbour" value="yes" minzoom="8" order="91"/>
 		<entity_convert pattern="tag_transform" from_tag="landuse" from_value="harbour" to_tag1="harbour" to_value1="yes"/>
 		<type tag="osmand_leisure" value="slipway" minzoom="15" notosm="true"/>
-		<type tag="leisure" value="slipway" minzoom="15" propagateToNodes="center" propagateToNodesPrefix="osmand_" propagateAlsoTags="layer,name,ref"/>
+		<type tag="leisure" value="slipway" minzoom="15" propagateToNodes="center" propagateToNodesPrefix="osmand_" propagateAvoidPolygons="true" propagateAlsoTags="layer,name,ref"/>
 		<type tag="leisure" value="ski_resort" minzoom="9" />
 		<entity_convert pattern="tag_transform" from_tag="landuse" from_value="winter_sports" to_tag1="leisure" to_value1="ski_resort"/>
 		<type tag="leisure" value="fishing" minzoom="14" />
@@ -5167,6 +5169,7 @@
 		<type tag="emergency" value="assembly_point" minzoom="13" />
 		<type tag="emergency" value="mountain_rescue" minzoom="13" />
 		<type tag="emergency" value="lifeguard" minzoom="13" />
+		<type tag="emergency" value="life_ring" minzoom="15" />
 		<type tag="lifeguard" value="base" minzoom="15" additional="true"/>
 		<type tag="lifeguard" value="tower" minzoom="15" additional="true"/>
 		<type tag="amenity" value="avalanche_transceiver" minzoom="15" />
@@ -5961,6 +5964,7 @@
 		<entity_convert pattern="tag_transform" from_tag="socket:type1_combo" if_not_tag1="socket:type1_combo" if_not_value1="0" if_not_tag2="socket:type1_combo" if_not_value2="no" to_tag1="socket:type1_combo" to_tag2="osmand_socket_type1_combo" to_value2="yes" map="no" routing="no"/>
 		<entity_convert pattern="tag_transform" from_tag="socket:type2" if_not_tag1="socket:type2" if_not_value1="0" if_not_tag2="socket:type2" if_not_value2="no" to_tag1="socket:type2" to_tag2="osmand_socket_type2" to_value2="yes" map="no" routing="no"/>
 		<entity_convert pattern="tag_transform" from_tag="socket:type2_combo" if_not_tag1="socket:type2_combo" if_not_value1="0" if_not_tag2="socket:type2_combo" if_not_value2="no" to_tag1="socket:type2_combo" to_tag2="osmand_socket_type2_combo" to_value2="yes" map="no" routing="no"/>
+		<entity_convert pattern="tag_transform" from_tag="socket:type2_cable" if_not_tag1="socket:type2_cable" if_not_value1="0" if_not_tag2="socket:type2_cable" if_not_value2="no" to_tag1="socket:type2_cable" to_tag2="osmand_socket_type2_cable" to_value2="yes" map="no" routing="no"/>
 		<entity_convert pattern="tag_transform" from_tag="socket:type3a" if_not_tag1="socket:type3a" if_not_value1="0" if_not_tag2="socket:type3a" if_not_value2="no" to_tag1="socket:type3a" to_tag2="osmand_socket_type3a" to_value2="yes" map="no" routing="no"/>
 		<entity_convert pattern="tag_transform" from_tag="socket:type3c" if_not_tag1="socket:type3c" if_not_value1="0" if_not_tag2="socket:type3c" if_not_value2="no" to_tag1="socket:type3c" to_tag2="osmand_socket_type3c" to_value2="yes" map="no" routing="no"/>
 		<entity_convert pattern="tag_transform" from_tag="socket:typee" if_not_tag1="socket:typee" if_not_value1="0" if_not_tag2="socket:typee" if_not_value2="no" to_tag1="socket:typee" to_tag2="osmand_socket_typee" to_value2="yes" map="no" routing="no"/>
@@ -6400,7 +6404,7 @@
 		<type tag="place" value="neighbourhood" minzoom="10" order="1"/>
 		<type tag="place" value="borough" minzoom="10" order="1"/>
 		<type tag="place" value="city_block" minzoom="10" order="1"/>
-		<type tag="place" value="locality" minzoom="10" order="1"/>
+		<type tag="place" value="locality" minzoom="10" order="1" relationLabel="true"/>
 		<type tag="place" value="allotments" minzoom="10" order="1"/>
 		<entity_convert pattern="tag_transform" from_tag="place" from_value="locality" if_tag1="historic" poi="no"/>
 		<entity_convert pattern="tag_transform" from_tag="place" from_value="allotments" if_tag1="landuse" if_value1="allotments" poi="no"/>
@@ -6504,6 +6508,7 @@
 		<entity_convert pattern="tag_transform" from_tag="admin_level" if_tag1="amenity" if_value1="place_of_worship"/>
 		<entity_convert pattern="tag_transform" from_tag="admin_level" if_tag1="building" poi="no"/>
 		<entity_convert pattern="tag_transform" from_tag="admin_level" if_tag1="natural" if_value1="wood" poi="no"/>
+		<entity_convert pattern="tag_transform" from_tag="admin_level" if_tag1="boundary" if_value1="religious_administration" poi="no"/>
 		<type tag="boundary" value="civil" minzoom="6" />
 		<type tag="boundary" value="political" minzoom="6" />
 		<type tag="boundary" value="maritime" minzoom="6" />
@@ -7033,7 +7038,7 @@
 		<type tag="seamark:type" value="turning_basin" minzoom="13" nameTags="seamark:name"/>
 		<type tag="seamark:type" value="wall" minzoom="14"/>
 		<type tag="seamark:type" value="waterfall" minzoom="14" nameTags="seamark:name,height"/>
-		<type tag="seamark:type" value="waterway_gauge" minzoom="14" nameTags="seamark:name"/>
+		<type tag="seamark:type" value="waterway_gauge" minzoom="14" nameTags="seamark:name" order="45"/>
 		<type tag="seamark:type" value="wreck" minzoom="14" nameTags="seamark:name"/>
 
 		<type tag="seamark:buoy_lateral:shape" minzoom="11" additional="true"/>
@@ -7546,6 +7551,7 @@
 		<routing_type tag="junction:ref" mode="text"/>
 		<routing_type tag="direction" mode="text"/>
 		<routing_type tag="duration" mode="text"/>
+		<routing_type tag="opening_hours" mode="text"/>
 		<routing_type tag="low_emission_zone" mode="amend" base="true"/>
 
 		<!-- avoid garbage in route types -->
@@ -7681,6 +7687,7 @@
 		<routing_type tag="turn:lanes" mode="amend"/>
 		<routing_type tag="turn" mode="amend"/>
 		<routing_type tag="tunnel" mode="amend"/>
+		<routing_type tag="osmand_via_copy" mode="amend"/>
 		<routing_type tag="indoor" mode="amend"/>
 		<routing_type tag="abutters" mode="amend"/>
 		<routing_type tag="osmand_ele_start" mode="amend"/>

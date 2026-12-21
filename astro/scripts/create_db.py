@@ -13,6 +13,8 @@ OUTPUT_JSON = '../gen/stars-db.json'
 OUTPUT_DB = '../gen/stars.db'
 OUTPUT_MINI_DB = '../gen/stars_mini.db'
 WIKIDATA_DIR = '../wikidata'
+# Hand-written English descriptions of catalogs: {catalogWid: {"name": ..., "description": ...}}
+CATALOG_DESCRIPTIONS_FILE = '../catalog_descriptions.json'
 
 SKIP_DOWNLOAD = os.environ.get('SKIP_DOWNLOAD', 'false').lower() in ('true', '1', 'yes')
 MAGNITUDE_ONLY_EN = 3.0
@@ -115,7 +117,8 @@ def init_db(db_path):
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS Catalogs (
             catalogWid TEXT PRIMARY KEY,
-            catalogName TEXT
+            catalogName TEXT,
+            catalogDescription TEXT
         ) WITHOUT ROWID
     ''')
 
@@ -245,8 +248,16 @@ def process_entity_data(qid):
         print(f"Error processing {qid}: {e}")
         return {}, {}, {}, []
 
+def load_catalog_descriptions():
+    if not os.path.exists(CATALOG_DESCRIPTIONS_FILE):
+        return {}
+    with open(CATALOG_DESCRIPTIONS_FILE, 'r', encoding='utf-8') as f:
+        return {wid: v.get('description') for wid, v in json.load(f).items()}
+
 def main():
     ensure_directory(WIKIDATA_DIR)
+    catalog_descriptions = load_catalog_descriptions()
+    missing_descriptions = {}
     print(f"Initializing DB: {OUTPUT_DB}")
     conn = init_db(OUTPUT_DB)
     final_db = {}
@@ -299,8 +310,11 @@ def main():
             ))
 
             for cat in catalogs_list:
-                cursor.execute('INSERT OR IGNORE INTO Catalogs (catalogWid, catalogName) VALUES (?, ?)',
-                               (cat['cat_qid'], cat['cat_name']))
+                description = catalog_descriptions.get(cat['cat_qid'])
+                if not description:
+                    missing_descriptions[cat['cat_qid']] = cat['cat_name']
+                cursor.execute('INSERT OR IGNORE INTO Catalogs (catalogWid, catalogName, catalogDescription) VALUES (?, ?, ?)',
+                               (cat['cat_qid'], cat['cat_name'], description))
                 cursor.execute('INSERT OR REPLACE INTO CatalogIds (wikidataid, catalogWid, catalogId) VALUES (?, ?, ?)',
                                (qid, cat['cat_qid'], cat['code']))
                 # CatalogIds Logic here if needed...
@@ -337,6 +351,10 @@ def main():
         final_db[group_key] = enriched_items
 
     conn.commit()
+    if missing_descriptions:
+        print(f"Catalogs without description in {CATALOG_DESCRIPTIONS_FILE}: {len(missing_descriptions)}")
+        for wid, name in sorted(missing_descriptions.items()):
+            print(f"  {wid}\t{name}")
     conn.isolation_level = None
     conn.cursor().execute("PRAGMA page_size = 4096") # Larger page size can help slightly with blobs/text
     conn.cursor().execute("VACUUM")

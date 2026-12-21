@@ -253,7 +253,7 @@ function hours(minutes) {
 		return dictionary["1_hour"];
 	} else {
 		var hours = Math.floor(minutes / 60);
-	return (tts ? hours.toString() : ogg_dist(hours)) + " " + dictionary["hours"]; 
+	return (tts ? hours.toString() : ogg_dist(hours, true)) + " " + dictionary["hours"]; 
 	}
 }
 
@@ -566,15 +566,21 @@ function getAttentionString(type) {
 	}
 }
 
-function ogg_dist(distance) {
+function ogg_dist(distance, exact) {
 	if (distance == 0) {
 		return "";
 	} else if (distance < 20) {
 		return Math.floor(distance).toString() + ".ogg ";
 	} else if (distance < 1000 && (distance % 50) == 0) {
 		return distance.toString() + ".ogg ";
-	} else if (distance < 30) {
+	} else if (distance < 100 && (distance % 5) == 0) {
+		// 25, 35, ... 95 are recorded as whole words
+		return distance.toString() + ".ogg ";
+	} else if (distance < 30 && exact) {
 		return "20.ogg " + ogg_dist(distance - 20);
+	} else if (distance < 30) {
+		// 21..29 need the prefix "huszon-", which is not recorded: round a distance to 20, 25 or 30
+		return ogg_dist(Math.round(distance / 5) * 5);
 	} else if (distance < 40) {
 		return "30.ogg " + ogg_dist(distance - 30);
 	} else if (distance < 50) {

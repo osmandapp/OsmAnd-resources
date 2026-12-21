@@ -640,8 +640,8 @@
 			<case tag="contour" value="depth" order="15"/>
 		</switch>
 		<switch point="false" addPoint="true" objectType="3">
-			<!-- depth fill above the sea and natural=water (3), below wetland, anchorage and the other areas (5) -->
-			<case tag="contourarea" value="depth" order="4"/>
+			<!-- depth fill above the sea, below wetland, anchorage, natural=water and the other areas (5) -->
+			<case tag="contourarea" value="depth" order="6"/>
 		</switch>
 		<!-- depthcontourslines -->
 	<!-- Point -->
@@ -770,7 +770,7 @@
 			<case tag="waterway" value="weir" order="10"/>
 			<case tag="landuse" value="residential" order="4"/>
 			<switch order="5">
-				<case tag="natural" value="water" order="3"/>
+				<case tag="natural" value="water"/>
 				<case tag="waterway" value="riverbank"/>
 				<case tag="aeroway" value="runway"/>
 				<case tag="aeroway" value="aerodrome"/>
@@ -785,6 +785,8 @@
 		<switch area="false" objectType="2" order="80">
 			<!-- default line -->
 			<case layer="-1" tag="" value="" order="11"/>
+			<case tag="man_made" value="pier" order="16"/>
+			<case tag="man_made" value="breakwater" order="16"/>
 			<case tag="" value="" order="12"/>
 			<case tag="power" value="line" order="96"/>
 			<case tag="power" value="minor_line" order="96"/>
@@ -1528,6 +1530,7 @@
 					<case minzoom="14" textSize="12" tag="natural" value="ridge" textOnPath="true" textDy="0"/>
 				</switch>
 				<apply_if nightMode="true" textColor="$naturalTextColor" textHaloRadius="$textHaloRadiusNight" textHaloColor="#88464234"/>
+				<apply_if minzoom="13" additional="seamark:restricted_area:category" disable="true"/>
 			</switch>
 
 			<switch textColor="#654321" textWrapWidth="25" textHaloColor="#aafddb8f" textHaloRadius="$textHaloRadiusDay" textItalic="true">
@@ -3104,7 +3107,10 @@
 				<case additional="seamark:small_craft_facility:category=visitors_mooring" icon="seamark_small_craft_facility_visitors_mooring" icon_shift_py="-0.5"/>
 			</switch>
 
-			<case minzoom="16" tag="leisure" value="slipway" icon="seamark_small_craft_facility_slipway" shield="seamark_small_craft_facility_shield"/>
+			<switch minzoom="16" icon="seamark_small_craft_facility_slipway" shield="seamark_small_craft_facility_shield">
+				<case tag="leisure" value="slipway"/>
+				<case tag="osmand_leisure" value="slipway"/>
+			</switch>
 
 			<case minzoom="12" tag="seamark:type" value="production_area" iconVisibleSize="32" intersectionSizeFactor="0.5">
 				<case additional="seamark:production_area:category=wind_farm" icon="seamark_landmark_windmotor" icon_shift_py="-0.5"/>
@@ -3286,6 +3292,10 @@
 
 			<case minzoom="15" tag="seamark:type" value="rescue_station" icon="seamark_rescue_station"/>
 
+			<case minzoom="17" tag="emergency" value="life_ring" icon="seamark_life_ring">
+				<apply_if nightMode="true" icon="seamark_life_ring_night"/>
+			</case>
+
 			<case minzoom="15" tag="seamark:type" value="turning_basin" icon="seamark_notice_information_turningarea" icon__1="seamark_notice_information_bg" shield="seamark_restriction_shield"/>
 
 			<!-- INT-1 K Section Rocks, Wrecks and Obstructions -->
@@ -3352,7 +3362,7 @@
 				<apply_if additional="observatory:type=astronomical" icon="astronomical_observatory" shield="astronomical_observatory_shield"/>
 			</case>
 
-			<case minzoom="16" tag="man_made" value="monitoring_station" icon="man_made_monitoring_station_radar" shield="monitoring_station_radar_shield"/>
+			<case minzoom="16" tag="man_made" value="monitoring_station" icon="radar" shield="monitoring_station_radar_shield"/>
 			<case minzoom="16" tag="man_made" value="mast" icon="man_made_mast" shield="mast_shield"/>
 			<switch iconOrder="121">
 				<case minzoom="16" tag="man_made" value="water_tower" icon="man_made_water_tower" shield="water_tower_shield"/>

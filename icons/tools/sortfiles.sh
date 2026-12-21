@@ -457,6 +457,7 @@ icon_alias amenity_bus_station transport_bus_station2
 icon_alias public_transport_station transport_bus_station
 icon_alias public_transport_stop_position transport_bus_stop2
 icon_alias highway_bus_stop transport_bus_stop
+icon_alias highway_hitchhiking transport_hitchhiking_stop
 icon_alias topo_bus_stop topo_topo_bus_stop
 icon_alias highway_bus_stop_small functional-icons_bus_stop_small
 icon_alias highway_bus_stop_small_night functional-icons_bus_stop_small_night
@@ -1935,6 +1936,8 @@ icon seamark_pylon_power
 icon seamark_radar_reflector 
 icon seamark_waterfall 
 icon seamark_rescue_station 
+icon seamark_life_ring 
+icon seamark_life_ring_night 
 icon_alias seamark_seaplane_landing_area seamark_small_seaplane_landing_area
 
 icon seamark_rock_awash 

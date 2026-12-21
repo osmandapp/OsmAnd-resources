@@ -101,7 +101,7 @@ function populateDictionary(tts) {
     // OTHER PROMPTS
     dictionary["location_lost"] = tts? "אבד אות GPS": "location_lost.ogg";
     dictionary["location_recovered"] = tts? "אות GPS חזר": "location_recovered.ogg";
-    dictionary["off_route"] = tts? "סטית מהמסלול ב": "off_route.ogg";
+    dictionary["off_route"] = tts? "סטית מהמסלול במרחק": "off_route.ogg";
     dictionary["back_on_route"] = tts? "חזרת למסלול": "back_on_route.ogg";
 
     // STREET NAME PREPOSITIONS
@@ -127,11 +127,12 @@ function populateDictionary(tts) {
 
     // TIME SUPPORT
     dictionary["time"] = tts? "זמן": "time.ogg";
-    dictionary["hour"] = tts? "שעה": "hour.ogg";
+    dictionary["1_hour"] = tts? "שעה אחת": "1_hour.ogg";
     dictionary["hours"] = tts? "שעות": "hours.ogg";
     dictionary["less_a_minute"] = tts? "פחות מדקה": "less_a_minute.ogg";
-    dictionary["minute"] = tts? "דקה": "minute.ogg";
+    dictionary["1_minute"] = tts? "דקה אחת": "1_minute.ogg";
     dictionary["minutes"] = tts? "דקות": "minutes.ogg";
+    dictionary["2_minutes"] = tts? "שתי דקות": "2_minutes.ogg";
 }
 
 
@@ -216,9 +217,9 @@ function time(seconds) {
     } else if (minutes % 60 == 0 && tts) {
         return hours(minutes);
     } else if (minutes % 60 == 1 && tts) {
-        return hours(minutes) + " " + dictionary["1"] + " " + dictionary["minute"];
+        return hours(minutes) + " " + dictionary["1_minute"];
     } else if (minutes % 60 == 2 && tts) {
-	return hours(minutes) + " " + dictionary["2"] + " " + dictionary["minutes"];
+        return hours(minutes) + " " + dictionary["2_minutes"];
     } else if (tts) {
         return hours(minutes) + " " + (minutes % 60).toString() + " " + dictionary["minutes"];
     } else { // No tts
@@ -236,9 +237,11 @@ function time(seconds) {
 function hours(minutes) {
     if (minutes < 60) {
         return "";
+    } else if (minutes < 120) {
+        return dictionary["1_hour"];
     } else {
-        var hours = minutes / 60;
-        return (!tts? ogg_dist(Math.floor(hours)): Math.floor(hours).toString()) + " " + (hours === 1? dictionary["hour"]: dictionary["hours"]);
+        var hours = Math.floor(minutes / 60);
+        return (!tts? ogg_dist(hours): hours.toString()) + " " + dictionary["hours"];
     }
 }
 
@@ -287,6 +290,8 @@ function take_exit(turnType, dist, exitString, exitInt, streetName) {
 function take_exit_name(streetName) {
     if (Object.keys(streetName).length == 0 || (streetName["toDest"] == "" && streetName["toStreetName"] == "") ||!tts) {
         return "";
+    } else if (streetName["toStreetName"] == "") {
+        return dictionary["toward"] + " " + streetName["toDest"];
     } else if (streetName["toDest"]!= "") {
         return dictionary["onto"] + " " + streetName["toStreetName"] + " " + dictionary["toward"] + " " + streetName["toDest"];
     } else if (streetName["toStreetName"]!= "") {

@@ -225,13 +225,13 @@
 			strokeWidth_3 - text shadow radius
 			color_3 - text shadow color
 			-->
-			<case color="#222222" strokeWidth="1" shadowRadius="1" shadowColor="#44f1eae4" strokeWidth_2="0" color_2="#000000" strokeWidth_3="3" color_3="#99f1eae4">
-				<apply_if nightMode="true" color="#999999" color_2="#aaaaaa" color_3="#33000000" shadowColor="#33002a2a"/>
+			<case color="#222222" strokeWidth="1" shadowRadius="1" shadowColor="#ccffffff" strokeWidth_2="0" color_2="#000000" strokeWidth_3="3" color_3="#99f1eae4">
+				<apply_if nightMode="true" color="#999999" color_2="#aaaaaa" color_3="#99000000" shadowColor="#99000000"/>
 			</case>
 		</renderingAttribute>
 		<renderingAttribute name="rulerCircleAlt">
-			<case color="#aaffffff" strokeWidth="1" shadowRadius="1" shadowColor="#33222222" strokeWidth_2="0" color_2="#000000" strokeWidth_3="2" color_3="#99f1eae4">
-				<apply_if nightMode="true" color="#333333" color_2="#333333" shadowColor="#55999999"/>
+			<case color="#aaffffff" strokeWidth="1" shadowRadius="1" shadowColor="#99000000" strokeWidth_2="0" color_2="#000000" strokeWidth_3="2" color_3="#99f1eae4">
+				<apply_if nightMode="true" color_2="#dddddd" color_3="#99000000"/>
 			</case>
 		</renderingAttribute>
 
@@ -387,7 +387,7 @@
 		<renderingAttribute name="polygonMinSizeToDisplay">
 			<!-- Minimum polygon size in pixels -->
 			<case moreDetailed="true" attrIntValue="10"/>
-			<case attrIntValue="75"/>
+			<case attrIntValue="25"/>
 		</renderingAttribute>
 
 		<renderingAttribute name="roadDensityZoomTile">
@@ -3373,6 +3373,8 @@
 				<!-- default line -->
 				<case layer="-1" tag="" value="" order="12"/>
 				<case additional="layer=-2" tag="" value="" order="11"/>
+				<case tag="man_made" value="pier" order="16"/>
+				<case tag="man_made" value="breakwater" order="16"/>
 				<case tag="" value="" order="13"/>
 				<!-- Highways: 35-57, bridges 70-88 -->
 				<switch>
@@ -5485,6 +5487,7 @@
 					<case minzoom="17" tag="public_transport" value="platform" nameTag="local_ref" textOnPath="true" textOrder="71" intersectionMargin="15"/>
 					<case minzoom="17" tag="public_transport" value="platform" nameTag="ref" textOnPath="true" textOrder="71" intersectionMargin="15"/>-->
 					<case tag="highway" value="bus_stop" nameTag="" textOrder="73"/>
+					<case minzoom="17" tag="highway" value="hitchhiking" nameTag="" textOrder="73"/>
 					<case tag="amenity" value="bus_station" nameTag="" textOrder="68"/>
 					<switch baseAppMode="public_transport" tag="railway" value="tram_stop" textOrder="20">
 						<case nameTag="" nameTag2="ref"/>
@@ -7119,7 +7122,7 @@
 						<case minzoom="17" tag="healthcare" value="" icon="healthcare"/>
 						<apply_if nightMode="true" shield="red_round_night_shield" iconVisibleSize="36"/>
 					</switch>
-					<case minzoom="16" tag="highway" value="emergency_bay" icon="emergency_bay" shield="blue_round_shield"/>
+					<case hideIcons="false" minzoom="16" tag="highway" value="emergency_bay" icon="emergency_bay" shield="blue_round_shield"/>
 					<case minzoom="16" tag="amenity" value="fire_station" icon="amenity_fire_station" iconVisibleSize="26" shield="red_round_shield" iconOrder="85">
 						<apply_if nightMode="true" shield="red_round_night_shield"/>
 					</case>
@@ -7944,6 +7947,7 @@
 					<case minzoom="16" tag="man_made" value="survey_point" icon="man_made_survey_point" shield="survey_point_shield"/>
 					<case minzoom="16" tag="man_made" value="water_tower" icon="man_made_water_tower" shield="water_tower_shield"/>
 					<case minzoom="18" tag="man_made" value="water_works" icon="water_works"/>
+					<case minzoom="16" tag="man_made" value="wastewater_plant" icon="wastewater_plant"/>
 
 					<case minzoom="17" tag="landuse" value="landfill" icon="landfill" shield="landfill_shield" iconOrder="100" iconVisibleSize="20" intersectionSizeFactor="1.3">
 						<apply_if nightMode="true" shield=""/>
@@ -8288,7 +8292,7 @@
 						<case minzoom="17" tag="shop" value="tool_hire" icon="shop_tool_hire"/>
 						<case minzoom="17" tag="shop" value="toys" icon="shop_toys"/>
 						<case minzoom="17" tag="shop" value="trade" icon="shop_trade"/>
-						<case minzoom="17" tag="shop" value="travel_agency" icon="shop_travel_agent"/>
+						<case minzoom="17" tag="shop" value="travel_agency" icon="travel_agent"/>
 						<case minzoom="17" tag="shop" value="trophy" icon="shop_trophy"/>
 						<case minzoom="17" tag="shop" value="tyres" icon="shop_tyres"/>
 						<case minzoom="17" tag="shop" value="vacuum_cleaner" icon="shop_vacuum_cleaner"/>
@@ -8723,6 +8727,13 @@
 							<apply_if moreDetailed="true" additional="shelter=yes" shield="blue_square_shelter_yes_night_shield" intersectionSizeFactor="0.9"/>
 						</apply_if>
 					</switch>
+				</apply_if>
+			</switch>
+
+			<switch hideIcons="false" iconOrder="82">
+				<case tag="highway" value="hitchhiking"/>
+				<apply_if minzoom="17" icon="highway_hitchhiking" shield="blue_square_shield" iconVisibleSize="22" iconOrder="82" intersectionMargin="3">
+					<apply_if nightMode="true" shield="blue_square_night_shield"/>
 				</apply_if>
 			</switch>
 
@@ -9298,6 +9309,8 @@
 				<case minzoom="$landuseIndustrialMinZoom" tag="landuse" value="industrial" color="$landuseIndustrialColor">
 					<apply_if additional="industrial=port" color="$portColor" color_2="#AAAAAA" strokeWidth_2="1"/>
 				</case>
+				<case minzoom="13" tag="man_made" value="wastewater_plant" color="$landuseIndustrialColor"/>
+				<case minzoom="13" tag="man_made" value="water_works" color="$landuseIndustrialColor"/>
 				<case minzoom="12" tag="harbour" value="yes" color="$null" color_2="#44999999" strokeWidth_2="2"/>
 				<case minzoom="12" tag="landuse" value="railway" color="$landuseRailwayColor"/>
 				<case minzoom="12" tag="landuse" value="depot" color="$landuseRailwayColor"/>
@@ -9492,6 +9505,7 @@
 					</switch>
 				</apply>
 			</switch>
+			<case minzoom="15" tag="leisure" value="slipway" color="$serviceRoadColor" color_2="$serviceHighwayAreaShadowColor" strokeWidth_2=":1"/>
 			<case minzoom="16" tag="man_made" value="reinforced_slope" color="#d6d6d6">
 				<apply_if nightMode="true" color="#222222"/>
 			</case>
@@ -11876,6 +11890,14 @@
 			<apply_if maxzoom="13" strokeWidth="0.6"/>
 			<apply_if minzoom="14" maxzoom="15" strokeWidth="1.5:1.5"/>
 			<apply_if minzoom="16" strokeWidth="3:3"/>
+		</case>
+
+		<case minzoom="15" tag="leisure" value="slipway" color="$serviceRoadColor">
+			<apply_if maxzoom="15" strokeWidth="1.5:1.5"/>
+			<apply_if minzoom="16" maxzoom="16" strokeWidth="3:3"/>
+			<apply_if minzoom="17" maxzoom="17" strokeWidth="4:4"/>
+			<apply_if minzoom="18" maxzoom="18" strokeWidth="5.5:5.5"/>
+			<apply_if minzoom="19" strokeWidth="7:7"/>
 		</case>
 
 		<case noPolygons="false" minzoom="12" tag="man_made" value="cutline" color="#d6f1d4" color_2="#bbbbbb">
