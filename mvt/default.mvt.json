@@ -5,7 +5,7 @@
   "sources": {
     "osm": {
       "type": "vector",
-      "tiles": ["https://test.osmand.net/vector/{z}/{x}/{y}.mvt"],
+      "tiles": ["https://test.osmand.net/vector/{z}/{x}/{y}.mvt?v=2"],
       "minzoom": 0,
       "maxzoom": 15,
       "buffer": 128
@@ -445,15 +445,22 @@
       "source": "osm",
       "source-layer": "osmand",
       "filter": [
-        "any",
-        ["==", ["get", "natural"], "water"],
-        ["==", ["get", "landuse"], "reservoir"],
-        ["==", ["get", "landuse"], "basin"],
-        ["==", ["get", "landuse"], "water"],
-        ["==", ["get", "waterway"], "riverbank"]
+        "all",
+        ["==", ["geometry-type"], "Polygon"],
+        [
+          "any",
+          ["==", ["get", "natural"], "water"],
+          ["==", ["get", "landuse"], "reservoir"],
+          ["==", ["get", "landuse"], "basin"],
+          ["==", ["get", "landuse"], "water"],
+          ["==", ["get", "waterway"], "riverbank"]
+        ]
       ],
       "layout": {"visibility": "visible"},
-      "paint": {"fill-color": "#80c0ff"},
+      "paint": {
+        "fill-color": "#80c0ff",
+        "fill-opacity": ["case", ["==", ["get", "intermittent"], "yes"], 0.6, 1]
+      },
       "note": "https://www.openstreetmap.org/relation/6200028 (place natural=water after landuse=residential)"
     },
     {
@@ -950,8 +957,12 @@
       "type": "fill",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 10,
-      "filter": ["all", ["==", ["get", "aeroway"], "aerodrome"]],
+      "minzoom": 9,
+      "filter": [
+        "all",
+        ["==", ["get", "aeroway"], "aerodrome"],
+        ["any", [">=", ["zoom"], 10], ["all", ["has", "iata"], ["!=", ["get", "aerodrome:type"], "military"]]]
+      ],
       "layout": {"visibility": "visible"},
       "paint": {"fill-color": "#e8e8e8", "fill-opacity": 0.6}
     },
@@ -1067,7 +1078,7 @@
       "type": "line",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 6,
+      "minzoom": 5,
       "filter": ["all", ["==", ["get", "route"], "ferry"]],
       "paint": {
         "line-color": "rgba(83, 168, 221, 1)",
@@ -1610,7 +1621,7 @@
       "type": "line",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 10,
+      "minzoom": 9,
       "filter": [
         "all",
         ["==", ["get", "waterway"], "canal"],
@@ -2689,7 +2700,7 @@
       "type": "line",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 8,
+      "minzoom": 7,
       "filter": [
         "all",
         ["==", ["get", "highway"], "secondary"],
@@ -2705,6 +2716,8 @@
           "interpolate",
           ["linear"],
           ["zoom"],
+          7,
+          1.5,
           8,
           2.5,
           11,
@@ -3142,8 +3155,8 @@
       ],
       "layout": {"line-cap": "butt"},
       "paint": {
-        "line-color": "rgba(163, 163, 163, 1)",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 13, 3.4, 18, 10],
+        "line-color": ["interpolate", ["linear"], ["zoom"], 12, "#a3a3a3", 13, "#969696", 14, "#a3a3a3"],
+        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 1.1, 13, 2.8, 14, 4.72, 18, 10],
         "line-opacity": 1
       }
     },
@@ -3164,7 +3177,7 @@
       "layout": {"line-cap": "round"},
       "paint": {
         "line-color": "#e8e8e8",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 12, 2.5, 18, 7.5]
+        "line-width": ["interpolate", ["linear"], ["zoom"], 13, 2.1, 14, 4.17, 18, 7.5]
       }
     },
     {
@@ -3344,7 +3357,7 @@
       "type": "line",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 8,
+      "minzoom": 7,
       "filter": [
         "all",
         ["==", ["get", "highway"], "secondary"],
@@ -3360,6 +3373,8 @@
           "interpolate",
           ["linear"],
           ["zoom"],
+          7,
+          1,
           8,
           2,
           11,
@@ -3614,8 +3629,18 @@
       ],
       "layout": {"visibility": "visible"},
       "paint": {
-        "line-color": "rgba(130, 130, 130, 1)",
-        "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.6, 18, 3]
+        "line-color": [
+          "interpolate", ["linear"], ["zoom"],
+          13, ["case", ["==", ["get", "service"], "spur"], "#b8b8b8", "#828282"],
+          14, "#828282"
+        ],
+        "line-width": [
+          "interpolate", ["linear"], ["zoom"],
+          7, ["case", ["==", ["get", "service"], "spur"], 0.3, 0.6],
+          13, ["case", ["==", ["get", "service"], "spur"], 0.8, 1.91],
+          14, 2.13,
+          18, 3
+        ]
       }
     },
     {
@@ -5798,7 +5823,7 @@
       "type": "line",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 2,
+      "minzoom": 1,
       "filter": [
         "all",
         ["==", ["get", "admin_level"], "2"],
@@ -14526,7 +14551,7 @@
       "type": "symbol",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 2,
+      "minzoom": 1,
       "maxzoom": 4,
       "filter": ["all", ["has", "osmand_large_state"]],
       "layout": {
@@ -14553,7 +14578,7 @@
       "type": "symbol",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 5,
+      "minzoom": 4,
       "maxzoom": 17,
       "filter": [
         "all",
@@ -14608,7 +14633,7 @@
       "type": "symbol",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 2,
+      "minzoom": 1,
       "maxzoom": 7,
       "filter": ["all", ["==", ["get", "place"], "country"]],
       "layout": {
@@ -14800,15 +14825,34 @@
       }
     },
     {
+      "id": "aerodrome-abandoned",
+      "type": "symbol",
+      "source": "osm",
+      "source-layer": "osmand",
+      "minzoom": 14,
+      "filter": [
+        "all",
+        [
+          "any",
+          ["==", ["get", "abandoned:aeroway"], "aerodrome"],
+          ["all", ["==", ["get", "aeroway"], "aerodrome"], ["==", ["get", "abandoned"], "yes"]]
+        ],
+        ["!=", ["get", "hide_caption"], "yes"]
+      ],
+      "layout": {"icon-image": "aeroway_aerodrome_abandoned", "icon-size": 0.5}
+    },
+    {
       "id": "aerodrome-label",
       "type": "symbol",
       "source": "osm",
       "source-layer": "osmand",
-      "minzoom": 10,
+      "minzoom": 9,
       "filter": [
         "all",
         ["has", "name"],
         ["==", ["get", "aeroway"], "aerodrome"],
+        ["any", [">=", ["zoom"], 10], ["all", ["has", "iata"], ["!=", ["get", "aerodrome:type"], "military"]]],
+        ["!=", ["get", "abandoned:aeroway"], "aerodrome"],
         ["!=", ["get", "abandoned"], "yes"],
         ["!=", ["get", "hide_caption"], "yes"]
       ],
@@ -14820,7 +14864,18 @@
         "text-max-width": 10,
         "text-offset": [0, 1],
         "visibility": "visible",
-        "icon-image": "aeroway_aerodrome",
+        "icon-image": [
+          "case",
+          ["any", ["==", ["get", "large_aerodrome"], "yes"], ["has", "iata"], ["has", "icao"], ["has", "faa"]],
+          "aeroway_aerodrome",
+          "aeroway_aerodrome_small"
+        ],
+        "symbol-sort-key": [
+          "case",
+          ["any", ["==", ["get", "large_aerodrome"], "yes"], ["has", "iata"], ["has", "icao"], ["has", "faa"]],
+          71,
+          100
+        ],
         "text-justify": "auto",
         "text-radial-offset": 1,
         "icon-size": 0.5
