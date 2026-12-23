@@ -2,7 +2,7 @@
 //
 // (X) Basic navigation prompts: route (re)calculated (with distance and time support), turns, roundabouts, u-turns, straight/follow, arrival
 // (X) Announce nearby point names (destination / intermediate / GPX waypoint / favorites / POI)
-// (X) Attention prompts: SPEED_CAMERA; SPEED_LIMIT; BORDER_CONTROL; RAILWAY; TRAFFIC_CALMING; TOLL_BOOTH; STOP; PEDESTRIAN; MAXIMUM; TUNNEL
+// (X) Attention prompts: SPEED_CAMERA; SPEED_LIMIT; BORDER_CONTROL; RAILWAY; TRAM; TRAFFIC_CALMING; TOLL_BOOTH; STOP; PEDESTRIAN; MAXIMUM; TUNNEL
 // (X) Other prompts: gps lost, off route, back to route
 // (X) Street name and prepositions (onto / on / to) and street destination (toward) support
 // (X) Distance unit support (meters / feet / yard)
@@ -100,6 +100,7 @@ function populateDictionary(tts) {
 	dictionary["red_light_camera"] = tts ? "roodlichtcamera" : "red_light_camera.ogg";
 	dictionary["border_control"] = tts ? "grenscontrole" : "border_control.ogg";
 	dictionary["railroad_crossing"] = tts ? "spoorweg overgang" : "railroad_crossing.ogg";
+	dictionary["tram_crossing"] = tts ? "tramovergang" : "railroad_crossing.ogg";
 	dictionary["traffic_calming"] = tts ? "verkeersdrempel" : "traffic_calming.ogg";
 	dictionary["toll_booth"] = tts ? "tol poort" : "toll_booth.ogg";
 	// de spatie is nodig voor een betere uitspraak
@@ -535,6 +536,9 @@ function getAttentionString(type) {
 			break;
 		case "RAILWAY":
 			return dictionary["railroad_crossing"];
+			break;
+		case "TRAM":
+			return dictionary["tram_crossing"];
 			break;
 		case "TRAFFIC_CALMING":
 			return dictionary["traffic_calming"];

@@ -17,7 +17,7 @@
 //
 // (X) Basic navigation prompts: route (re)calculated (with distance and time support), turns, roundabouts, u-turns, straight/follow, arrival
 // (X) Announce nearby point names (destination / intermediate / GPX waypoint / favorites / POI)
-// (X) Attention prompts: SPEED_CAMERA; SPEED_LIMIT; BORDER_CONTROL; RAILWAY; TRAFFIC_CALMING; TOLL_BOOTH; STOP; PEDESTRIAN; MAXIMUM; TUNNEL
+// (X) Attention prompts: SPEED_CAMERA; SPEED_LIMIT; BORDER_CONTROL; RAILWAY; TRAM; TRAFFIC_CALMING; TOLL_BOOTH; STOP; PEDESTRIAN; MAXIMUM; TUNNEL
 // (X) Other prompts: gps lost, off route, back to route
 // (X) Street name and prepositions (onto / on / to) and street destination (toward) support
 // (X) Distance unit support (meters / feet / yard)
@@ -115,6 +115,7 @@ function populateDictionary(tts) {
 	// 『国境 検問徐』と間に半角スペースを入れて『所』の代わりに『徐』という字にすると良い。
 	dictionary["border_control"] = tts ? "出入国管理があります" : "border_control.ogg"; //国境検問所の所をしょとN2TTSが読むため。半角スペースは国境をこっきょうと読ませるため。
 	dictionary["railroad_crossing"] = tts ? "踏切があります" : "railroad_crossing.ogg";
+	dictionary["tram_crossing"] = tts ? "路面電車の踏切があります" : "railroad_crossing.ogg";
 	dictionary["traffic_calming"] = tts ? "減速帯があります" : "traffic_calming.ogg";
 	dictionary["toll_booth"] = tts ? "料金所があります" : "toll_booth.ogg"; // Googleは『りょうきんじょ』N2TTSは『りょうきんしょ』だが、どちらの読みも正しいので漢字表記に戻した。
 	dictionary["stop"] = tts ? "一時停止です" : "stop.ogg";
@@ -616,6 +617,9 @@ function getAttentionString(type) {
 			break;
 		case "RAILWAY":
 			return dictionary["railroad_crossing"];
+			break;
+		case "TRAM":
+			return dictionary["tram_crossing"];
 			break;
 		case "TRAFFIC_CALMING":
 			return dictionary["traffic_calming"];
