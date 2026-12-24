@@ -2712,15 +2712,64 @@
 	<routingProfile name="boat" restrictionsAware="true" minSpeed="3.0" defaultSpeed="11.0" maxSpeed="66.7" onewayAware="true" baseProfile="boat">
 		<parameter id="height" name="Height" description="Maximum vehicle height to be permitted on the route" type="numeric" values="0,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30" valueDescriptions="-,1.5m,2m,2.5m,3m,3.5m,4m,4.5m,5m,5.5m,6m,6.5m,7m,7.5m,8m,8.5m,9m,9.5m,10m,11m,12m,13m,14m,15m,16m,17m,18m,19m,20m,21m,22m,23m,24m,25m,26m,27m,28m,29m,30m"/>
 		<parameter id="width" name="Width" description="Maximum vehicle width to be permitted on the route" type="numeric" values="0,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,11,12,13,14,15" valueDescriptions="-,1.5m,2m,2.5m,3m,3.5m,4m,4.5m,5m,5.5m,6m,6.5m,7m,7.5m,8m,8.5m,9m,9.5m,10m,11m,12m,13m,14m,15m"/>
+		<parameter id="length" name="Length" description="Maximum vessel length to be permitted on the route" type="numeric" values="0,3,4,5,6,7,8,9,9.5,10,12,15,18,20,22,25,30,38.5,40,50,60,80,110,135,190" valueDescriptions="-,3m,4m,5m,6m,7m,8m,9m,9.5m,10m,12m,15m,18m,20m,22m,25m,30m,38.5m,40m,50m,60m,80m,110m,135m,190m"/>
+		<parameter id="boat_type" name="Boat type" description="Type of boat used for access restrictions" type="numeric" values="0,1,2,3,4" valueDescriptions="-,Motorboat,Sailboat,Canoe,Ship" default="0"/>
 		<parameter id="allow_streams" name="Allow streams" description="Allow streams and drains" type="boolean"/>
 		<parameter id="allow_intermittent" name="Allow intermittent" description="Allow intermittent water ways" type="boolean"/>
 		<parameter id="allow_ferries" name="Allow ferries" description="Allow ferries" type="boolean"/>
 
 		<way attribute="access">
 			<select value="-1" t="osmand_change" v="delete"/>
+			<select value="-1" t="maxlength">
+				<gt value1=":length" value2="$maxlength" type="length"/>
+			</select>
+			<eq value1=":boat_type" value2="1">
+				<select value="-1" t="motorboat" v="no"/>
+				<select value="-1" t="motorboat" v="private"/>
+				<select value="-1" t="motorboat" v="permit"/>
+				<select value="1" t="motorboat" v="yes"/>
+				<select value="1" t="motorboat" v="permissive"/>
+				<select value="1" t="motorboat" v="designated"/>
+				<select value="1" t="motorboat" v="destination"/>
+				<select value="1" t="motorboat" v="customers"/>
+				<select value="1" t="motorboat" v="official"/>
+			</eq>
+			<eq value1=":boat_type" value2="2">
+				<select value="-1" t="sailboat" v="no"/>
+				<select value="-1" t="sailboat" v="private"/>
+				<select value="-1" t="sailboat" v="permit"/>
+				<select value="1" t="sailboat" v="yes"/>
+				<select value="1" t="sailboat" v="permissive"/>
+				<select value="1" t="sailboat" v="designated"/>
+				<select value="1" t="sailboat" v="destination"/>
+				<select value="1" t="sailboat" v="customers"/>
+				<select value="1" t="sailboat" v="official"/>
+			</eq>
+			<eq value1=":boat_type" value2="3">
+				<select value="-1" t="canoe" v="no"/>
+				<select value="-1" t="canoe" v="private"/>
+				<select value="-1" t="canoe" v="permit"/>
+				<select value="1" t="canoe" v="yes"/>
+				<select value="1" t="canoe" v="permissive"/>
+				<select value="1" t="canoe" v="designated"/>
+				<select value="1" t="canoe" v="destination"/>
+				<select value="1" t="canoe" v="customers"/>
+				<select value="1" t="canoe" v="official"/>
+			</eq>
+			<eq value1=":boat_type" value2="4">
+				<select value="-1" t="ship" v="no"/>
+				<select value="-1" t="ship" v="private"/>
+				<select value="-1" t="ship" v="permit"/>
+				<select value="1" t="ship" v="yes"/>
+				<select value="1" t="ship" v="permissive"/>
+				<select value="1" t="ship" v="designated"/>
+				<select value="1" t="ship" v="destination"/>
+				<select value="1" t="ship" v="customers"/>
+				<select value="1" t="ship" v="official"/>
+			</eq>
 			<select value="-1" t="access" v="no"/>
-			<select value="1"  t="access" v="yes"/>
 			<select value="-1" t="access" v="private"/>
+			<select value="1"  t="access" v="yes"/>
 			<select value="1" t="boat" v="yes"/>
 			<select value="1" t="lock" v="yes"/>
 			<select value="-1" t="tunnel" v="culvert"/>
@@ -2769,6 +2818,18 @@
 		</way>
 
 		<way attribute="oneway">
+			<eq value1=":boat_type" value2="3">
+				<select value="1" t="oneway:canoe" v="yes"/>
+				<select value="1" t="oneway:canoe" v="1"/>
+				<select value="0" t="oneway:canoe" v="no"/>
+				<select value="0" t="oneway:canoe" v="0"/>
+				<select value="-1" t="oneway:canoe" v="-1"/>
+			</eq>
+			<select value="1" t="oneway:boat" v="yes"/>
+			<select value="1" t="oneway:boat" v="1"/>
+			<select value="0" t="oneway:boat" v="no"/>
+			<select value="0" t="oneway:boat" v="0"/>
+			<select value="-1" t="oneway:boat" v="-1"/>
 			<select value="1" t="oneway" v="yes"/>
 			<select value="1" t="oneway" v="1"/>
 			<select value="-1" t="oneway" v="-1"/>
