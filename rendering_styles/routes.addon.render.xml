@@ -20,6 +20,8 @@
 		type="boolean" possibleValues="" category="routes"/>
 	<renderingProperty attr="hikingRoutesOSMC" name="Hiking symbol overlay" description="Render symbols of OSMC hiking traces"
 		type="string" possibleValues="walkingRoutesOSMC,walkingRoutesScopeOSMC,walkingRoutesOSMCNodes" defaultValueDescription="disabled" category="routes"/>
+	<renderingProperty attr="showHikingNodeNetworkRoutes" name="Node network hiking routes" description="Show node network hiking routes together with other hiking routes"
+		type="boolean" possibleValues="" category="routes"/>
 	<renderingProperty attr="horseRoutes" name="Horse routes" description="Horse routes"
 		type="boolean" possibleValues="" category="routes"/>
 	<renderingProperty attr="whiteWaterSports" name="Whitewater sports" description="Whitewater sports"
@@ -39,7 +41,7 @@
 			<renderingClass name=".mtb_scale_uphill" title="MTB uphill scale" enable="true"
 						inner-names="1,2,3,4,5" inner-title="Scale $class"
 						inner-legend-object="route_type_way=cycling;mtb:scale:uphill=$class"/>
-			<renderingClass name=".mtb_scale_imba" title="MTB IMBA scale" enable="true"
+			<renderingClass name=".mtb_scale_imba" title="MTB IMBA scale" enable="false"
 						inner-names="0,1,2,3,4" inner-title="Scale $class"
 						inner-legend-object="osmand_mtb_scale_imba=trail;mtb:scale:imba=$class"/>
 		</renderingClass>
@@ -51,8 +53,8 @@
 				<renderingClass name=".lwn" title="Local" enable="true" legend-object="route_type=foot;route_activity_type=hiking;network=lwn"/>
 				<renderingClass name=".unclassified" title="Unclassified" enable="true" legend-object="route_type=foot;route_activity_type=hiking"/>
 			</renderingClass>
-			<renderingClass name=".node_network_nodes" title="Node networks: nodes" enable="true" legend-object="node_network_point=rwn;rwn_ref=16"/>
-			<renderingClass name=".node_network_segments" title="Node networks: segments" enable="true" legend-object="route_type=foot;route_activity_type=hiking;node_network=rwn"/>
+			<renderingClass name=".node_network_nodes" title="Node networks: nodes" enable="false" legend-object="node_network_point=rwn;rwn_ref=16"/>
+			<renderingClass name=".node_network_segments" title="Node networks: segments" enable="false" legend-object="route_type=foot;route_activity_type=hiking;node_network=rwn"/>
 			<renderingClass name=".color" title="Color" enable="true" category="ui_hidden">
 				<renderingClass name=".classification" title="Classification" enable="true"/>
 				<renderingClass name=".route_marker" title="Route marker" enable="true"/> <!-- not implemented for node_network_segments / node_network_nodes! -->
@@ -66,8 +68,8 @@
 				<renderingClass name=".lcn" title="Local" enable="true" legend-object="route_type=cycling;route_activity_type=road_cycling;network=lcn"/>
 				<renderingClass name=".unclassified" title="Unclassified" enable="true" legend-object="route_type=cycling;route_activity_type=road_cycling"/>
 			</renderingClass>
-			<renderingClass name=".node_network_nodes" title="Node networks: nodes" enable="true" legend-object="node_network_point=rcn;rcn_ref=16"/>
-			<renderingClass name=".node_network_segments" title="Node networks: segments" enable="true" legend-object="route_type=cycling;route_activity_type=road_cycling;node_network=rcn"/>
+			<renderingClass name=".node_network_nodes" title="Node networks: nodes" enable="false" legend-object="node_network_point=rcn;rcn_ref=16"/>
+			<renderingClass name=".node_network_segments" title="Node networks: segments" enable="false" legend-object="route_type=cycling;route_activity_type=road_cycling;node_network=rcn"/>
 			<renderingClass name=".color" title="Color" enable="true" category="ui_hidden">
 				<renderingClass name=".classification" title="Classification" enable="true"/>
 				<renderingClass name=".route_marker" title="Route marker" enable="true"/> <!-- not implemented for node_network_segments! -->
@@ -700,34 +702,42 @@
 				<case tag="node_network_point" value="iwn" nameTag="iwn_ref">
 					<apply_if hikingRoutesOSMC="walkingRoutesScopeOSMC" textColor="$iwnNodeTextColor"/>
 					<apply_if hikingRoutesOSMC="walkingRoutesOSMCNodes" textColor="$iwnNodeTextColor" rClass=".route.hiking.color.classification"/>
+					<apply_if showHikingNodeNetworkRoutes="true" textColor="$iwnNodeTextColor"/>
 				</case>
 				<case tag="node_network_point" value="nwn" nameTag="nwn_ref">
 					<apply_if hikingRoutesOSMC="walkingRoutesScopeOSMC" textColor="$nwnNodeTextColor"/>
 					<apply_if hikingRoutesOSMC="walkingRoutesOSMCNodes" textColor="$nwnNodeTextColor" rClass=".route.hiking.color.classification"/>
+					<apply_if showHikingNodeNetworkRoutes="true" textColor="$nwnNodeTextColor"/>
 				</case>
 				<case tag="node_network_point" value="rwn" nameTag="rwn_ref">
 					<apply_if hikingRoutesOSMC="walkingRoutesScopeOSMC" textColor="$rwnNodeTextColor"/>
 					<apply_if hikingRoutesOSMC="walkingRoutesOSMCNodes" textColor="$rwnNodeTextColor" rClass=".route.hiking.color.classification"/>
+					<apply_if showHikingNodeNetworkRoutes="true" textColor="$rwnNodeTextColor"/>
 				</case>
 				<case tag="node_network_point" value="lwn" nameTag="lwn_ref">
 					<apply_if hikingRoutesOSMC="walkingRoutesScopeOSMC" textColor="$lwnNodeTextColor"/>
 					<apply_if hikingRoutesOSMC="walkingRoutesOSMCNodes" textColor="$lwnNodeTextColor" rClass=".route.hiking.color.classification"/>
+					<apply_if showHikingNodeNetworkRoutes="true" textColor="$lwnNodeTextColor"/>
 				</case>
 				<case tag="node_network_point" value="multiple" nameTag="iwn_ref">
 					<apply_if hikingRoutesOSMC="walkingRoutesScopeOSMC" textColor="$iwnNodeTextColor"/>
 					<apply_if hikingRoutesOSMC="walkingRoutesOSMCNodes" textColor="$iwnNodeTextColor" rClass=".route.hiking.color.classification"/>
+					<apply_if showHikingNodeNetworkRoutes="true" textColor="$iwnNodeTextColor"/>
 				</case>
 				<case tag="node_network_point" value="multiple" nameTag="nwn_ref">
 					<apply_if hikingRoutesOSMC="walkingRoutesScopeOSMC" textColor="$nwnNodeTextColor"/>
 					<apply_if hikingRoutesOSMC="walkingRoutesOSMCNodes" textColor="$nwnNodeTextColor" rClass=".route.hiking.color.classification"/>
+					<apply_if showHikingNodeNetworkRoutes="true" textColor="$nwnNodeTextColor"/>
 				</case>
 				<case tag="node_network_point" value="multiple" nameTag="rwn_ref">
 					<apply_if hikingRoutesOSMC="walkingRoutesScopeOSMC" textColor="$rwnNodeTextColor"/>
 					<apply_if hikingRoutesOSMC="walkingRoutesOSMCNodes" textColor="$rwnNodeTextColor" rClass=".route.hiking.color.classification"/>
+					<apply_if showHikingNodeNetworkRoutes="true" textColor="$rwnNodeTextColor"/>
 				</case>
 				<case tag="node_network_point" value="multiple" nameTag="lwn_ref">
 					<apply_if hikingRoutesOSMC="walkingRoutesScopeOSMC" textColor="$lwnNodeTextColor"/>
 					<apply_if hikingRoutesOSMC="walkingRoutesOSMCNodes" textColor="$lwnNodeTextColor" rClass=".route.hiking.color.classification"/>
+					<apply_if showHikingNodeNetworkRoutes="true" textColor="$lwnNodeTextColor"/>
 				</case>
 				<apply>
 					<switch>
@@ -738,6 +748,9 @@
 							<apply_if nightMode="true" textHaloColor="#55000000"/>
 						</case>
 						<case hikingRoutesOSMC="walkingRoutesOSMCNodes" textHaloColor="#ccffffff">
+							<apply_if nightMode="true" textHaloColor="#55000000"/>
+						</case>
+						<case showHikingNodeNetworkRoutes="true" textHaloColor="#ccffffff">
 							<apply_if nightMode="true" textHaloColor="#55000000"/>
 						</case>
 						<apply_if maxzoom="13" textSize="13"/>
@@ -1338,6 +1351,8 @@
 									<apply_if additional="track_color=purple" color="$osmcPurpleColor" rClass=".route.hiking.color.route_marker"/>
 									<apply_if additional="track_color=pink" color="$osmcPinkColor" rClass=".route.hiking.color.route_marker"/>
 									<apply_if additional="track_color=teal" color="$osmcTealColor" rClass=".route.hiking.color.route_marker"/>
+									<!-- the color depends on the waymark, so the legend shows no color -->
+									<apply_if legend="true" color="$null"/>
 								</switch>
 							</apply>
 						</switch>
@@ -1347,6 +1362,19 @@
 							<case additional="node_network=rwn" color="$rwnNodeNetworkColor" rClass=".route.hiking.color.classification"/>
 							<case additional="node_network=lwn" color="$lwnNodeNetworkColor" rClass=".route.hiking.color.classification"/>
 							<case additional="!node_network"/>
+							<apply_if maxzoom="12" pathEffect="11_1"/>
+							<apply_if minzoom="13" maxzoom="13" pathEffect="15_2"/>
+							<apply_if minzoom="14" maxzoom="14" pathEffect="20_2"/>
+							<apply_if minzoom="15" maxzoom="15" pathEffect="25_2"/>
+							<apply_if minzoom="16" maxzoom="16" pathEffect="32_3"/>
+							<apply_if minzoom="17" maxzoom="17" pathEffect="40_3"/>
+							<apply_if minzoom="18" pathEffect="50_3"/>
+						</switch>
+						<switch showHikingNodeNetworkRoutes="true" cap="BUTT" rClass=".route.hiking.node_network_segments">
+							<case additional="node_network=iwn" color="$iwnNodeNetworkColor"/>
+							<case additional="node_network=nwn" color="$nwnNodeNetworkColor"/>
+							<case additional="node_network=rwn" color="$rwnNodeNetworkColor"/>
+							<case additional="node_network=lwn" color="$lwnNodeNetworkColor"/>
 							<apply_if maxzoom="12" pathEffect="11_1"/>
 							<apply_if minzoom="13" maxzoom="13" pathEffect="15_2"/>
 							<apply_if minzoom="14" maxzoom="14" pathEffect="20_2"/>
