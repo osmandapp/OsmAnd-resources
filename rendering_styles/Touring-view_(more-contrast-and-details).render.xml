@@ -1311,14 +1311,14 @@
 						<case additional="footway=crossing" strokeWidth="0.1"/>
 					</case>
 					<apply color="$null" pathEffect_5="">
-						<case additional="sac_scale=hiking" color_5="$sacScaleColorT1"/>
-						<case additional="sac_scale=mountain_hiking" color_5="$sacScaleColorT2"/>
-						<case additional="sac_scale=demanding_mountain_hiking" color_5="$sacScaleColorT3"/>
-						<case additional="sac_scale=alpine_hiking" color_5="$sacScaleColorT4"/>
-						<case additional="sac_scale=demanding_alpine_hiking" color_5="$sacScaleColorT5">
+						<case additional="sac_scale=hiking" color_5="$sacScaleColorT1" rClass=".road.alpinehiking.sac.t1"/>
+						<case additional="sac_scale=mountain_hiking" color_5="$sacScaleColorT2" rClass=".road.alpinehiking.sac.t2"/>
+						<case additional="sac_scale=demanding_mountain_hiking" color_5="$sacScaleColorT3" rClass=".road.alpinehiking.sac.t3"/>
+						<case additional="sac_scale=alpine_hiking" color_5="$sacScaleColorT4" rClass=".road.alpinehiking.sac.t4"/>
+						<case additional="sac_scale=demanding_alpine_hiking" color_5="$sacScaleColorT5" rClass=".road.alpinehiking.sac.t5">
 							<apply_if nightMode="true" color_5="#666666"/>
 						</case>
-						<case additional="sac_scale=difficult_alpine_hiking" color_5="$sacScaleColorT6"/>
+						<case additional="sac_scale=difficult_alpine_hiking" color_5="$sacScaleColorT6" rClass=".road.alpinehiking.sac.t6"/>
 
 						<!-- No recognized SAC value -->
 						<case color_5="$pathColor" pathEffect_5="4_2">
@@ -1334,12 +1334,12 @@
 
 						<!-- 2023-07 CAI scheme support (applies mostly to the entire relation!). Falls back to SAC where no CAI tagging -->
 						<!--         For CAI rendering use the highest equivalent SAC grade as per https://wiki.openstreetmap.org/wiki/Proposal:Cai_scale -->
-						<apply_if alpineHikingScaleScheme="caiScale">
-							<case additional="cai_scale=t" color_5="$sacScaleColorT1"/><!-- is less than SAC hiking -->
-							<case additional="cai_scale=e" color_5="$sacScaleColorT1"/><!-- is about SAC hiking -->
-							<case additional="cai_scale=ee" color_5="$sacScaleColorT3"/><!-- is up to SAC demanding_mountain_hiking -->
-							<case additional="cai_scale=eai" color_5="$sacScaleColorT4"/><!-- is up to SAC alpine_hiking -->
-							<switch><!-- is up to SAC difficult_alpine_hiking -->
+						<apply_if rClass=".road.alpinehiking.cai">
+							<case additional="cai_scale=t" color_5="$sacScaleColorT1" rClass=".road.alpinehiking.cai.t"/><!-- is less than SAC hiking -->
+							<case additional="cai_scale=e" color_5="$sacScaleColorT1" rClass=".road.alpinehiking.cai.e"/><!-- is about SAC hiking -->
+							<case additional="cai_scale=ee" color_5="$sacScaleColorT3" rClass=".road.alpinehiking.cai.ee"/><!-- is up to SAC demanding_mountain_hiking -->
+							<case additional="cai_scale=eai" color_5="$sacScaleColorT4" rClass=".road.alpinehiking.cai.eai"/><!-- is up to SAC alpine_hiking -->
+							<switch rClass=".road.alpinehiking.cai.eea"><!-- is up to SAC difficult_alpine_hiking -->
 								<case additional="cai_scale=eea"/>
 								<case additional="cai_scale=eea:f"/>
 								<case additional="cai_scale=eea:pd"/>
@@ -1355,10 +1355,10 @@
 					<apply_if additional="path=climbing_access" color_5="$climbingAccessColor"/>
 
 					<!-- Indicate intermediate/bad/horrible/no trail_visibility -->
-					<apply_if additional="trail_visibility=intermediate" pathEffect_5="10_3"/>
-					<apply_if additional="trail_visibility=bad" pathEffect_5="5_3"/>
-					<apply_if additional="trail_visibility=horrible" pathEffect_5="3_3"/>
-					<apply_if additional="trail_visibility=no" pathEffect_5="2_3"/>
+					<apply_if additional="trail_visibility=intermediate" pathEffect_5="10_3" rClass=".road.alpinehiking.visibility.intermediate"/>
+					<apply_if additional="trail_visibility=bad" pathEffect_5="5_3" rClass=".road.alpinehiking.visibility.bad"/>
+					<apply_if additional="trail_visibility=horrible" pathEffect_5="3_3" rClass=".road.alpinehiking.visibility.horrible"/>
+					<apply_if additional="trail_visibility=no" pathEffect_5="2_3" rClass=".road.alpinehiking.visibility.no"/>
 
 				</switch>
 
