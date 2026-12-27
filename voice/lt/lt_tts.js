@@ -419,7 +419,48 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + " " + distance(dist, "nom") + (tts ? ", " : " ") + dictionary["time"] + " " + time(timeVal, "acc") + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist, grm_case) {
+	var words = {
+		"tenths_of_a_mile_nom": "dešimtadaliai jūrmylės",
+		"tenths_of_a_mile_gen": "dešimtadalių jūrmylės",
+		"tenths_of_a_mile_acc": "dešimtadalius jūrmylės",
+		"around_1_mile_nom": "maždaug viena jūrmylė",
+		"around_1_mile_gen": "maždaug vienos jūrmylės",
+		"around_1_mile_acc": "maždaug vieną jūrmylę",
+		"miles_1_nom": "jūrmylė",
+		"miles_1_gen": "jūrmylės",
+		"miles_1_acc": "jūrmylę",
+		"miles_2_nom": "jūrmylės",
+		"miles_2_gen": "jūrmylių",
+		"miles_2_acc": "jūrmyles",
+		"miles_0_nom": "jūrmylių",
+		"miles_0_gen": "jūrmylių",
+		"miles_0_acc": "jūrmylių"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist, grm_case);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist, grm_case) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist, grm_case);
+	}
 	var kms = Math.round(dist/1000.0);
 	var miles = Math.round(dist/1609.3);
 	switch (metricConst) {

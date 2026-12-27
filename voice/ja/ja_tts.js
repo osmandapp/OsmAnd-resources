@@ -178,7 +178,36 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + (tts ? "。" : " ") + distance(dist) + (tts ? "、" : " ") + dictionary["time"] + " " + time(timeVal);
 }
 
+function nautical_distance(dist) {
+	var words = {
+		"around_1_mile": "およそ1海里",
+		"miles": "海里",
+		"tenths_of_a_mile": "10ぶんの"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist);
+	}
 	// 日本語だと数字と単位(時間、分、メートル、キロメートル、マイル)の間にある『+ " " +』を抜くと、TTS読み上げが自然になるので削除した。
 	// 距離と時間と分の単位とdictionary["toward"]の読み上げ前の+ " " +は抜いてもOK。
 	switch (metricConst) {
@@ -591,6 +620,7 @@ function speed_alarm(maxSpeed, speed) {
 				return dictionary["exceed_limit"] + (tts ? "、" : " ") + maxSpeed.toString() + dictionary["kmh"];
 				break;
 			case "nm-f":
+			case "nm-y":
 				return dictionary["exceed_limit"] + (tts ? "、" : " ") + maxSpeed.toString() + dictionary["mph"];
 				break;
 		}

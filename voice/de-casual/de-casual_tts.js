@@ -194,7 +194,39 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is1"] + " " + distance(dist, "nominativ") + " " + dictionary["route_is2"] + (tts ? ", " : " ") + dictionary["time"] + " " + time(timeVal) + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist, declension) {
+	var words = {
+		"tenths_of_a_mile_nominativ": "Zehntel Seemeilen",
+		"tenths_of_a_mile_dativ": "Zehntel Seemeilen",
+		"around_1_mile_nominativ": "rund eine Seemeile",
+		"around_1_mile_dativ": "rund einer Seemeile",
+		"miles_nominativ": "Seemeilen",
+		"miles_dativ": "Seemeilen"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist, declension);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist, declension) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist, declension);
+	}
 	switch (metricConst) {
 		case "km-m":
 			if (dist < 17 ) {

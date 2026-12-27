@@ -247,7 +247,38 @@ function hours(minutes) {
 	}
 }
 
+function nautical_distance(dist) {
+	var words = {
+		"1mile": "морську милю",
+		"2mili": "морські милі",
+		"5mil": "морських миль",
+		"around_1_mile": "приблизно однієї морської милі",
+		"tenths_of_a_mile": " десятих морської милі"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist);
+	}
 	switch (metricConst) {
 		case "km-m":
 			if (dist < 17) {
@@ -273,7 +304,7 @@ function distance(dist) {
 			} else if (dist < 2414) {
 				return dictionary["around_1_mile"];
 			} else {
-				return (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3))) + " " + plural_mi(dist/1609.3);
+				return (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3))) + " " + plural_mi(Math.round(dist/1609.3));
 			}
 			break;
 		case "mi-m":
@@ -287,7 +318,7 @@ function distance(dist) {
 			} else if (dist < 2414) {
 				return dictionary["around_1_mile"];
 			} else {
-				return (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3))) + " " + plural_mi(dist/1609.3);
+				return (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3))) + " " + plural_mi(Math.round(dist/1609.3));
 			}
 			break;
 		case "mi-y":
@@ -300,7 +331,7 @@ function distance(dist) {
 			} else if (dist < 2414) {
 				return dictionary["around_1_mile"];
 			} else {
-				return (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3))) + " " + plural_mi(dist/1609.3);
+				return (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3))) + " " + plural_mi(Math.round(dist/1609.3));
 			}
 			break;
 	}

@@ -152,7 +152,39 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + " " + distance(dist) + " " + dictionary["time"] + " " + time(timeVal) + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist) {
+	var words = {
+		"around_1_mile": "kuhusu maili moja ya baharini",
+		"miles": "maili za baharini"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		if (tts && dist < 1575) {
+			metricConst = metrics;
+			return words["miles"] + " 0." + Math.round(dist/185.2);
+		}
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist);
+	}
 	switch (metricConst) {
 		case "km-m":
 			if (dist < 17 ) {
@@ -179,7 +211,7 @@ function distance(dist) {
 			} else if (dist < 2414) {
 				return dictionary["around_1_mile"];
 			} else if (dist < 16093) {
-				return dictionary["around"] + " " + " " + dictionary["miles"] (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
+				return dictionary["around"] + " " + dictionary["miles"] + " " + (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
 			} else {
 				return dictionary["miles"] + " " + (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
 			}
@@ -194,7 +226,7 @@ function distance(dist) {
 			} else if (dist < 2414) {
 				return dictionary["around_1_mile"];
 			} else if (dist < 16093) {
-				return dictionary["around"] + " " + " " + dictionary["miles"] (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
+				return dictionary["around"] + " " + dictionary["miles"] + " " + (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
 			} else {
 				return dictionary["miles"] + " " + (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
 			}
@@ -209,7 +241,7 @@ function distance(dist) {
 			} else if (dist < 2414) {
 				return dictionary["around_1_mile"];
 			} else if (dist < 16093) {
-				return dictionary["around"] + " " + " " + dictionary["miles"] (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
+				return dictionary["around"] + " " + dictionary["miles"] + " " + (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
 			} else {
 				return dictionary["miles"] + " " + (tts ? Math.round(dist/1609.3).toString() : ogg_dist(Math.round(dist/1609.3)));
 			}

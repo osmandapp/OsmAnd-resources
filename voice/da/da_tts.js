@@ -152,7 +152,36 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + " " + distance(dist) + " " + dictionary["time"] + " " + time(timeVal) + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist) {
+	var words = {
+		"around_1_mile": "omkring 1 sømil",
+		"miles": "sømil",
+		"tenths_of_a_mile": "tiendedele af en sømil"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist);
+	}
 	switch (metricConst) {
 		case "km-m":
 			if (dist < 17 ) {
