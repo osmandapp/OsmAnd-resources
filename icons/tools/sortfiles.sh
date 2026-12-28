@@ -3358,6 +3358,7 @@ icon_alias_no_mx osmc_gray_triangle osmc_gray_triangle
 icon_alias_no_mx osmc_green_wheelchair osmc_green_wheelchair
 icon_alias_no_mx osmc_green_z osmc_green_z
 icon_alias_no_mx osmc_heart osmc_heart
+icon_alias_no_mx osmc_eurovelo osmc_eurovelo
 icon_alias_no_mx osmc_hiker osmc_hiker
 icon_alias_no_mx osmc_mine osmc_mine
 icon_alias_no_mx osmc_purple_bar osmc_purple_bar
