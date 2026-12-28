@@ -2794,6 +2794,10 @@
 			<case nightMode="true" attrColorValue="#aa777777"/>
 			<case attrColorValue="#66525252"/>
 		</renderingAttribute>
+		<renderingAttribute name="pisteRouteColor">
+			<case nightMode="true" attrColorValue="#80bd7bd0"/>
+			<case attrColorValue="#60c80bff"/>
+		</renderingAttribute>
 		<renderingAttribute name="pisteDifficultyNoviceColor">
 			<case nightMode="true" attrColorValue="#146813"/>
 			<case attrColorValue="#3FB959"/>
@@ -3957,6 +3961,7 @@
 				<case tag="osmand" value="file_trackline"/>
 				<case tag="osmand" value="file_routeline"/>
 				<case tag="route" value="segment" order="100"/>
+				<case tag="route_type" value="winter_sport" order="10"/>
 			</switch>
 			<apply_if hideUnderground="true">
 				<apply_if layer="-1" order="-1">
@@ -4662,6 +4667,15 @@
 					<case maxzoom="17" textSize="16"/>
 					<case minzoom="18" textSize="18"/>
 					<apply_if nightMode="true" textColor="#ffffff" textHaloColor="#77777777"/>
+				</apply>
+			</switch>
+
+			<switch showSkiSlopes="true" minzoom="12" tag="route_type" value="winter_sport" additional="route_activity_type=skiing" textOrder="43" textMinDistance="60" rClass=".route.piste">
+				<case nameTag="piste:name" nameTag2="piste:ref"/>
+				<case nameTag="" nameTag2="ref"/>
+				<case nameTag="piste:ref"/>
+				<apply textOnPath="true" textBold="true" textColor="#ffffff" textHaloColor="$pisteRouteColor" textHaloRadius="1" textSize="12">
+					<apply_if minzoom="16" textSize="14"/>
 				</apply>
 			</switch>
 
@@ -11855,6 +11869,13 @@
 			</apply_if>
 			<apply_if baseAppMode="car" layer="-1" disable="true"/>
 		</switch>
+
+		<case showSkiSlopes="true" minzoom="11" tag="route_type" value="winter_sport" additional="route_activity_type=skiing" color="$pisteRouteColor" cap="ROUND" rClass=".route.piste">
+			<apply_if maxzoom="12" strokeWidth="1.5:1.5"/>
+			<apply_if minzoom="13" maxzoom="13" strokeWidth="2:2"/>
+			<apply_if minzoom="14" maxzoom="15" strokeWidth="3.5:3.5"/>
+			<apply_if minzoom="16" strokeWidth="5:5"/>
+		</case>
 
 		<switch showSkiSlopes="true" minzoom="13" color="$pisteDefaultColor">
 			<case tag="piste:type" value="connection"/>
