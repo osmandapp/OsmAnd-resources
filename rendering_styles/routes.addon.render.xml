@@ -90,24 +90,36 @@
 
 
 	<renderingAttribute name="cycleRoutelcnColor">
+		<case maxzoom="13" attrColorValue="#cf00d7">
+			<apply_if nightMode="true" attrColorValue="#e052e6"/>
+		</case>
 		<case engine_v1="false" attrColorValue="#450000ff"/>
 		<case attrColorValue="#600000ff">
 			<apply_if nightMode="true" attrColorValue="#80006bff"/>
 		</case>
 	</renderingAttribute>
 	<renderingAttribute name="cycleRoutercnColor">
+		<case maxzoom="13" attrColorValue="#ff6600">
+			<apply_if nightMode="true" attrColorValue="#ff8533"/>
+		</case>
 		<case engine_v1="false" attrColorValue="#45ff00ff"/>
 		<case attrColorValue="#60ff00ff">
 			<apply_if nightMode="true" attrColorValue="#70ff00ff"/>
 		</case>
 	</renderingAttribute>
 	<renderingAttribute name="cycleRoutencnColor">
+		<case maxzoom="13" attrColorValue="#0000ff">
+			<apply_if nightMode="true" attrColorValue="#4d8dff"/>
+		</case>
 		<case engine_v1="false" attrColorValue="#45ff4000"/>
 		<case attrColorValue="#60ff4000">
 			<apply_if nightMode="true" attrColorValue="#70ff4000"/>
 		</case>
 	</renderingAttribute>
 	<renderingAttribute name="cycleRouteicnColor">
+		<case maxzoom="13" attrColorValue="#d94545">
+			<apply_if nightMode="true" attrColorValue="#ff6b6b"/>
+		</case>
 		<case engine_v1="false" attrColorValue="#45ff0000"/>
 		<case attrColorValue="#60ff0000">
 			<apply_if nightMode="true" attrColorValue="#70ff0000"/>
@@ -537,7 +549,12 @@
 			</switch>
 			<case tag="route_type" value="cycling">
 				<apply_if additional="route_activity_type=mountain_biking" order="187"/>
-				<apply_if additional="route_activity_type=road_cycling" order="186"/>
+				<apply_if additional="route_activity_type=road_cycling" order="186">
+					<apply_if additional="node_network" order="185"/>
+					<apply_if additional="network=ncn" order="187"/>
+					<apply_if additional="network=rcn" order="188"/>
+					<apply_if additional="network=lcn" order="189"/>
+				</apply_if>
 			</case>
 			<case tag="route_type_way" value="cycling" order="190"/>
 			<case tag="route_type" value="foot">
@@ -637,7 +654,7 @@
 			<switch minzoom="11" legend="false" textBold="true">
 				<!-- old way to display -->
 
-				<switch showCycleNodeNetworkRoutes="true" rClass=".route.bicycle.node_network_nodes">
+				<switch minzoom="13" showCycleNodeNetworkRoutes="true" rClass=".route.bicycle.node_network_nodes">
 					<case tag="node_network_point" value="lcn" nameTag="lcn_ref" textOrder="37"/>
 					<case tag="node_network_point" value="multiple" nameTag="lcn_ref" textOrder="37"/>
 					<case tag="node_network_point" value="rcn"  nameTag="rcn_ref" textOrder="38"/>
@@ -647,7 +664,7 @@
 					<case tag="node_network_point" value="icn" nameTag="icn_ref" textOrder="39"/>
 					<case tag="node_network_point" value="multiple" nameTag="icn_ref" textOrder="39"/>
 				</switch>
-				<switch showCycleNodeNetworkRoutes="true" rClass=".route.bicycle.node_network_nodes">
+				<switch minzoom="13" showCycleNodeNetworkRoutes="true" rClass=".route.bicycle.node_network_nodes">
 					<case tag="multiple_node_networks" value="true" nameTag="lcn_ref_value" textOrder="37"/>
 					<case tag="multiple_node_networks" value="true" nameTag="rcn_ref_value" textOrder="38"/>
 					<case tag="multiple_node_networks" value="true" nameTag="ncn_ref_value" textOrder="39"/>
@@ -763,12 +780,12 @@
 			<case minzoom="12" showMtbRoutes="true" tag="route_type_way" value="cycling" textBold="true" textColor="$mtbRouteTextColor" rClass=".route.mtb">
 				<apply_if nightMode="true" textHaloColor="#99000000"/>
 			</case>
-			<switch minzoom="12" showCycleRoutes="true" tag="route_type" value="cycling" additional="route_activity_type=road_cycling" rClass=".route.bicycle">
+			<switch minzoom="9" showCycleRoutes="true" tag="route_type" value="cycling" additional="route_activity_type=road_cycling" rClass=".route.bicycle">
 				<case additional="network=icn" rClass=".route.bicycle.road_network.icn"/>
 				<case additional="network=ncn" rClass=".route.bicycle.road_network.ncn"/>
-				<case additional="network=rcn" rClass=".route.bicycle.road_network.rcn"/>
-				<case additional="network=lcn" rClass=".route.bicycle.road_network.lcn"/>
-				<case additional="!network" rClass=".route.bicycle.road_network.unclassified"/>
+				<case minzoom="12" additional="network=rcn" rClass=".route.bicycle.road_network.rcn"/>
+				<case minzoom="13" additional="network=lcn" rClass=".route.bicycle.road_network.lcn"/>
+				<case minzoom="13" additional="!network" rClass=".route.bicycle.road_network.unclassified"/>
 				<apply_if additional="node_network" disable="true"/>
 <!--				<case showCycleNodeNetworkRoutes="true" additional="!node_network" disable="true"/>-->
 				<apply textBold="true" textColor="$cycleRouteTextColor" textHaloColor="$cycleRouteTextHaloColor"/>
@@ -783,7 +800,11 @@
 					<case additional="!network" rClass=".route.hiking.routes.unclassified"/>
 					<apply_if nightMode="true" textHaloColor="#aa0800a0"/>
 				</switch>
-				<case minzoom="10" hikingRoutesOSMC="walkingRoutesScopeOSMC"/>
+				<case maxzoom="12" hikingRoutesOSMC="walkingRoutesScopeOSMC" additional="node_network" disable="true"/>
+				<case hikingRoutesOSMC="walkingRoutesScopeOSMC" additional="network=iwn"/>
+				<case hikingRoutesOSMC="walkingRoutesScopeOSMC" additional="network=nwn"/>
+				<case minzoom="12" hikingRoutesOSMC="walkingRoutesScopeOSMC" additional="network=rwn"/>
+				<case minzoom="13" hikingRoutesOSMC="walkingRoutesScopeOSMC"/>
 				<case minzoom="12" hikingRoutesOSMC="walkingRoutesOSMCNodes" additional="!node_network" disable="true"/>
 				<apply textBold="true" textColor="$hikingRoutesTextColor" textHaloColor="#ccebf4ff"/>
 			</switch>
@@ -801,7 +822,7 @@
 			<apply>
 				<switch>
 					<switch>
-						<case nameTag="" nameTag2="ref" textOnPath="true" textHaloRadius="1"/>
+						<case minzoom="12" nameTag="" nameTag2="ref" textOnPath="true" textHaloRadius="1"/>
 						<case showMtbRoutes="true" nameTag="mtb:name" textOnPath="true" textHaloRadius="1"/>
 						<apply_if maxzoom="12" textSize="11"/>
 						<apply_if minzoom="13" maxzoom="15" textSize="12"/>
@@ -1082,10 +1103,10 @@
 			</apply>
 		</switch>
 
-		<switch minzoom="11" tag="route_type" value="cycling" cap="ROUND" rClass=".route.bicycle">
+		<switch minzoom="9" tag="route_type" value="cycling" cap="ROUND" rClass=".route.bicycle">
 			<switch additional="route_activity_type=road_cycling">
 				<case>
-					<switch minzoom="12">
+					<switch minzoom="9">
 						<case showCycleRoutes="true" additional="!node_network" rClass=".route.bicycle.road_network">
 							<case additional="network=icn" rClass=".route.bicycle.road_network.icn">
 								<apply color="$cycleRouteicnColor" rClass=".route.bicycle.color.classification"/>
@@ -1093,13 +1114,13 @@
 							<case additional="network=ncn" rClass=".route.bicycle.road_network.ncn">
 								<apply color="$cycleRoutencnColor" rClass=".route.bicycle.color.classification"/>
 							</case>
-							<case additional="network=rcn" rClass=".route.bicycle.road_network.rcn">
+							<case minzoom="12" additional="network=rcn" rClass=".route.bicycle.road_network.rcn">
 								<apply color="$cycleRoutercnColor" rClass=".route.bicycle.color.classification"/>
 							</case>
-							<case additional="network=lcn" rClass=".route.bicycle.road_network.lcn">
+							<case minzoom="13" additional="network=lcn" rClass=".route.bicycle.road_network.lcn">
 								<apply color="$cycleRoutelcnColor" rClass=".route.bicycle.color.classification"/>
 							</case>
-							<case additional="!network" color="$cycleRouteColor" rClass=".route.bicycle.road_network.unclassified"/>
+							<case minzoom="13" additional="!network" color="$cycleRouteColor" rClass=".route.bicycle.road_network.unclassified"/>
 							<!-- a switched-off network class must hide the route, not fall through to the route marker colors below -->
 							<case additional="network=icn"/>
 							<case additional="network=ncn"/>
@@ -1117,7 +1138,7 @@
 							<case additional="track_color=pink" color="$osmcPinkColor" rClass=".route.bicycle.color.route_marker"/>
 							<case additional="track_color=teal" color="$osmcTealColor" rClass=".route.bicycle.color.route_marker"/>
 						</case>
-						<case showCycleNodeNetworkRoutes="true" rClass=".route.bicycle.node_network_segments" cap="BUTT">
+						<case minzoom="13" showCycleNodeNetworkRoutes="true" rClass=".route.bicycle.node_network_segments" cap="BUTT">
 							<case additional="node_network=icn" color="$cycleRouteicnColor" rClass=".route.bicycle.color.classification"/>
 							<case additional="node_network=ncn" color="$cycleRoutencnColor" rClass=".route.bicycle.color.classification"/>
 							<case additional="node_network=rcn" color="$cycleRoutercnColor" rClass=".route.bicycle.color.classification"/>
@@ -1140,9 +1161,27 @@
 					<apply_if minzoom="16" maxzoom="16" strokeWidth="5:5"/>
 					<apply_if minzoom="17" maxzoom="17" strokeWidth="6:6"/>
 					<apply_if minzoom="18" strokeWidth="7:7"/>
+					<apply_if maxzoom="13" additional="network=icn">
+						<apply_if maxzoom="10" strokeWidth="4"/>
+						<apply_if minzoom="11" maxzoom="12" strokeWidth="6"/>
+						<apply_if minzoom="13" maxzoom="13" strokeWidth="8"/>
+					</apply_if>
+					<apply_if maxzoom="13" additional="network=ncn">
+						<apply_if maxzoom="10" strokeWidth="1.7"/>
+						<apply_if minzoom="11" maxzoom="12" strokeWidth="3"/>
+						<apply_if minzoom="13" maxzoom="13" strokeWidth="4.6"/>
+					</apply_if>
+					<apply_if maxzoom="13" additional="network=rcn">
+						<apply_if minzoom="11" maxzoom="12" strokeWidth="1.5"/>
+						<apply_if minzoom="13" maxzoom="13" strokeWidth="2.4"/>
+					</apply_if>
+					<apply_if maxzoom="13" additional="network=lcn">
+						<apply_if minzoom="13" maxzoom="13" strokeWidth="1.2"/>
+					</apply_if>
+					<apply_if maxzoom="13" additional="node_network" strokeWidth="1.1"/>
 				</case>
 			</switch>
-			<case showMtbRoutes="true" additional="route_activity_type=mountain_biking" color="$cycleRouteColor" cap="ROUND" rClass=".route.mtb">
+			<case minzoom="11" showMtbRoutes="true" additional="route_activity_type=mountain_biking" color="$cycleRouteColor" cap="ROUND" rClass=".route.mtb">
 				<apply_if maxzoom="11" strokeWidth="1:1" strokeWidth_2="1:1" strokeWidth__2="2:2"/>
 				<apply_if minzoom="11" maxzoom="12" strokeWidth="2:2" strokeWidth_2="2:2" strokeWidth__2="3:3"/>
 				<apply_if minzoom="13" maxzoom="13" strokeWidth="3:3" strokeWidth_2="3:3" strokeWidth__2="5:5"/>
@@ -1358,6 +1397,7 @@
 						<apply_if minzoom="18" strokeWidth="13:13"/>
 					</switch>
 					<switch hikingRoutesOSMC="walkingRoutesScopeOSMC">
+						<case maxzoom="12" additional="node_network"/>
 						<case additional="network=iwn" color="$iwnColor">
 							<apply_if maxzoom="10" strokeWidth="4"/>
 							<apply_if minzoom="11" maxzoom="12" strokeWidth="6"/>
@@ -1367,29 +1407,27 @@
 							<apply_if minzoom="17" strokeWidth="14"/>
 						</case>
 						<case additional="network=nwn" color="$nwnColor">
-							<apply_if maxzoom="10" strokeWidth="2"/>
+							<apply_if maxzoom="10" strokeWidth="1.7"/>
 							<apply_if minzoom="11" maxzoom="12" strokeWidth="3"/>
 							<apply_if minzoom="13" maxzoom="13" strokeWidth="4"/>
 							<apply_if minzoom="14" maxzoom="14" strokeWidth="7"/>
 							<apply_if minzoom="15" maxzoom="16" strokeWidth="9"/>
 							<apply_if minzoom="17" strokeWidth="11"/>
 						</case>
-						<case additional="network=rwn" color="$rwnColor">
-							<apply_if minzoom="10" maxzoom="10" strokeWidth="1.5"/>
-							<apply_if minzoom="11" maxzoom="12" strokeWidth="2"/>
+						<case minzoom="12" additional="network=rwn" color="$rwnColor">
+							<apply_if maxzoom="12" strokeWidth="2"/>
 							<apply_if minzoom="13" maxzoom="13" strokeWidth="3"/>
 							<apply_if minzoom="14" maxzoom="14" strokeWidth="5"/>
 							<apply_if minzoom="15" maxzoom="16" strokeWidth="7"/>
 							<apply_if minzoom="17" strokeWidth="9"/>
 						</case>
-						<case additional="network=lwn" color="$lwnColor">
-							<apply_if minzoom="12" maxzoom="12" strokeWidth="1"/>
+						<case minzoom="13" additional="network=lwn" color="$lwnColor">
 							<apply_if minzoom="13" maxzoom="13" strokeWidth="1.1"/>
 							<apply_if minzoom="14" maxzoom="14" strokeWidth="2.8"/>
 							<apply_if minzoom="15" maxzoom="16" strokeWidth="3.5"/>
 							<apply_if minzoom="17" strokeWidth="5"/>
 						</case>
-						<case additional="!network" color="#77ae27b3">
+						<case minzoom="13" additional="!network" color="#77ae27b3">
 							<apply_if maxzoom="13" strokeWidth="1.5"/>
 							<apply_if minzoom="14" maxzoom="14" strokeWidth="2.8"/>
 							<apply_if minzoom="15" maxzoom="16" strokeWidth="3.5"/>
