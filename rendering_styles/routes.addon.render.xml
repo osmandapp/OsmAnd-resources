@@ -34,8 +34,8 @@
 
 	<renderingClass name=".route" title="Route" enable="true">
 		<renderingClass name=".mtb" title="MTB routes" enable="true">
-			<renderingClass name=".mtb_scale" title="MTB scale" enable="true"
-						inner-names="0,1,2,3,4,5" inner-title="Scale $class"
+			<renderingClass name=".mtb_scale" title="Trail difficulty (MTB scale)" enable="true"
+						inner-names="0,1,2,3,4,5,6" inner-title="Scale $class"
 						inner-legend-object="route_type_way=cycling;mtb:scale=$class"/>
 			<!-- works together with mtb_scale -->
 			<renderingClass name=".mtb_scale_uphill" title="MTB uphill scale" enable="true"
@@ -84,7 +84,17 @@
 		<renderingClass name=".horse" title="Horse routes" enable="true" legend-object="route_type=other;route_activity_type=horse_riding"/>
 		<renderingClass name=".running" title="Running routes" enable="true" legend-object="route_type=foot;route_activity_type=road_running"/>
 		<renderingClass name=".fitness_trail" title="Fitness trails" enable="true" legend-object="route_type=other;route_activity_type=fitness"/>
-		<renderingClass name=".piste" title="Piste trails" enable="true"/>
+		<renderingClass name=".piste" title="Piste trails" enable="true">
+			<renderingClass name=".difficulty" title="Piste difficulty" enable="true">
+				<renderingClass name=".novice" title="Novice" enable="true" legend-object="piste:type=downhill;piste:difficulty=novice"/>
+				<renderingClass name=".easy" title="Easy" enable="true" legend-object="piste:type=downhill;piste:difficulty=easy"/>
+				<renderingClass name=".intermediate" title="Intermediate" enable="true" legend-object="piste:type=downhill;piste:difficulty=intermediate"/>
+				<renderingClass name=".advanced" title="Advanced" enable="true" legend-object="piste:type=downhill;piste:difficulty=advanced"/>
+				<renderingClass name=".expert" title="Expert" enable="true" legend-object="piste:type=downhill;piste:difficulty=expert"/>
+				<renderingClass name=".freeride" title="Freeride" enable="true" legend-object="piste:type=downhill;piste:difficulty=freeride"/>
+				<renderingClass name=".extreme" title="Extreme" enable="true" legend-object="piste:type=downhill;piste:difficulty=extreme"/>
+			</renderingClass>
+		</renderingClass>
 		<renderingClass name=".water_sport" title="Water routes" enable="true">
 			<renderingClass name=".canoe" title="Canoe routes" enable="true" legend-object="route_type=water_sport;route_activity_type=canoe"/>
 		</renderingClass>
@@ -773,9 +783,19 @@
 			<case minzoom="12" showMtbRoutes="true" tag="route_type" value="cycling" additional="route_activity_type=mountain_biking" textBold="true" textColor="$mtbRouteTextColor" rClass=".route.mtb">
 				<apply_if nightMode="true" textHaloColor="#99000000"/>
 			</case>
-			<case minzoom="12" showMtbRoutes="true" tag="route_type_way" value="cycling" textBold="true" textColor="$mtbRouteTextColor" rClass=".route.mtb">
+			<switch minzoom="12" showMtbRoutes="true" tag="route_type_way" value="cycling" rClass=".route.mtb">
+				<case additional="mtb:scale=0" rClass=".route.mtb.mtb_scale.0"/>
+				<case additional="mtb:scale=1" rClass=".route.mtb.mtb_scale.1"/>
+				<case additional="mtb:scale=2" rClass=".route.mtb.mtb_scale.2"/>
+				<case additional="mtb:scale=3" rClass=".route.mtb.mtb_scale.3"/>
+				<case additional="mtb:scale=4" rClass=".route.mtb.mtb_scale.4"/>
+				<case additional="mtb:scale=5" rClass=".route.mtb.mtb_scale.5"/>
+				<case additional="mtb:scale=6" rClass=".route.mtb.mtb_scale.6"/>
+				<case additional="mtb:scale=?" rClass=".route.mtb.mtb_scale"/>
+				<case additional="!mtb:scale" rClass=".route.mtb.mtb_scale"/>
+				<apply textBold="true" textColor="$mtbRouteTextColor"/>
 				<apply_if nightMode="true" textHaloColor="#99000000"/>
-			</case>
+			</switch>
 			<switch minzoom="12" showCycleRoutes="true" tag="route_type" value="cycling" additional="route_activity_type=road_cycling" rClass=".route.bicycle">
 				<case additional="network=icn" rClass=".route.bicycle.road_network.icn"/>
 				<case additional="network=ncn" rClass=".route.bicycle.road_network.ncn"/>

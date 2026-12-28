@@ -2794,6 +2794,43 @@
 			<case nightMode="true" attrColorValue="#aa777777"/>
 			<case attrColorValue="#66525252"/>
 		</renderingAttribute>
+		<renderingAttribute name="pisteDifficultyNoviceColor">
+			<case nightMode="true" attrColorValue="#146813"/>
+			<case attrColorValue="#3FB959"/>
+		</renderingAttribute>
+		<renderingAttribute name="pisteDifficultyEasyColor">
+			<case additional="piste_region=us_canada_au" attrColorValue="#5ee87b">
+				<apply_if nightMode="true" attrColorValue="#146813"/>
+			</case>
+			<case additional="piste_region=japan" attrColorValue="#5ee87b">
+				<apply_if nightMode="true" attrColorValue="#146813"/>
+			</case>
+			<case nightMode="true" attrColorValue="#29399f"/>
+			<case attrColorValue="#7d81e8"/>
+		</renderingAttribute>
+		<renderingAttribute name="pisteDifficultyIntermediateColor">
+			<case additional="piste_region=us_canada_au" attrColorValue="#818eef">
+				<apply_if nightMode="true" attrColorValue="#2938ad"/>
+			</case>
+			<case nightMode="true" attrColorValue="#721f1F"/>
+			<case attrColorValue="#e27b7a"/>
+		</renderingAttribute>
+		<renderingAttribute name="pisteDifficultyAdvancedColor">
+			<case nightMode="true" attrColorValue="#c4bb93"/>
+			<case attrColorValue="#4f4e49"/>
+		</renderingAttribute>
+		<renderingAttribute name="pisteDifficultyExpertColor">
+			<case nightMode="true" attrColorValue="#c4bb93"/>
+			<case attrColorValue="#4f4e49"/>
+		</renderingAttribute>
+		<renderingAttribute name="pisteDifficultyFreerideColor">
+			<case nightMode="true" attrColorValue="#938A0B"/>
+			<case attrColorValue="#fbe330"/>
+		</renderingAttribute>
+		<renderingAttribute name="pisteDifficultyExtremeColor">
+			<case nightMode="true" attrColorValue="#9f480e"/>
+			<case attrColorValue="#f78a4a"/>
+		</renderingAttribute>
 
 	
 	<!-- RENDERER CONCEPT: Concept of what is Rendered at what Zoom Level (Dr. Hardy Mueller, 2011-06-26)
@@ -4631,13 +4668,25 @@
 			<switch showSkiSlopes="true" minzoom="14" textOnPath="true" textColor="$aerialwayTextColorDay"
 				textHaloColor="$aerialwayTextHaloColorDay" textHaloRadius="$textHaloRadius">
 				<switch>
-					<case tag="piste:type" value="downhill" nameTag="shield_stub_name" additional="shield_fg" textShield="?shield_bg?" icon="?shield_fg?" />
-					<case tag="piste:type" value="skitour" nameTag="shield_stub_name" additional="shield_fg" textShield="?shield_bg?" icon="?shield_fg?" />
-					<case tag="piste:type" value="sled" nameTag="shield_stub_name" additional="shield_fg" textShield="?shield_bg?" icon="?shield_fg?" />
-					<case tag="piste:type" value="sleigh" nameTag="shield_stub_name" additional="shield_fg" textShield="?shield_bg?" icon="?shield_fg?" />
-					<case tag="piste:type" value="hike" nameTag="shield_stub_name" additional="shield_fg" textShield="?shield_bg?" icon="?shield_fg?" />
-					<case tag="piste:type" value="fatbike" nameTag="shield_stub_name" additional="shield_fg" textShield="?shield_bg?" icon="?shield_fg?" />
-					<apply textOnPath="false" textColor="#01000000" textHaloColor="#01000000"/>
+					<case tag="piste:type" value="downhill" nameTag="shield_stub_name" additional="shield_fg" rClass=".route.piste.difficulty"/>
+					<case tag="piste:type" value="skitour" nameTag="shield_stub_name" additional="shield_fg" rClass=".route.piste.difficulty"/>
+					<case tag="piste:type" value="sled" nameTag="shield_stub_name" additional="shield_fg" rClass=".route.piste.difficulty"/>
+					<case tag="piste:type" value="sleigh" nameTag="shield_stub_name" additional="shield_fg" rClass=".route.piste.difficulty"/>
+					<case tag="piste:type" value="hike" nameTag="shield_stub_name" additional="shield_fg" rClass=".route.piste.difficulty"/>
+					<case tag="piste:type" value="fatbike" nameTag="shield_stub_name" additional="shield_fg" rClass=".route.piste.difficulty"/>
+					<apply textOnPath="false" textColor="#01000000" textHaloColor="#01000000">
+						<switch>
+							<case additional="piste:difficulty=novice" textShield="?shield_bg?" icon="?shield_fg?" rClass=".route.piste.difficulty.novice"/>
+							<case additional="piste:difficulty=easy" textShield="?shield_bg?" icon="?shield_fg?" rClass=".route.piste.difficulty.easy"/>
+							<case additional="piste:difficulty=intermediate" textShield="?shield_bg?" icon="?shield_fg?" rClass=".route.piste.difficulty.intermediate"/>
+							<case additional="piste:difficulty=advanced" textShield="?shield_bg?" icon="?shield_fg?" rClass=".route.piste.difficulty.advanced"/>
+							<case additional="piste:difficulty=expert" textShield="?shield_bg?" icon="?shield_fg?" rClass=".route.piste.difficulty.expert"/>
+							<case additional="piste:difficulty=freeride" textShield="?shield_bg?" icon="?shield_fg?" rClass=".route.piste.difficulty.freeride"/>
+							<case additional="piste:difficulty=extreme" textShield="?shield_bg?" icon="?shield_fg?" rClass=".route.piste.difficulty.extreme"/>
+							<case additional="!piste:difficulty" textShield="?shield_bg?" icon="?shield_fg?"/>
+							<case disable="true"/>
+						</switch>
+					</apply>
 				</switch>
 				<switch>
 					<case tag="piste:type" value="downhill" nameTag="piste:name" nameTag2="piste:ref"/>
@@ -11822,6 +11871,17 @@
 				<case maxzoom="13" strokeWidth="1:1"/>
 				<case maxzoom="16" strokeWidth="2:2"/>
 				<case minzoom="17" strokeWidth="3:3"/>
+			</apply>
+			<apply>
+				<switch>
+					<case additional="piste:difficulty=novice" color="$pisteDifficultyNoviceColor" rClass=".route.piste.difficulty.novice"/>
+					<case additional="piste:difficulty=easy" color="$pisteDifficultyEasyColor" rClass=".route.piste.difficulty.easy"/>
+					<case additional="piste:difficulty=intermediate" color="$pisteDifficultyIntermediateColor" rClass=".route.piste.difficulty.intermediate"/>
+					<case additional="piste:difficulty=advanced" color="$pisteDifficultyAdvancedColor" rClass=".route.piste.difficulty.advanced"/>
+					<case additional="piste:difficulty=expert" color="$pisteDifficultyExpertColor" rClass=".route.piste.difficulty.expert"/>
+					<case additional="piste:difficulty=freeride" color="$pisteDifficultyFreerideColor" rClass=".route.piste.difficulty.freeride"/>
+					<case additional="piste:difficulty=extreme" color="$pisteDifficultyExtremeColor" rClass=".route.piste.difficulty.extreme"/>
+				</switch>
 			</apply>
 		</switch>
 
