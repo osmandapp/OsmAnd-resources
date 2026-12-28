@@ -1061,7 +1061,7 @@
 						</apply_if>
 					</switch>
 
-					<!-- The block roads/unclassified/residential copied unchanged from default renderer -->
+					<!-- unclassified and residential -->
 					<switch>
 						<case tag="highway" value="unclassified"/>
 						<case tag="highway" value="residential"/>
@@ -1089,19 +1089,36 @@
 									<case minzoom="16" maxzoom="16" strokeWidth_0="5:8"/>
 									<case minzoom="17" maxzoom="17" strokeWidth_0="7:9"/>
 									<case minzoom="18" maxzoom="18" strokeWidth_0="10:12"/>
-									<case minzoom="19" strokeWidth_0="12:13"/>
+									<case minzoom="19" strokeWidth_0="12:13"/>							
+									<!-- Wider unclassified bridges -->
+									<apply_if tag="highway" value="unclassified">
+										<case minzoom="14" maxzoom="14" strokeWidth_0="1.5:9.5"/>
+										<case minzoom="15" maxzoom="15" strokeWidth_0="3.5:9.5"/>
+										<case minzoom="16" maxzoom="16" strokeWidth_0="6:11"/>
+										<case minzoom="17" maxzoom="17" strokeWidth_0="9:12"/>
+										<case minzoom="18" maxzoom="18" strokeWidth_0="12:15"/>
+										<case minzoom="19" strokeWidth_0="14:16"/>
+									</apply_if>
 									<apply_if nightMode="true" color_0="#ffffff"/>
 								</apply_if>
 							</case>
+							<!-- Wider unclassified highways -->
+							<!-- Unclassified vs. residential:
+								z12:    +0.5dp         (+25%)
+								z13:    +1dp           (+33%)
+								z14-15: +0.5dp +1.5px
+								z16:    +1dp   +3px
+								z17+:   +2dp   +3px
+								Optimized for stronger distinction at low display densities. -->
 							<apply_if tag="highway" value="unclassified">
 								<case minzoom="12" maxzoom="12" strokeWidth="2.5"/>
-								<case minzoom="13" maxzoom="13" strokeWidth="3.5"/>
-								<case minzoom="14" maxzoom="14" strokeWidth="1.5:4"/>
-								<case minzoom="15" maxzoom="15" strokeWidth="3.5:4"/>
-								<case minzoom="16" maxzoom="16" strokeWidth="6:4"/>
-								<case minzoom="17" maxzoom="17" strokeWidth="8:5"/>
-								<case minzoom="18" maxzoom="18" strokeWidth="11:8"/>
-								<case minzoom="19" strokeWidth="13:9"/>
+								<case minzoom="13" maxzoom="13" strokeWidth="4"/>
+								<case minzoom="14" maxzoom="14" strokeWidth="1.5:5.5"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="3.5:5.5"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="6:7"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="9:8"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="12:11"/>
+								<case minzoom="19" strokeWidth="14:12"/>
 							</apply_if>
 							<apply_if nightMode="true" shadowColor="$shadowColorNight"/>
 						</apply>
@@ -1117,7 +1134,7 @@
 						</apply_if>
 					</switch>
 
-					<!-- The block service/living-street/residential copied unchanged from default renderer -->
+					<!-- service/living-street/..., originally copied unchanged from default renderer -->
 					<switch>
 						<case tag="highway" value="service"/>
 						<case tag="highway" value="living_street"/>
@@ -1609,6 +1626,26 @@
 			<apply_if baseAppMode="bicycle" minzoom="14" color="$cyclewayColor" strokeWidth="2" pathEffect="8_4"/>
 			<!-- from default render: Disable cycleways in OpenGL engine if cycleway:left/right is present. This is needed for backward compatibility -->
 			<apply_if engine_v1="false" additional="osmand_cycleway=no" disable="true"/>
+		</switch>
+
+		<!-- Cycleway offsets for wider unclassified roads -->
+		<switch engine_v1="false" baseAppMode="bicycle" minzoom="15">
+			<case tag="osmand_cycleway_unclassified_left" value="true">
+				<apply_if maxzoom="15" hmargin="1.75:2.75"/>
+				<apply_if minzoom="16" maxzoom="16" hmargin="3:3.5"/>
+				<apply_if minzoom="17" maxzoom="17" hmargin="4.5:4"/>
+				<apply_if minzoom="18" maxzoom="18" hmargin="6:5.5"/>
+				<apply_if minzoom="19" hmargin="7:6"/>
+			</case>
+			<case tag="osmand_cycleway_unclassified_right" value="true">
+				<apply_if maxzoom="15" hmargin="-1.75:-2.75"/>
+				<apply_if minzoom="16" maxzoom="16" hmargin="-3:-3.5"/>
+				<apply_if minzoom="17" maxzoom="17" hmargin="-4.5:-4"/>
+				<apply_if minzoom="18" maxzoom="18" hmargin="-6:-5.5"/>
+				<apply_if minzoom="19" hmargin="-7:-6"/>
+			</case>
+			<apply strokeWidth="1:1" pathEffect="8_4"/>
+			<apply color="$cyclewayColor"/>
 		</switch>
 
 		<!-- Contour lines -->
