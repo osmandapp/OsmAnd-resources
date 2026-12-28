@@ -418,6 +418,8 @@
 		<parameter id="prefer_unpaved" name="Prefer unpaved roads" description="Prefer unpaved roads" type="boolean"/>
 		<parameter id="avoid_ferries" name="Avoid ferries" description="Avoid ferries" type="boolean"/>
 		<parameter id="avoid_shuttle_train" name="Avoid Shuttle Trains" description="Avoid Shuttle Trains" type="boolean"/>
+		<parameter id="prefer_curvy" name="Prefer curvy roads" description="Prefer curvy roads" type="boolean" profiles="default,motorcycle"/>
+		<parameter id="prefer_very_curvy" name="Prefer very curvy roads" description="Prefer very curvy roads" type="boolean" profiles="default,motorcycle"/>
 		<parameter id="avoid_motorway" name="Avoid motorways" description="Avoid motorways" type="boolean"/>
 		<parameter id="avoid_tunnels" name="Avoid tunnels" description="Avoid tunnels" type="boolean"/>
 		<parameter id="avoid_borders" name="Avoid border crossing" description="Avoid crossing a border into another country" type="boolean"/>
@@ -1028,6 +1030,46 @@
 			<select value="0.5" t="surface" v="gravel"/>
 			<select value="0.5" t="surface" v="unpaved"/>
 
+			<if param="prefer_curvy">
+				<select value="0.15" t="highway" v="motorway"/>
+				<select value="0.15" t="highway" v="motorway_link"/>
+				<select value="0.4" t="highway" v="trunk"/>
+				<select value="0.4" t="highway" v="trunk_link"/>
+				<select value="1.2" t="curvature" v="4"/>
+				<select value="1.1" t="curvature" v="3"/>
+				<select value="0.95" t="curvature" v="2"/>
+				<select value="0.75" t="curvature" v="1"/>
+				<select value="0.6" t="curvature" v="0"/>
+				<select value="0.6" t="highway" v="primary_link"/>
+				<select value="0.6" t="highway" v="secondary_link"/>
+				<select value="0.6" t="highway" v="tertiary_link"/>
+				<select value="0.4" t="highway" v="residential"/>
+				<select value="0.4" t="highway" v="living_street"/>
+				<select value="0.4" t="highway" v="service"/>
+				<select value="0.4" t="highway" v="track"/>
+				<select value="0.4" t="highway" v="unclassified"/>
+				<select value="0.4" t="highway" v="road"/>
+			</if>
+			<if param="prefer_very_curvy">
+				<select value="0.1" t="highway" v="motorway"/>
+				<select value="0.1" t="highway" v="motorway_link"/>
+				<select value="0.2" t="highway" v="trunk"/>
+				<select value="0.2" t="highway" v="trunk_link"/>
+				<select value="1.4" t="curvature" v="4"/>
+				<select value="1.1" t="curvature" v="3"/>
+				<select value="0.75" t="curvature" v="2"/>
+				<select value="0.45" t="curvature" v="1"/>
+				<select value="0.3" t="curvature" v="0"/>
+				<select value="0.3" t="highway" v="primary_link"/>
+				<select value="0.3" t="highway" v="secondary_link"/>
+				<select value="0.3" t="highway" v="tertiary_link"/>
+				<select value="0.2" t="highway" v="residential"/>
+				<select value="0.2" t="highway" v="living_street"/>
+				<select value="0.2" t="highway" v="service"/>
+				<select value="0.2" t="highway" v="track"/>
+				<select value="0.2" t="highway" v="unclassified"/>
+				<select value="0.2" t="highway" v="road"/>
+			</if>
 			<!-- dedicated motorcycle lane, not an ordinary service road -->
 			<if param="profile_motorcycle">
 				<select value="1" t="motorcycle" v="designated"/>
