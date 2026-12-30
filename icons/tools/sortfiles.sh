@@ -1324,6 +1324,7 @@ icon_alias cross poi_colored_cross
 icon_alias grave poi_colored_grave
 icon_alias storage_tank poi_colored_storage_tank
 icon_alias wastewater_plant poi_colored_wastewater_plant
+icon_alias wastewater_plant_night poi_colored_wastewater_plant_night
 icon_alias water_works poi_colored_water_works
 icon_alias watermill poi_watermill
 icon_alias topo_watermill topo_topo_watermill
