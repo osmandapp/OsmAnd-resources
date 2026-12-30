@@ -108,12 +108,12 @@
 	<renderingConstant name="footwayStrokeWidth" value="3"/>
 	<renderingConstant name="footwayLowZoomStrokeWidth" value="0.5"/>-->
 	<renderingConstant name="sacScaleColor" value="#e23cad"/>
-	<renderingConstant name="sacScaleColorT1" value="#000000"/>
-	<renderingConstant name="sacScaleColorT2" value="#e23cad"/>
-	<renderingConstant name="sacScaleColorT3" value="#e23cad"/>
-	<renderingConstant name="sacScaleColorT4" value="#6000ff"/>
-	<renderingConstant name="sacScaleColorT5" value="#6000ff"/>
-	<renderingConstant name="sacScaleColorT6" value="#6000ff"/>
+	<renderingConstant name="sacScaleColorT1" value="#00b300"/>
+	<renderingConstant name="sacScaleColorT2" value="#0033ff"/>
+	<renderingConstant name="sacScaleColorT3" value="#e60000"/>
+	<renderingConstant name="sacScaleColorT4" value="#a00000"/>
+	<renderingConstant name="sacScaleColorT5" value="#9400d3"/>
+	<renderingConstant name="sacScaleColorT6" value="#ff8c00"/>
 
 	<renderingAttribute name="accessPrivateColor">
 		<case attrColorValue="#ad0b0b"/>
@@ -281,11 +281,33 @@
 					</switch>
 					<apply>
 						<switch alpineHiking="true" minzoom="12" cap_3="BUTT">
-							<case additional="sac_scale=mountain_hiking" color_3="$sacScaleColorT2" pathEffect_3=""/>
-							<case additional="sac_scale=demanding_mountain_hiking" color_3="$sacScaleColorT3" pathEffect_3="10_3"/>
-							<case additional="sac_scale=alpine_hiking" color_3="$sacScaleColorT4" pathEffect_3=""/>
-							<case additional="sac_scale=demanding_alpine_hiking" color_3="$sacScaleColorT5" pathEffect_3="10_3"/>
-							<case additional="sac_scale=difficult_alpine_hiking" color_3="$sacScaleColorT6" pathEffect_3="3_3"/>
+							<switch rClass=".road.alpinehiking.cai">
+								<case additional="cai_scale=t" color_3="$sacScaleColorT1" rClass=".road.alpinehiking.cai.t"/>
+								<case additional="cai_scale=e" color_3="$sacScaleColorT2" rClass=".road.alpinehiking.cai.e"/>
+								<case additional="cai_scale=ee" color_3="$sacScaleColorT3" rClass=".road.alpinehiking.cai.ee"/>
+								<case additional="cai_scale=eai" color_3="$sacScaleColorT4" rClass=".road.alpinehiking.cai.eai"/>
+								<switch rClass=".road.alpinehiking.cai.eea">
+									<case additional="cai_scale=eea"/>
+									<case additional="cai_scale=eea:f"/>
+									<case additional="cai_scale=eea:pd"/>
+									<case additional="cai_scale=eea:d"/>
+									<case additional="cai_scale=eea:md"/>
+									<case additional="cai_scale=eea:e"/>
+									<apply color_3="$sacScaleColorT6"/>
+								</switch>
+							</switch>
+							<case additional="sac_scale=hiking" color_3="$sacScaleColorT1" rClass=".road.alpinehiking.sac.t1"/>
+							<case additional="sac_scale=mountain_hiking" color_3="$sacScaleColorT2" rClass=".road.alpinehiking.sac.t2"/>
+							<case additional="sac_scale=demanding_mountain_hiking" color_3="$sacScaleColorT3" rClass=".road.alpinehiking.sac.t3"/>
+							<case additional="sac_scale=alpine_hiking" color_3="$sacScaleColorT4" rClass=".road.alpinehiking.sac.t4"/>
+							<case additional="sac_scale=demanding_alpine_hiking" color_3="$sacScaleColorT5" rClass=".road.alpinehiking.sac.t5"/>
+							<case additional="sac_scale=difficult_alpine_hiking" color_3="$sacScaleColorT6" rClass=".road.alpinehiking.sac.t6"/>
+							<apply pathEffect_3="">
+								<apply_if additional="trail_visibility=intermediate" pathEffect_3="10_3" rClass=".road.alpinehiking.visibility.intermediate"/>
+								<apply_if additional="trail_visibility=bad" pathEffect_3="5_3" rClass=".road.alpinehiking.visibility.bad"/>
+								<apply_if additional="trail_visibility=horrible" pathEffect_3="3_3" rClass=".road.alpinehiking.visibility.horrible"/>
+								<apply_if additional="trail_visibility=no" pathEffect_3="2_3" rClass=".road.alpinehiking.visibility.no"/>
+							</apply>
 							<apply_if maxzoom="14" strokeWidth_3="2:2" strokeWidth_4="1"/>
 							<apply_if minzoom="15" maxzoom="17" strokeWidth_3="3:3" strokeWidth_4="1.5:1.5"/>
 							<apply_if minzoom="18" strokeWidth_3="4:4" strokeWidth_4="1.5:1.5"/>
