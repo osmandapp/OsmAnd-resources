@@ -56,12 +56,11 @@
 		- shaderColorNight:              334433 (replaces vegetation shaders, and special interest areas like parks, sports areas, etc.)
 		- waterColorNight:               330099
 		- builtUpAreasColorNight:        3b3b3b
-		- buldingColorNight:             685454
+		- buildingColorNight:             685454
 		Roads:
-		- The road brightness levels are aligned with the road priority!
-		- The 'white' roads use 9f9f9f at night to darken high density areas sufficiently.
-		- All other night road colors are unchanged from 'day', for easy recognition!
-		- Some additional dimming (to 80% brightness) is applied for the car profile night view (as the roads are thicker).
+		- Major-road night colors use a balanced luminance hierarchy while preserving recognizable road hues.
+		- Minor filled roads use a separate gray brightness hierarchy.
+		- Road brightness broadly reflects road priority, with color distinctions taking precedence over strict luminance ordering.
 	-->
 
 	<!--
@@ -166,8 +165,7 @@
 		<!-- color_2 used for route direction arrows -->
 		<!-- color_3 used for turn arrows on the route -->
 		<case color="#960000ff" strokeWidth="14" color_3="#2eff00" strokeWidth_3="7" color_2="#bfccff" color_0="#00000000" strokeWidth_0="16">
-			<apply_if nightMode="true" color="#d9ff00ff" color_2="#bfccff" color_0="#ffffff" strokeWidth_0="16"/>
-			<!-- Pre-Modernization: apply_if nightMode="true" color="#b400a0ff"/ -->
+			<apply_if nightMode="true" color="#d900a0ff" color_2="#bfccff" color_0="#ffffff" strokeWidth_0="16"/>
 		</case>
 	</renderingAttribute>
 
@@ -234,20 +232,18 @@
 	<renderingConstant name="motorwayRoadColor0" value="#fe2e2e"/>
 	<renderingConstant name="trunkRoadColor" value="#dcdcdc"/>
 	<renderingConstant name="trunkRoadColor0" value="#fe2e2e"/>
-	<renderingConstant name="trunkRoadColorNight" value="#ffffff"/>
-	<renderingConstant name="trunkRoadColor0Night" value="#fe2e2e"/>
 	<renderingConstant name="primaryRoadColor" value="#ff80a0"/>
 	<renderingConstant name="secondaryRoadColor" value="#ffd080"/>
 	<renderingConstant name="tertiaryRoadColor" value="#ffff80"/>
 
-	<!-- Dimmed road colors for car mode at night (80% Brightness) -->
-	<renderingConstant name="motorwayRoadColorDimmed" value="#c6cc26"/>
-	<renderingConstant name="motorwayRoadColor0Dimmed" value="#cc2626"/>
-	<renderingConstant name="trunkRoadColorDimmed" value="#cccccc"/>
-	<renderingConstant name="trunkRoadColor0Dimmed" value="#cc2626"/>
-	<renderingConstant name="primaryRoadColorDimmed" value="#cc6882"/>
-	<renderingConstant name="secondaryRoadColorDimmed" value="#cca568"/>
-	<renderingConstant name="tertiaryRoadColorDimmed" value="#cccc68"/>
+	<!-- Unified night colors. motorway/trunk ~0.42 luminance, primary ~0.37, secondary/tertiary ~0.35 -->
+	<renderingConstant name="motorwayRoadColorNight" value="#afb422"/>
+	<renderingConstant name="motorwayRoadColor0Night" value="#cc2626"/>
+	<renderingConstant name="trunkRoadColorNight" value="#adadad"/>
+	<renderingConstant name="trunkRoadColor0Night" value="#cc2626"/>
+	<renderingConstant name="primaryRoadColorNight" value="#f77e9e"/>
+	<renderingConstant name="secondaryRoadColorNight" value="#bf9a61"/>
+	<renderingConstant name="tertiaryRoadColorNight" value="#a4a453"/>
 
 	<renderingAttribute name="residentialRoadColor">
 		<case attrColorValue="#ffffff">
@@ -767,9 +763,7 @@
 						<case tag="highway" value="motorway"/>
 						<case tag="highway" value="trunk"/>
 						<apply>
-							<!-- (Car night mode roads Brightness=80% instead of 100%) -->
-							<case baseAppMode="car" tag="highway" value="motorway" nightMode="true" color="$motorwayRoadColorDimmed" color_0="$motorwayRoadColor0Dimmed"/>
-							<case baseAppMode="car" tag="highway" value="trunk" nightMode="true" color="$trunkRoadColorDimmed" color_0="$trunkRoadColor0Dimmed"/>
+							<case tag="highway" value="motorway" nightMode="true" color="$motorwayRoadColorNight" color_0="$motorwayRoadColor0Night"/>
 							<case tag="highway" value="trunk" nightMode="true" color="$trunkRoadColorNight" color_0="$trunkRoadColor0Night"/>
 							<case tag="highway" value="motorway" color="$motorwayRoadColor" color_0="$motorwayRoadColor0"/>
 							<case tag="highway" value="trunk" color="$trunkRoadColor" color_0="$trunkRoadColor0"/>
@@ -849,8 +843,7 @@
 						<case tag="highway" value="motorway_link"/>
 						<case tag="highway" value="trunk_link"/>
 						<apply>
-							<case baseAppMode="car" tag="highway" value="motorway_link" nightMode="true" color="$motorwayRoadColorDimmed" color_0="$motorwayRoadColor0Dimmed"/>
-							<case baseAppMode="car" tag="highway" value="trunk_link" nightMode="true" color="$trunkRoadColorDimmed" color_0="$trunkRoadColor0Dimmed"/>
+							<case tag="highway" value="motorway_link" nightMode="true" color="$motorwayRoadColorNight" color_0="$motorwayRoadColor0Night"/>
 							<case tag="highway" value="trunk_link" nightMode="true" color="$trunkRoadColorNight" color_0="$trunkRoadColor0Night"/>
 							<case tag="highway" value="motorway_link" color="$motorwayRoadColor" color_0="$motorwayRoadColor0"/>
 							<case tag="highway" value="trunk_link" color="$trunkRoadColor" color_0="$trunkRoadColor0"/>
@@ -919,7 +912,7 @@
 						<case tag="highway" value="primary"/>
 						<case tag="highway" value="primary_link"/>
 						<apply>
-							<case baseAppMode="car" nightMode="true" color="$primaryRoadColorDimmed"/>
+							<case nightMode="true" color="$primaryRoadColorNight"/>
 							<case color="$primaryRoadColor"/>
 						</apply>
 						<apply shadowRadius="0.6" shadowColor="$shadowColor" cap="ROUND">
@@ -997,7 +990,7 @@
 						<case tag="highway" value="secondary"/>
 						<case tag="highway" value="secondary_link"/>
 						<apply>
-							<case baseAppMode="car" nightMode="true" color="$secondaryRoadColorDimmed"/>
+							<case nightMode="true" color="$secondaryRoadColorNight"/>
 							<case color="$secondaryRoadColor"/>
 						</apply>
 						<apply shadowRadius="0.6" shadowColor="$shadowColor" cap="ROUND">
@@ -1091,7 +1084,7 @@
 						<case tag="highway" value="tertiary"/>
 						<case tag="highway" value="tertiary_link"/>
 						<apply>
-							<case baseAppMode="car" nightMode="true" color="$tertiaryRoadColorDimmed"/>
+							<case nightMode="true" color="$tertiaryRoadColorNight"/>
 							<case color="$tertiaryRoadColor"/>
 						</apply>
 						<apply shadowRadius="0.6" shadowColor="$shadowColor" cap="ROUND">
