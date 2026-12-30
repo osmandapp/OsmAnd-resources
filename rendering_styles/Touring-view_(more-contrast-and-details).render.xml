@@ -1,3 +1,4 @@
+<?xml version='1.0' encoding='UTF-8'?>
 <renderingStyle name="Touring-view_(more-contrast-and-details).render" depends="default" defaultColor="#f1eae4" version="1">
 
 	<!--
@@ -100,6 +101,22 @@
 			long (10_3) / medium (5_3) / short dashes (3_3) / dotted (2_3) : intermediate / bad / horrible / no trail_visibility
 	-->
 
+	<!--
+	ROAD WIDTH MODERNIZATION (2026-12-29), Width Design Principles:
+		(1) Road and overlay stroke widths use density-independent dp, used 2.5x as reference density.
+		(2) Vertical progression between zooms:
+		- Filled highways use common geometric width progression with growth g=1.30 per z step at zooms 12-19, anchor z14:
+			W(z) = W(14) * 1.30^(z-14)
+		- Single stroke track/path/footway/cycleway/bridleway/steps use conservative g=1.07:
+			W(z) = W(14) * 1.07^(z-14)
+			Profile and designation emphasis is controlled by distinct z14 reference widths. Low-zoom widths and special-purpose rendering rules remain independent.
+		- Shared surface/smoothness/access layer widths for filled roads normalized to g=1.25 from z14.
+		(3) Horizontal progression between highways:
+		- Primarily by color with modest width differences. Unclassified and residential share a color and rely more on width.
+		- Normal-profile z14 reference widths (dp): motorway/trunk outer 11, motorway/trunk link outer 7, primary 9, secondary 8, tertiary 7, unclassified 6, residential 4, service 2.5.
+		- The car profile emphasizes major roads, pedestrian and bicycle profiles emphasize relevant single-stroke ways.
+	-->
+
 
 	<!-- Description blueprint:
 		<string name="plugin_touringview_name">Touring view map style</string>
@@ -144,9 +161,13 @@
 
 	<!-- routeColor contrast higher than in default -->
 	<renderingAttribute name="route">
+		<!-- color used for route line color -->
+		<!-- color_0 used for route line stroke color -->
+		<!-- color_2 used for route direction arrows -->
 		<!-- color_3 used for turn arrows on the route -->
-		<case color="#960000FF" strokeWidth="10:6" color_3="#2EFF00" strokeWidth_3="5:3">
-			<apply_if nightMode="true" color="#b400a0ff"/>
+		<case color="#960000ff" strokeWidth="14" color_3="#2eff00" strokeWidth_3="7" color_2="#bfccff" color_0="#00000000" strokeWidth_0="16">
+			<apply_if nightMode="true" color="#d9ff00ff" color_2="#bfccff" color_0="#ffffff" strokeWidth_0="16"/>
+			<!-- Pre-Modernization: apply_if nightMode="true" color="#b400a0ff"/ -->
 		</case>
 	</renderingAttribute>
 
@@ -391,7 +412,10 @@
 		<case attrColorValue="#e8e8e8"/>
 	</renderingAttribute>
 
-	<!-- This attribute is needed because of motorcar=yes,foot=yes,bicycle=yes access types (see showAccess="true" section). After <case motorcar=yes> we need to restore surface color (because access and surface uses the same color_3 line layer). Downside: renderingAttribute can't be used inside another renderingAttribute. Upside: custom surface types can be added via dependent rendering style without too much copying of code. -->
+	<!-- This attribute is needed because of motorcar=yes,foot=yes,bicycle=yes access types (see showAccess="true" section).
+	     After <case motorcar=yes> we need to restore surface color (because access and surface uses the same color_3 line layer).
+		 Downside: renderingAttribute can't be used inside another renderingAttribute.
+		 Upside: custom surface types can be added via dependent rendering style without too much copying of code. -->
 	<renderingAttribute name="routeInfo_surface">
 		<case additional="surface=unpaved" attrColorValue="$surfaceUnpavedColor" attrStringValue="surface_unpaved"/>
 		<case additional="surface=sand" attrColorValue="$surfaceSandColor" attrStringValue="surface_sand"/>
@@ -715,7 +739,7 @@
 		<switch>
 			<case tag="highway" value="unclassified"/>
 			<case tag="highway" value="residential"/>
-			<apply color="$residentialRoadColor" color_2="$shadowColor" minzoom="12" strokeWidth_2=":1">
+			<apply color="$residentialRoadColor" color_2="$shadowColor" minzoom="12" strokeWidth_2="0.4">
 				<case nightMode="true" color_2="$shadowColorNight"/>
 			</apply>
 		</switch>
@@ -725,7 +749,7 @@
 			<case tag="highway" value="pedestrian"/>
 			<case tag="highway" value="footway"/>
 			<apply>
-				<case minzoom="13" color="$serviceRoadColor" color_2="$shadowColor" strokeWidth_2=":1"/>
+				<case minzoom="13" color="$serviceRoadColor" color_2="$shadowColor" strokeWidth_2="0.4"/>
 			</apply>
 			<apply_if nightMode="true" color_2="$shadowColorNight"/>
 		</switch>
@@ -752,52 +776,70 @@
 						</apply>
 						<apply cap="ROUND">
 							<case minzoom="5" maxzoom="6" strokeWidth="1" strokeWidth_0="3"/>
-							<case minzoom="7" maxzoom="7" strokeWidth="1.3" strokeWidth_0="4"/>
-							<case minzoom="8" maxzoom="8" strokeWidth="1.7" strokeWidth_0="5"/>
+							<case minzoom="7" maxzoom="7" strokeWidth="1.33" strokeWidth_0="4"/>
+							<case minzoom="8" maxzoom="8" strokeWidth="1.67" strokeWidth_0="5"/>
 							<case minzoom="9" maxzoom="9" strokeWidth="2" strokeWidth_0="6"/>
 							<case baseAppMode="car">
 								<!-- Bigger strokewidth for better visibility of road type during navigation -->
-								<case minzoom="10" maxzoom="10" strokeWidth="2.7" strokeWidth_0="8"/>
-								<case minzoom="11" maxzoom="11" strokeWidth="3.3" strokeWidth_0="10"/>
-								<case minzoom="12" maxzoom="12" strokeWidth="4" strokeWidth_0="12"/>
-								<case minzoom="13" maxzoom="13" strokeWidth="5" strokeWidth_0="15"/>
+								<case minzoom="10" maxzoom="10" strokeWidth="2.67" strokeWidth_0="8"/>
+								<case minzoom="11" maxzoom="11" strokeWidth="3.33" strokeWidth_0="10"/>
+								<case minzoom="12" maxzoom="12" strokeWidth="3.55" strokeWidth_0="10.65"/>
+								<case minzoom="13" maxzoom="13" strokeWidth="4.61" strokeWidth_0="13.84"/>
 								<case minzoom="14" maxzoom="14" strokeWidth="6" strokeWidth_0="18"/>
-								<case minzoom="15" maxzoom="15" strokeWidth="8" strokeWidth_0="24"/>
-								<case minzoom="16" strokeWidth="10" strokeWidth_0="30"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="7.8" strokeWidth_0="23.4"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="10.14" strokeWidth_0="30.42"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="13.18" strokeWidth_0="39.55"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="17.14" strokeWidth_0="51.41"/>
+								<case minzoom="19" strokeWidth="22.27" strokeWidth_0="66.83"/>
 							</case>
-							<case minzoom="10" maxzoom="10" strokeWidth="2.3" strokeWidth_0="7"/>
-							<case minzoom="11" maxzoom="11" strokeWidth="2.7" strokeWidth_0="8"/>
-							<case minzoom="12" maxzoom="12" strokeWidth="3" strokeWidth_0="9"/>
-							<case minzoom="13" maxzoom="13" strokeWidth="3.3" strokeWidth_0="10"/>
-							<case minzoom="14" maxzoom="14" strokeWidth="4" strokeWidth_0="12"/>
-							<case minzoom="15" maxzoom="15" strokeWidth="5" strokeWidth_0="15"/>
-							<case minzoom="16" strokeWidth="6.7" strokeWidth_0="20"/>
+							<case minzoom="10" maxzoom="10" strokeWidth="2.33" strokeWidth_0="7"/>
+							<case minzoom="11" maxzoom="11" strokeWidth="2.67" strokeWidth_0="8"/>
+							<case minzoom="12" maxzoom="12" strokeWidth="2.17" strokeWidth_0="6.51"/>
+							<case minzoom="13" maxzoom="13" strokeWidth="2.81" strokeWidth_0="8.46"/>
+							<case minzoom="14" maxzoom="14" strokeWidth="3.67" strokeWidth_0="11"/>
+							<case minzoom="15" maxzoom="15" strokeWidth="4.77" strokeWidth_0="14.3"/>
+							<case minzoom="16" maxzoom="16" strokeWidth="6.19" strokeWidth_0="18.59"/>
+							<case minzoom="17" maxzoom="17" strokeWidth="8.05" strokeWidth_0="24.16"/>
+							<case minzoom="18" maxzoom="18" strokeWidth="10.47" strokeWidth_0="31.42"/>
+							<case minzoom="19" strokeWidth="13.61" strokeWidth_0="40.85"/>
 							<!-- Tunnels and bridges -->
 							<apply>
 								<switch minzoom="14">
 									<case additional="tunnel=yes"/>
 									<case additional="covered=yes"/>
 									<apply pathEffect="6_6" cap="BUTT" pathEffect_0="6_6" color__1="#000000" pathEffect__1="6_6"/>
-									<apply_if minzoom="14" maxzoom="14" strokeWidth__1="12:4"/>
-									<apply_if minzoom="15" maxzoom="15" strokeWidth__1="15:4"/>
-									<apply_if minzoom="16" strokeWidth__1="20:4"/>
+									<apply_if minzoom="14" maxzoom="14" strokeWidth__1="11.6"/>
+									<apply_if minzoom="15" maxzoom="15" strokeWidth__1="14.93"/>
+									<apply_if minzoom="16" maxzoom="16" strokeWidth__1="19.45"/>
+									<apply_if minzoom="17" maxzoom="17" strokeWidth__1="25.07"/>
+									<apply_if minzoom="18" maxzoom="18" strokeWidth__1="32.36"/>
+									<apply_if minzoom="19" strokeWidth__1="41.82"/>
 									<apply_if baseAppMode="car">
-										<apply_if minzoom="14" maxzoom="14" strokeWidth__1="18:4"/>
-										<apply_if minzoom="15" maxzoom="15" strokeWidth__1="24:4"/>
-										<apply_if minzoom="16" strokeWidth__1="30:4"/>
+										<apply_if minzoom="14" maxzoom="14" strokeWidth__1="18.6"/>
+										<apply_if minzoom="15" maxzoom="15" strokeWidth__1="24.03"/>
+										<apply_if minzoom="16" maxzoom="16" strokeWidth__1="31.28"/>
+										<apply_if minzoom="17" maxzoom="17" strokeWidth__1="40.45"/>
+										<apply_if minzoom="18" maxzoom="18" strokeWidth__1="52.35"/>
+										<apply_if minzoom="19" strokeWidth__1="67.81"/>
 									</apply_if>
 									<apply_if nightMode="true" color__1="#ffffff"/>
 								</switch>
 							</apply>
 							<apply_if additional="bridge=yes" color__1="#000000" cap_0="BUTT" cap="SQUARE">
 								<case baseAppMode="car">
-									<case minzoom="14" maxzoom="14" strokeWidth__1="18:4"/>
-									<case minzoom="15" maxzoom="15" strokeWidth__1="24:4"/>
-									<case minzoom="16" strokeWidth__1="30:4"/>
+									<case minzoom="14" maxzoom="14" strokeWidth__1="19.7"/>
+									<case minzoom="15" maxzoom="15" strokeWidth__1="25.17"/>
+									<case minzoom="16" maxzoom="16" strokeWidth__1="32.58"/>
+									<case minzoom="17" maxzoom="17" strokeWidth__1="42.35"/>
+									<case minzoom="18" maxzoom="18" strokeWidth__1="55.05"/>
+									<case minzoom="19" strokeWidth__1="71.58"/>
 								</case>
-								<case minzoom="14" maxzoom="14" strokeWidth__1="12:4"/>
-								<case minzoom="15" maxzoom="15" strokeWidth__1="15:4"/>
-								<case minzoom="16" strokeWidth__1="20:4"/>
+								<case minzoom="14" maxzoom="14" strokeWidth__1="12.7"/>
+								<case minzoom="15" maxzoom="15" strokeWidth__1="16.07"/>
+								<case minzoom="16" maxzoom="16" strokeWidth__1="20.75"/>
+								<case minzoom="17" maxzoom="17" strokeWidth__1="26.99"/>
+								<case minzoom="18" maxzoom="18" strokeWidth__1="35.07"/>
+								<case minzoom="19" strokeWidth__1="45.6"/>
 								<apply_if nightMode="true" color__1="#ffffff"/>
 							</apply_if>
 						</apply>
@@ -816,27 +858,58 @@
 						<apply cap="ROUND">
 							<case minzoom="10" maxzoom="10" strokeWidth="1.5" strokeWidth_0="3"/>
 							<case minzoom="11" maxzoom="11" strokeWidth="2" strokeWidth_0="4"/>
-							<case minzoom="12" maxzoom="12" strokeWidth="3" strokeWidth_0="6"/>
-							<case minzoom="13" maxzoom="13" strokeWidth="4" strokeWidth_0="8"/>
-							<case minzoom="14" maxzoom="14" strokeWidth="5" strokeWidth_0="10"/>
-							<case minzoom="15" maxzoom="15" strokeWidth="6" strokeWidth_0="12"/>
-							<case minzoom="16" strokeWidth="7" strokeWidth_0="14"/>
+							<case baseAppMode="car">
+								<case minzoom="12" maxzoom="12" strokeWidth="2.66" strokeWidth_0="5.33"/>
+								<case minzoom="13" maxzoom="13" strokeWidth="3.46" strokeWidth_0="6.93"/>
+								<case minzoom="14" maxzoom="14" strokeWidth="4.5" strokeWidth_0="9.0"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="5.85" strokeWidth_0="11.7"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="7.6" strokeWidth_0="15.21"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="9.88" strokeWidth_0="19.78"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="12.85" strokeWidth_0="25.7"/>
+								<case minzoom="19" strokeWidth="16.7" strokeWidth_0="33.42"/>
+							</case>
+							<case minzoom="12" maxzoom="12" strokeWidth="2.07" strokeWidth_0="4.14"/>
+							<case minzoom="13" maxzoom="13" strokeWidth="2.69" strokeWidth_0="5.39"/>
+							<case minzoom="14" maxzoom="14" strokeWidth="3.5" strokeWidth_0="7.0"/>
+							<case minzoom="15" maxzoom="15" strokeWidth="4.55" strokeWidth_0="9.1"/>
+							<case minzoom="16" maxzoom="16" strokeWidth="5.92" strokeWidth_0="11.83"/>
+							<case minzoom="17" maxzoom="17" strokeWidth="7.69" strokeWidth_0="15.38"/>
+							<case minzoom="18" maxzoom="18" strokeWidth="9.99" strokeWidth_0="19.99"/>
+							<case minzoom="19" strokeWidth="12.99" strokeWidth_0="25.98"/>
 							<!-- Tunnels and bridges -->
 							<apply>
 								<switch minzoom="14">
 									<case additional="tunnel=yes"/>
 									<case additional="covered=yes"/>
 									<apply pathEffect="4_4" cap="BUTT" pathEffect_0="4_4" color__1="#000000" pathEffect__1="4_4"/>
-									<apply_if minzoom="14" maxzoom="14" strokeWidth__1="10:4"/>
-									<apply_if minzoom="15" maxzoom="15" strokeWidth__1="12:4"/>
-									<apply_if minzoom="16" strokeWidth__1="14:4"/>
+									<apply_if minzoom="14" maxzoom="14" strokeWidth__1="7.6"/>
+									<apply_if minzoom="15" maxzoom="15" strokeWidth__1="9.73"/>
+									<apply_if minzoom="16" maxzoom="16" strokeWidth__1="12.69"/>
+									<apply_if minzoom="17" maxzoom="17" strokeWidth__1="16.27"/>
+									<apply_if minzoom="18" maxzoom="18" strokeWidth__1="20.93"/>
+									<apply_if minzoom="19" strokeWidth__1="26.96"/>
 									<apply_if nightMode="true" color__1="#ffffff"/>
+									<apply_if baseAppMode="car" minzoom="14" maxzoom="14" strokeWidth__1="9.6"/>
+									<apply_if baseAppMode="car" minzoom="15" maxzoom="15" strokeWidth__1="12.33"/>
+									<apply_if baseAppMode="car" minzoom="16" maxzoom="16" strokeWidth__1="16.07"/>
+									<apply_if baseAppMode="car" minzoom="17" maxzoom="17" strokeWidth__1="20.67"/>
+									<apply_if baseAppMode="car" minzoom="18" maxzoom="18" strokeWidth__1="26.64"/>
+									<apply_if baseAppMode="car" minzoom="19" strokeWidth__1="34.4"/>
 								</switch>
 							</apply>
 							<apply_if additional="bridge=yes" color__1="#000000" cap_0="BUTT" cap="SQUARE">
-								<case minzoom="14" maxzoom="14" strokeWidth__1="10:4"/>
-								<case minzoom="15" maxzoom="15" strokeWidth__1="12:4"/>
-								<case minzoom="16" strokeWidth__1="14:4"/>
+								<case baseAppMode="car" minzoom="14" maxzoom="14" strokeWidth__1="10.7"/>
+								<case baseAppMode="car" minzoom="15" maxzoom="15" strokeWidth__1="13.47"/>
+								<case baseAppMode="car" minzoom="16" maxzoom="16" strokeWidth__1="17.37"/>
+								<case baseAppMode="car" minzoom="17" maxzoom="17" strokeWidth__1="22.57"/>
+								<case baseAppMode="car" minzoom="18" maxzoom="18" strokeWidth__1="29.35"/>
+								<case baseAppMode="car" minzoom="19" strokeWidth__1="38.16"/>
+								<case minzoom="14" maxzoom="14" strokeWidth__1="8.7"/>
+								<case minzoom="15" maxzoom="15" strokeWidth__1="10.87"/>
+								<case minzoom="16" maxzoom="16" strokeWidth__1="13.99"/>
+								<case minzoom="17" maxzoom="17" strokeWidth__1="18.17"/>
+								<case minzoom="18" maxzoom="18" strokeWidth__1="23.64"/>
+								<case minzoom="19" strokeWidth__1="30.72"/>
 								<apply_if nightMode="true" color__1="#ffffff"/>
 							</apply_if>
 						</apply>
@@ -849,7 +922,7 @@
 							<case baseAppMode="car" nightMode="true" color="$primaryRoadColorDimmed"/>
 							<case color="$primaryRoadColor"/>
 						</apply>
-						<apply shadowRadius=":1.5" shadowColor="$shadowColor" cap="ROUND">
+						<apply shadowRadius="0.6" shadowColor="$shadowColor" cap="ROUND">
 							<case minzoom="5" maxzoom="6" strokeWidth="1"/>
 							<case minzoom="7" maxzoom="8" strokeWidth="2"/>
 							<case minzoom="9" maxzoom="9" strokeWidth="3" shadowColor="$shadowColorLowZoom"/>
@@ -857,51 +930,63 @@
 								<!-- Bigger strokewidth for better visibility of road type during navigation -->
 								<case minzoom="10" maxzoom="10" strokeWidth="5" shadowColor="$shadowColorLowZoom"/>
 								<case minzoom="11" maxzoom="11" strokeWidth="6" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="12" maxzoom="12" strokeWidth="7" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="13" maxzoom="13" strokeWidth="8" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="14" maxzoom="14" strokeWidth="14"/>
-								<case minzoom="15" maxzoom="15" strokeWidth="18"/>
-								<case minzoom="16" maxzoom="16" strokeWidth="23"/>
-								<case minzoom="17" strokeWidth="27"/>
+								<case minzoom="12" maxzoom="12" strokeWidth="7.1" shadowColor="$shadowColorLowZoom"/>
+								<case minzoom="13" maxzoom="13" strokeWidth="9.23" shadowColor="$shadowColorLowZoom"/>
+								<case minzoom="14" maxzoom="14" strokeWidth="12"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="15.6"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="20.28"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="26.37"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="34.27"/>
+								<case minzoom="19" strokeWidth="44.56"/>
 							</case>
-							<case minzoom="10" maxzoom="10" strokeWidth="3" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="11" maxzoom="11" strokeWidth="4" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="12" maxzoom="12" strokeWidth="5" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="13" maxzoom="13" strokeWidth="7" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="10" maxzoom="10" strokeWidth="3.5" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="11" maxzoom="11" strokeWidth="4.5" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="12" maxzoom="12" strokeWidth="5.33" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="13" maxzoom="13" strokeWidth="6.93" shadowColor="$shadowColorLowZoom"/>
 							<case minzoom="14" maxzoom="14" strokeWidth="9"/>
-							<case minzoom="15" maxzoom="15" strokeWidth="12"/>
-							<case minzoom="16" maxzoom="16" strokeWidth="15"/>
-							<case minzoom="17" strokeWidth="20"/>
+							<case minzoom="15" maxzoom="15" strokeWidth="11.7"/>
+							<case minzoom="16" maxzoom="16" strokeWidth="15.21"/>
+							<case minzoom="17" maxzoom="17" strokeWidth="19.78"/>
+							<case minzoom="18" maxzoom="18" strokeWidth="25.7"/>
+							<case minzoom="19" strokeWidth="33.42"/>
 							<!-- Tunnels and bridges -->
 							<apply>
 								<switch minzoom="14">
 									<case additional="tunnel=yes"/>
 									<case additional="covered=yes"/>
-									<apply pathEffect="4_4" color_0="#000000" pathEffect_0="4_4" shadowRadius=":0" cap="BUTT"/>
-									<apply_if minzoom="14" maxzoom="14" strokeWidth_0="9:4"/>
-									<apply_if minzoom="15" maxzoom="15" strokeWidth_0="12:4"/>
-									<apply_if minzoom="16" maxzoom="16" strokeWidth_0="15:4"/>
-									<apply_if minzoom="17" strokeWidth_0="20:4"/>
+									<apply pathEffect="4_4" color_0="#000000" pathEffect_0="4_4" shadowRadius="0" cap="BUTT"/>
+									<apply_if minzoom="14" maxzoom="14" strokeWidth_0="9.6"/>
+									<apply_if minzoom="15" maxzoom="15" strokeWidth_0="12.33"/>
+									<apply_if minzoom="16" maxzoom="16" strokeWidth_0="16.07"/>
+									<apply_if minzoom="17" maxzoom="17" strokeWidth_0="20.9"/>
+									<apply_if minzoom="18" maxzoom="18" strokeWidth_0="26.87"/>
+									<apply_if minzoom="19" strokeWidth_0="34.64"/>
 									<apply_if baseAppMode="car">
-										<apply_if minzoom="14" maxzoom="14" strokeWidth_0="14:4"/>
-										<apply_if minzoom="15" maxzoom="15" strokeWidth_0="18:4"/>
-										<apply_if minzoom="16" maxzoom="16" strokeWidth_0="23:4"/>
-										<apply_if minzoom="17" strokeWidth_0="27:4"/>
+										<apply_if minzoom="14" maxzoom="14" strokeWidth_0="12.6"/>
+										<apply_if minzoom="15" maxzoom="15" strokeWidth_0="16.23"/>
+										<apply_if minzoom="16" maxzoom="16" strokeWidth_0="21.14"/>
+										<apply_if minzoom="17" maxzoom="17" strokeWidth_0="27.49"/>
+										<apply_if minzoom="18" maxzoom="18" strokeWidth_0="35.44"/>
+										<apply_if minzoom="19" strokeWidth_0="45.77"/>
 									</apply_if>
 									<apply_if nightMode="true" color_0="#ffffff"/>
 								</switch>
 							</apply>
-							<apply_if additional="bridge=yes" color_0="#000000" shadowRadius=":0" cap_0="BUTT" cap="SQUARE">
+							<apply_if additional="bridge=yes" color_0="#000000" shadowRadius="0" cap_0="BUTT" cap="SQUARE">
 								<case baseAppMode="car">
-									<case minzoom="14" maxzoom="14" strokeWidth_0="14:4"/>
-									<case minzoom="15" maxzoom="15" strokeWidth_0="18:4"/>
-									<case minzoom="16" maxzoom="16" strokeWidth_0="23:4"/>
-									<case minzoom="17" strokeWidth_0="27:4"/>
+									<case minzoom="14" maxzoom="14" strokeWidth_0="13.7"/>
+									<case minzoom="15" maxzoom="15" strokeWidth_0="17.37"/>
+									<case minzoom="16" maxzoom="16" strokeWidth_0="22.44"/>
+									<case minzoom="17" maxzoom="17" strokeWidth_0="29.18"/>
+									<case minzoom="18" maxzoom="18" strokeWidth_0="37.94"/>
+									<case minzoom="19" strokeWidth_0="49.31"/>
 								</case>
-								<case minzoom="14" maxzoom="14" strokeWidth_0="9:4"/>
-								<case minzoom="15" maxzoom="15" strokeWidth_0="12:4"/>
-								<case minzoom="16" maxzoom="16" strokeWidth_0="15:4"/>
-								<case minzoom="17" strokeWidth_0="20:4"/>
+								<case minzoom="14" maxzoom="14" strokeWidth_0="10.7"/>
+								<case minzoom="15" maxzoom="15" strokeWidth_0="13.47"/>
+								<case minzoom="16" maxzoom="16" strokeWidth_0="17.37"/>
+								<case minzoom="17" maxzoom="17" strokeWidth_0="22.59"/>
+								<case minzoom="18" maxzoom="18" strokeWidth_0="29.36"/>
+								<case minzoom="19" strokeWidth_0="38.16"/>
 								<apply_if nightMode="true" color_0="#ffffff"/>
 							</apply_if>
 							<apply_if nightMode="true" shadowColor="$shadowColorNight"/>
@@ -915,58 +1000,70 @@
 							<case baseAppMode="car" nightMode="true" color="$secondaryRoadColorDimmed"/>
 							<case color="$secondaryRoadColor"/>
 						</apply>
-						<apply shadowRadius=":1.5" shadowColor="$shadowColor" cap="ROUND">
+						<apply shadowRadius="0.6" shadowColor="$shadowColor" cap="ROUND">
 							<case minzoom="8" maxzoom="8" strokeWidth="1"/>
 							<case minzoom="9" maxzoom="9" strokeWidth="2" shadowColor="$shadowColorLowZoom"/>
 							<case baseAppMode="car">
 								<!-- Bigger strokewidth for better visibility of road type during navigation -->
 								<case minzoom="10" maxzoom="10" strokeWidth="4" shadowColor="$shadowColorLowZoom"/>
 								<case minzoom="11" maxzoom="11" strokeWidth="5" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="12" maxzoom="12" strokeWidth="6" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="13" maxzoom="13" strokeWidth="7" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="14" maxzoom="14" strokeWidth="12"/>
-								<case minzoom="15" maxzoom="15" strokeWidth="17"/>
-								<case minzoom="16" maxzoom="16" strokeWidth="22"/>
-								<case minzoom="17" strokeWidth="26"/>
+								<case minzoom="12" maxzoom="12" strokeWidth="6.21" shadowColor="$shadowColorLowZoom"/>
+								<case minzoom="13" maxzoom="13" strokeWidth="8.08" shadowColor="$shadowColorLowZoom"/>
+								<case minzoom="14" maxzoom="14" strokeWidth="10.5"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="13.65"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="17.75"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="23.07"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="29.98"/>
+								<case minzoom="19" strokeWidth="38.98"/>
 							</case>
-							<case minzoom="10" maxzoom="10" strokeWidth="2" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="11" maxzoom="11" strokeWidth="3" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="12" maxzoom="12" strokeWidth="4" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="13" maxzoom="13" strokeWidth="6" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="10" maxzoom="10" strokeWidth="2.5" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="11" maxzoom="11" strokeWidth="3.5" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="12" maxzoom="12" strokeWidth="4.73" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="13" maxzoom="13" strokeWidth="6.16" shadowColor="$shadowColorLowZoom"/>
 							<case minzoom="14" maxzoom="14" strokeWidth="8"/>
-							<case minzoom="15" maxzoom="15" strokeWidth="10"/>
-							<case minzoom="16" maxzoom="16" strokeWidth="14"/>
-							<case minzoom="17" strokeWidth="19"/>
+							<case minzoom="15" maxzoom="15" strokeWidth="10.4"/>
+							<case minzoom="16" maxzoom="16" strokeWidth="13.52"/>
+							<case minzoom="17" maxzoom="17" strokeWidth="17.57"/>
+							<case minzoom="18" maxzoom="18" strokeWidth="22.85"/>
+							<case minzoom="19" strokeWidth="29.7"/>
 							<!-- Tunnels and bridges -->
 							<apply>
 								<switch minzoom="14">
 									<case additional="tunnel=yes"/>
 									<case additional="covered=yes"/>
-									<apply pathEffect="4_4" color_0="#000000" pathEffect_0="4_4" shadowRadius=":0" cap="BUTT"/>
-									<apply_if minzoom="14" maxzoom="14" strokeWidth_0="8:4"/>
-									<apply_if minzoom="15" maxzoom="15" strokeWidth_0="10:4"/>
-									<apply_if minzoom="16" maxzoom="16" strokeWidth_0="14:4"/>
-									<apply_if minzoom="17" strokeWidth_0="19:4"/>
+									<apply pathEffect="4_4" color_0="#000000" pathEffect_0="4_4" shadowRadius="0" cap="BUTT"/>
+									<apply_if minzoom="14" maxzoom="14" strokeWidth_0="8.6"/>
+									<apply_if minzoom="15" maxzoom="15" strokeWidth_0="11.03"/>
+									<apply_if minzoom="16" maxzoom="16" strokeWidth_0="14.38"/>
+									<apply_if minzoom="17" maxzoom="17" strokeWidth_0="18.7"/>
+									<apply_if minzoom="18" maxzoom="18" strokeWidth_0="24.02"/>
+									<apply_if minzoom="19" strokeWidth_0="30.92"/>
 									<apply_if baseAppMode="car">
-										<apply_if minzoom="14" maxzoom="14" strokeWidth_0="12:4"/>
-										<apply_if minzoom="15" maxzoom="15" strokeWidth_0="17:4"/>
-										<apply_if minzoom="16" maxzoom="16" strokeWidth_0="22:4"/>
-										<apply_if minzoom="17" strokeWidth_0="26:4"/>
+										<apply_if minzoom="14" maxzoom="14" strokeWidth_0="11.1"/>
+										<apply_if minzoom="15" maxzoom="15" strokeWidth_0="14.27"/>
+										<apply_if minzoom="16" maxzoom="16" strokeWidth_0="18.61"/>
+										<apply_if minzoom="17" maxzoom="17" strokeWidth_0="24.2"/>
+										<apply_if minzoom="18" maxzoom="18" strokeWidth_0="31.15"/>
+										<apply_if minzoom="19" strokeWidth_0="40.2"/>
 									</apply_if>
 									<apply_if nightMode="true" color_0="#ffffff"/>
 								</switch>
 							</apply>
-							<apply_if additional="bridge=yes" color_0="#000000" shadowRadius=":0" cap_0="BUTT" cap="SQUARE">
+							<apply_if additional="bridge=yes" color_0="#000000" shadowRadius="0" cap_0="BUTT" cap="SQUARE">
 								<case baseAppMode="car">
-									<case minzoom="14" maxzoom="14" strokeWidth_0="12:4"/>
-									<case minzoom="15" maxzoom="15" strokeWidth_0="17:4"/>
-									<case minzoom="16" maxzoom="16" strokeWidth_0="22:4"/>
-									<case minzoom="17" strokeWidth_0="26:4"/>
+									<case minzoom="14" maxzoom="14" strokeWidth_0="12.2"/>
+									<case minzoom="15" maxzoom="15" strokeWidth_0="15.42"/>
+									<case minzoom="16" maxzoom="16" strokeWidth_0="19.91"/>
+									<case minzoom="17" maxzoom="17" strokeWidth_0="25.89"/>
+									<case minzoom="18" maxzoom="18" strokeWidth_0="33.65"/>
+									<case minzoom="19" strokeWidth_0="43.74"/>
 								</case>
-								<case minzoom="14" maxzoom="14" strokeWidth_0="8:4"/>
-								<case minzoom="15" maxzoom="15" strokeWidth_0="10:4"/>
-								<case minzoom="16" maxzoom="16" strokeWidth_0="14:4"/>
-								<case minzoom="17" strokeWidth_0="19:4"/>
+								<case minzoom="14" maxzoom="14" strokeWidth_0="9.7"/>
+								<case minzoom="15" maxzoom="15" strokeWidth_0="12.17"/>
+								<case minzoom="16" maxzoom="16" strokeWidth_0="15.68"/>
+								<case minzoom="17" maxzoom="17" strokeWidth_0="20.39"/>
+								<case minzoom="18" maxzoom="18" strokeWidth_0="26.5"/>
+								<case minzoom="19" strokeWidth_0="34.45"/>
 								<apply_if nightMode="true" color_0="#ffffff"/>
 							</apply_if>
 							<apply_if nightMode="true" shadowColor="$shadowColorNight"/>
@@ -974,12 +1071,12 @@
 					</switch>
 
 					<!-- Assign strokeWidth for surface, smoothness and access -->
-					<apply_if minzoom="14" maxzoom="14" strokeWidth_2="2.5:2.5" strokeWidth_3="2.5:2.5"/>
-					<apply_if minzoom="15" maxzoom="15" strokeWidth_2="3:3" strokeWidth_3="3:3"/>
-					<apply_if minzoom="16" maxzoom="16" strokeWidth_2="4:4" strokeWidth_3="4:4"/>
-					<apply_if minzoom="17" maxzoom="17" strokeWidth_2="5:5" strokeWidth_3="5:5"/>
-					<apply_if minzoom="18" maxzoom="18" strokeWidth_2="6:6" strokeWidth_3="6:6"/>
-					<apply_if minzoom="19" strokeWidth_2="7:7" strokeWidth_3="7:7"/>
+					<apply_if minzoom="14" maxzoom="14" strokeWidth_2="3.5" strokeWidth_3="3.5"/>
+					<apply_if minzoom="15" maxzoom="15" strokeWidth_2="4.38" strokeWidth_3="4.38"/>
+					<apply_if minzoom="16" maxzoom="16" strokeWidth_2="5.47" strokeWidth_3="5.47"/>
+					<apply_if minzoom="17" maxzoom="17" strokeWidth_2="6.84" strokeWidth_3="6.84"/>
+					<apply_if minzoom="18" maxzoom="18" strokeWidth_2="8.54" strokeWidth_3="8.54"/>
+					<apply_if minzoom="19" strokeWidth_2="10.68" strokeWidth_3="10.68"/>
 
 					<!-- oneway, for OpenGL engine only -->
 					<apply_if engine_v1="false" minzoom="16">
@@ -997,56 +1094,68 @@
 							<case baseAppMode="car" nightMode="true" color="$tertiaryRoadColorDimmed"/>
 							<case color="$tertiaryRoadColor"/>
 						</apply>
-						<apply shadowRadius=":1.5" shadowColor="$shadowColor" cap="ROUND">
+						<apply shadowRadius="0.6" shadowColor="$shadowColor" cap="ROUND">
 							<case baseAppMode="car">
 								<!-- Bigger strokewidth for better visibility of road type during navigation -->
 								<case minzoom="10" maxzoom="10" strokeWidth="3" shadowColor="$shadowColorLowZoom"/>
 								<case minzoom="11" maxzoom="11" strokeWidth="4" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="12" maxzoom="12" strokeWidth="5" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="13" maxzoom="13" strokeWidth="6" shadowColor="$shadowColorLowZoom"/>
-								<case minzoom="14" maxzoom="14" strokeWidth="8"/>
-								<case minzoom="15" maxzoom="15" strokeWidth="16"/>
-								<case minzoom="16" maxzoom="16" strokeWidth="22"/>
-								<case minzoom="17" strokeWidth="26"/>
+								<case minzoom="12" maxzoom="12" strokeWidth="5.33" shadowColor="$shadowColorLowZoom"/>
+								<case minzoom="13" maxzoom="13" strokeWidth="6.93" shadowColor="$shadowColorLowZoom"/>
+								<case minzoom="14" maxzoom="14" strokeWidth="9"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="11.7"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="15.21"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="19.78"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="25.7"/>
+								<case minzoom="19" strokeWidth="33.42"/>
 							</case>
 							<case minzoom="10" maxzoom="10" strokeWidth="2" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="11" maxzoom="11" strokeWidth="2" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="12" maxzoom="12" strokeWidth="3" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="13" maxzoom="13" strokeWidth="4" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="14" maxzoom="14" strokeWidth="6"/>
-							<case minzoom="15" maxzoom="15" strokeWidth="8"/>
-							<case minzoom="16" maxzoom="16" strokeWidth="13"/>
-							<case minzoom="17" strokeWidth="18"/>
+							<case minzoom="11" maxzoom="11" strokeWidth="2.5" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="12" maxzoom="12" strokeWidth="4.14" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="13" maxzoom="13" strokeWidth="5.39" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="14" maxzoom="14" strokeWidth="7"/>
+							<case minzoom="15" maxzoom="15" strokeWidth="9.1"/>
+							<case minzoom="16" maxzoom="16" strokeWidth="11.83"/>
+							<case minzoom="17" maxzoom="17" strokeWidth="15.38"/>
+							<case minzoom="18" maxzoom="18" strokeWidth="19.99"/>
+							<case minzoom="19" strokeWidth="25.98"/>
 							<!-- Tunnels and bridges -->
 							<apply>
 								<switch minzoom="14">
 									<case additional="tunnel=yes"/>
 									<case additional="covered=yes"/>
-									<apply pathEffect="4_4" color_0="#000000" pathEffect_0="4_4" shadowRadius=":0" cap="BUTT"/>
-									<apply_if minzoom="14" maxzoom="14" strokeWidth_0="6:4"/>
-									<apply_if minzoom="15" maxzoom="15" strokeWidth_0="8:4"/>
-									<apply_if minzoom="16" maxzoom="16" strokeWidth_0="13:4"/>
-									<apply_if minzoom="17" strokeWidth_0="18:4"/>
+									<apply pathEffect="4_4" color_0="#000000" pathEffect_0="4_4" shadowRadius="0" cap="BUTT"/>
+									<apply_if minzoom="14" maxzoom="14" strokeWidth_0="7.6"/>
+									<apply_if minzoom="15" maxzoom="15" strokeWidth_0="9.73"/>
+									<apply_if minzoom="16" maxzoom="16" strokeWidth_0="12.69"/>
+									<apply_if minzoom="17" maxzoom="17" strokeWidth_0="16.5"/>
+									<apply_if minzoom="18" maxzoom="18" strokeWidth_0="21.16"/>
+									<apply_if minzoom="19" strokeWidth_0="27.2"/>
 									<apply_if baseAppMode="car">
-										<apply_if minzoom="14" maxzoom="14" strokeWidth_0="8:4"/>
-										<apply_if minzoom="15" maxzoom="15" strokeWidth_0="16:4"/>
-										<apply_if minzoom="16" maxzoom="16" strokeWidth_0="22:4"/>
-										<apply_if minzoom="17" strokeWidth_0="26:4"/>
+										<apply_if minzoom="14" maxzoom="14" strokeWidth_0="9.6"/>
+										<apply_if minzoom="15" maxzoom="15" strokeWidth_0="12.33"/>
+										<apply_if minzoom="16" maxzoom="16" strokeWidth_0="16.07"/>
+										<apply_if minzoom="17" maxzoom="17" strokeWidth_0="20.9"/>
+										<apply_if minzoom="18" maxzoom="18" strokeWidth_0="26.87"/>
+										<apply_if minzoom="19" strokeWidth_0="34.64"/>
 									</apply_if>
 									<apply_if nightMode="true" color_0="#ffffff"/>
 								</switch>
 							</apply>
-							<apply_if additional="bridge=yes" color_0="#000000" shadowRadius=":0" cap_0="BUTT" cap="SQUARE">
+							<apply_if additional="bridge=yes" color_0="#000000" shadowRadius="0" cap_0="BUTT" cap="SQUARE">
 								<case baseAppMode="car">
-									<case minzoom="14" maxzoom="14" strokeWidth_0="8:4"/>
-									<case minzoom="15" maxzoom="15" strokeWidth_0="16:4"/>
-									<case minzoom="16" maxzoom="16" strokeWidth_0="22:4"/>
-									<case minzoom="17" strokeWidth_0="26:4"/>
+									<case minzoom="14" maxzoom="14" strokeWidth_0="10.7"/>
+									<case minzoom="15" maxzoom="15" strokeWidth_0="13.47"/>
+									<case minzoom="16" maxzoom="16" strokeWidth_0="17.37"/>
+									<case minzoom="17" maxzoom="17" strokeWidth_0="22.59"/>
+									<case minzoom="18" maxzoom="18" strokeWidth_0="29.36"/>
+									<case minzoom="19" strokeWidth_0="38.16"/>
 								</case>
-								<case minzoom="14" maxzoom="14" strokeWidth_0="6:4"/>
-								<case minzoom="15" maxzoom="15" strokeWidth_0="8:4"/>
-								<case minzoom="16" maxzoom="16" strokeWidth_0="13:4"/>
-								<case minzoom="17" strokeWidth_0="18:4"/>
+								<case minzoom="14" maxzoom="14" strokeWidth_0="8.7"/>
+								<case minzoom="15" maxzoom="15" strokeWidth_0="10.87"/>
+								<case minzoom="16" maxzoom="16" strokeWidth_0="13.99"/>
+								<case minzoom="17" maxzoom="17" strokeWidth_0="18.19"/>
+								<case minzoom="18" maxzoom="18" strokeWidth_0="23.65"/>
+								<case minzoom="19" strokeWidth_0="30.74"/>
 								<apply_if nightMode="true" color_0="#ffffff"/>
 							</apply_if>
 							<apply_if nightMode="true" shadowColor="$shadowColorNight"/>
@@ -1065,16 +1174,16 @@
 					<switch>
 						<case tag="highway" value="unclassified"/>
 						<case tag="highway" value="residential"/>
-						<apply color="$residentialRoadColor" shadowRadius=":1.5" shadowColor="$shadowColor" cap="ROUND">
-							<case minzoom="12" maxzoom="12" strokeWidth="2" shadowColor="$shadowColorLowZoom"/>
-							<case minzoom="13" maxzoom="13" strokeWidth="3" shadowColor="$shadowColorLowZoom"/>
+						<apply color="$residentialRoadColor" shadowRadius="0.6" shadowColor="$shadowColor" cap="ROUND">
+							<case minzoom="12" maxzoom="12" strokeWidth="2.36" shadowColor="$shadowColorLowZoom"/>
+							<case minzoom="13" maxzoom="13" strokeWidth="3.07" shadowColor="$shadowColorLowZoom"/>
 							<case color_0="#000000">
-								<case minzoom="14" maxzoom="14" strokeWidth="1:4"/>
-								<case minzoom="15" maxzoom="15" strokeWidth="3:4"/>
-								<case minzoom="16" maxzoom="16" strokeWidth="5:4"/>
-								<case minzoom="17" maxzoom="17" strokeWidth="7:5"/>
-								<case minzoom="18" maxzoom="18" strokeWidth="10:8"/>
-								<case minzoom="19" strokeWidth="12:9"/>
+								<case minzoom="14" maxzoom="14" strokeWidth="4.0"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="5.2"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="6.76"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="8.79"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="11.43"/>
+								<case minzoom="19" strokeWidth="14.85"/>
 								<!-- Tunnels and bridges -->
 								<apply>
 									<switch>
@@ -1083,43 +1192,35 @@
 										<apply pathEffect="4_4" cap="BUTT"/>
 									</switch>
 								</apply>
-								<apply_if additional="bridge=yes" shadowRadius=":0" cap="SQUARE" cap_0="BUTT">
-									<case minzoom="14" maxzoom="14" strokeWidth_0="1:8"/>
-									<case minzoom="15" maxzoom="15" strokeWidth_0="3:8"/>
-									<case minzoom="16" maxzoom="16" strokeWidth_0="5:8"/>
-									<case minzoom="17" maxzoom="17" strokeWidth_0="7:9"/>
-									<case minzoom="18" maxzoom="18" strokeWidth_0="10:12"/>
-									<case minzoom="19" strokeWidth_0="12:13"/>
+								<apply_if additional="bridge=yes" shadowRadius="0" cap="SQUARE" cap_0="BUTT">
+									<case minzoom="14" maxzoom="14" strokeWidth_0="5.7"/>
+									<case minzoom="15" maxzoom="15" strokeWidth_0="6.97"/>
+									<case minzoom="16" maxzoom="16" strokeWidth_0="8.92"/>
+									<case minzoom="17" maxzoom="17" strokeWidth_0="11.6"/>
+									<case minzoom="18" maxzoom="18" strokeWidth_0="14.35"/>
+									<case minzoom="19" strokeWidth_0="17.89"/>
 									<!-- Wider unclassified bridges -->
 									<apply_if tag="highway" value="unclassified">
-										<case minzoom="14" maxzoom="14" strokeWidth_0="3:8"/>
-										<case minzoom="15" maxzoom="15" strokeWidth_0="3.5:10.5"/>
-										<case minzoom="16" maxzoom="16" strokeWidth_0="6:11"/>
-										<case minzoom="17" maxzoom="17" strokeWidth_0="9:12"/>
-										<case minzoom="18" maxzoom="18" strokeWidth_0="12:15"/>
-										<case minzoom="19" strokeWidth_0="14:16"/>
+										<case minzoom="14" maxzoom="14" strokeWidth_0="7.7"/>
+										<case minzoom="15" maxzoom="15" strokeWidth_0="9.57"/>
+										<case minzoom="16" maxzoom="16" strokeWidth_0="12.31"/>
+										<case minzoom="17" maxzoom="17" strokeWidth_0="15.99"/>
+										<case minzoom="18" maxzoom="18" strokeWidth_0="20.06"/>
+										<case minzoom="19" strokeWidth_0="25.32"/>
 									</apply_if>
 									<apply_if nightMode="true" color_0="#ffffff"/>
 								</apply_if>
 							</case>
 							<!-- Wider unclassified roads -->
-							<!-- Unclassified vs. residential:
-								z12:    +1dp           (+50%)
-								z13:    +1dp           (+33%)
-								z14:    +2dp
-								z15:    +0.5dp +2.5px
-								z16:    +1dp   +3px
-								z17+:   +2dp   +3px
-								Optimized for stronger distinction at low display densities. -->
 							<apply_if tag="highway" value="unclassified">
-								<case minzoom="12" maxzoom="12" strokeWidth="3"/>
-								<case minzoom="13" maxzoom="13" strokeWidth="4"/>
-								<case minzoom="14" maxzoom="14" strokeWidth="3:4"/>
-								<case minzoom="15" maxzoom="15" strokeWidth="3.5:6.5"/>
-								<case minzoom="16" maxzoom="16" strokeWidth="6:7"/>
-								<case minzoom="17" maxzoom="17" strokeWidth="9:8"/>
-								<case minzoom="18" maxzoom="18" strokeWidth="12:11"/>
-								<case minzoom="19" strokeWidth="14:12"/>
+								<case minzoom="12" maxzoom="12" strokeWidth="3.55"/>
+								<case minzoom="13" maxzoom="13" strokeWidth="4.61"/>
+								<case minzoom="14" maxzoom="14" strokeWidth="6.0"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="7.8"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="10.14"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="13.18"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="17.14"/>
+								<case minzoom="19" strokeWidth="22.27"/>
 							</apply_if>
 							<apply_if nightMode="true" shadowColor="$shadowColorNight"/>
 						</apply>
@@ -1142,15 +1243,15 @@
 						<case tag="highway" value="pedestrian"/>
 						<case tag="highway" value="services"/>
 						<case tag="highway" value="rest_area"/>
-						<apply color="$serviceRoadColor" shadowRadius=":1.5" shadowColor="$shadowColor" cap="ROUND">
-							<case minzoom="13" maxzoom="13" strokeWidth="2" shadowColor="$shadowColorLowZoom"/>
+						<apply color="$serviceRoadColor" shadowRadius="0.6" shadowColor="$shadowColor" cap="ROUND">
+							<case minzoom="13" maxzoom="13" strokeWidth="1.92" shadowColor="$shadowColorLowZoom"/>
 							<case color_0="#000000">
-								<case minzoom="14" maxzoom="14" strokeWidth="1:2"/>
-								<case minzoom="15" maxzoom="15" strokeWidth="2:2"/>
-								<case minzoom="16" maxzoom="16" strokeWidth="3:2"/>
-								<case minzoom="17" maxzoom="17" strokeWidth="4:4"/>
-								<case minzoom="18" maxzoom="18" strokeWidth="6:5"/>
-								<case minzoom="19" strokeWidth="8:6"/>
+								<case minzoom="14" maxzoom="14" strokeWidth="2.5"/>
+								<case minzoom="15" maxzoom="15" strokeWidth="3.25"/>
+								<case minzoom="16" maxzoom="16" strokeWidth="4.23"/>
+								<case minzoom="17" maxzoom="17" strokeWidth="5.49"/>
+								<case minzoom="18" maxzoom="18" strokeWidth="7.14"/>
+								<case minzoom="19" strokeWidth="9.28"/>
 								<!-- Tunnels and bridges -->
 								<apply>
 									<switch>
@@ -1159,13 +1260,13 @@
 										<apply pathEffect="4_4" cap="BUTT"/>
 									</switch>
 								</apply>
-								<apply_if additional="bridge=yes" shadowRadius=":0" cap="SQUARE" cap_0="BUTT">
-									<case minzoom="14" maxzoom="14" strokeWidth_0="1:6"/>
-									<case minzoom="15" maxzoom="15" strokeWidth_0="2:6"/>
-									<case minzoom="16" maxzoom="16" strokeWidth_0="3:6"/>
-									<case minzoom="17" maxzoom="17" strokeWidth_0="4:8"/>
-									<case minzoom="18" maxzoom="18" strokeWidth_0="6:9"/>
-									<case minzoom="19" strokeWidth_0="8:10"/>
+								<apply_if additional="bridge=yes" shadowRadius="0" cap="SQUARE" cap_0="BUTT">
+									<case minzoom="14" maxzoom="14" strokeWidth_0="4.2"/>
+									<case minzoom="15" maxzoom="15" strokeWidth_0="5.02"/>
+									<case minzoom="16" maxzoom="16" strokeWidth_0="6.39"/>
+									<case minzoom="17" maxzoom="17" strokeWidth_0="8.3"/>
+									<case minzoom="18" maxzoom="18" strokeWidth_0="10.06"/>
+									<case minzoom="19" strokeWidth_0="12.32"/>
 									<apply_if nightMode="true" color_0="#ffffff"/>
 								</apply_if>
 							</case>
@@ -1179,12 +1280,12 @@
 					</switch>
 
 					<!-- Assign strokeWidth for surface, smoothness and access -->
-					<apply_if minzoom="14" maxzoom="14" strokeWidth_2="1.9:1.9" strokeWidth_3="1.9:1.9"/>
-					<apply_if minzoom="15" maxzoom="15" strokeWidth_2="2.5:2.5" strokeWidth_3="2.5:2.5"/>
-					<apply_if minzoom="16" maxzoom="16" strokeWidth_2="3:3" strokeWidth_3="3:3"/>
-					<apply_if minzoom="17" maxzoom="17" strokeWidth_2="4:4" strokeWidth_3="4:4"/>
-					<apply_if minzoom="18" maxzoom="18" strokeWidth_2="4.7:4.7" strokeWidth_3="4.7:4.7"/>
-					<apply_if minzoom="19" strokeWidth_2="5.7:5.7" strokeWidth_3="5.7:5.7"/>
+					<apply_if minzoom="14" maxzoom="14" strokeWidth_2="3.5" strokeWidth_3="3.5"/>
+					<apply_if minzoom="15" maxzoom="15" strokeWidth_2="4.38" strokeWidth_3="4.38"/>
+					<apply_if minzoom="16" maxzoom="16" strokeWidth_2="5.47" strokeWidth_3="5.47"/>
+					<apply_if minzoom="17" maxzoom="17" strokeWidth_2="6.84" strokeWidth_3="6.84"/>
+					<apply_if minzoom="18" maxzoom="18" strokeWidth_2="8.54" strokeWidth_3="8.54"/>
+					<apply_if minzoom="19" strokeWidth_2="10.68" strokeWidth_3="10.68"/>
 
 					<!-- oneway, for OpenGL engine only -->
 					<apply_if engine_v1="false" minzoom="16">
@@ -1239,18 +1340,32 @@
 							<case baseAppMode="pedestrian">
 								<case minzoom="12" maxzoom="12" strokeWidth_5="1.4"/>
 								<case minzoom="13" maxzoom="13" strokeWidth_5="2"/>
-								<case minzoom="14" strokeWidth_5="3"/>
+								<case minzoom="14" maxzoom="14" strokeWidth_5="3"/>
+								<case minzoom="15" maxzoom="15" strokeWidth_5="3.21"/>
+								<case minzoom="16" maxzoom="16" strokeWidth_5="3.43"/>
+								<case minzoom="17" maxzoom="17" strokeWidth_5="3.68"/>
+								<case minzoom="18" maxzoom="18" strokeWidth_5="3.93"/>
+								<case minzoom="19" strokeWidth_5="4.21"/>
 							</case>
 							<case baseAppMode="bicycle">
 								<case minzoom="12" maxzoom="12" strokeWidth_5="1.4"/>
 								<case minzoom="13" maxzoom="13" strokeWidth_5="2"/>
-								<case minzoom="14" strokeWidth_5="3"/>
+								<case minzoom="14" maxzoom="14" strokeWidth_5="3"/>
+								<case minzoom="15" maxzoom="15" strokeWidth_5="3.21"/>
+								<case minzoom="16" maxzoom="16" strokeWidth_5="3.43"/>
+								<case minzoom="17" maxzoom="17" strokeWidth_5="3.68"/>
+								<case minzoom="18" maxzoom="18" strokeWidth_5="3.93"/>
+								<case minzoom="19" strokeWidth_5="4.21"/>
 							</case>
 							<case baseAppMode="car" minzoom="13" maxzoom="13" strokeWidth_5="0.7"/>
 							<case minzoom="12" maxzoom="12" strokeWidth_5="0.7"/>
 							<case minzoom="13" maxzoom="13" strokeWidth_5="1"/>
-							<case minzoom="14" maxzoom="14" strokeWidth_5="2"/>
-							<case minzoom="15" strokeWidth_5="2.5"/>
+							<case minzoom="14" maxzoom="14" strokeWidth_5="2.2"/>
+							<case minzoom="15" maxzoom="15" strokeWidth_5="2.35"/>
+							<case minzoom="16" maxzoom="16" strokeWidth_5="2.52"/>
+							<case minzoom="17" maxzoom="17" strokeWidth_5="2.70"/>
+							<case minzoom="18" maxzoom="18" strokeWidth_5="2.88"/>
+							<case minzoom="19" strokeWidth_5="3.09"/>
 						</apply>
 					</apply>
 				</switch>
@@ -1278,14 +1393,29 @@
 								<!-- pedestrian emphasis -->
 								<case minzoom="12" maxzoom="12" strokeWidth_5="1.4"/>
 								<case minzoom="13" maxzoom="13" strokeWidth_5="2"/>
-								<case minzoom="14" strokeWidth_5="3"/>
+								<case minzoom="14" maxzoom="14" strokeWidth_5="3"/>
+								<case minzoom="15" maxzoom="15" strokeWidth_5="3.21"/>
+								<case minzoom="16" maxzoom="16" strokeWidth_5="3.43"/>
+								<case minzoom="17" maxzoom="17" strokeWidth_5="3.68"/>
+								<case minzoom="18" maxzoom="18" strokeWidth_5="3.93"/>
+								<case minzoom="19" strokeWidth_5="4.21"/>
 							</case>
 							<case baseAppMode="bicycle">
 								<case minzoom="12" maxzoom="13" strokeWidth_5="0.7"/>
-								<case minzoom="14" strokeWidth_5="1"/>
+								<case minzoom="14" maxzoom="14" strokeWidth_5="1"/>
+								<case minzoom="15" maxzoom="15" strokeWidth_5="1.07"/>
+								<case minzoom="16" maxzoom="16" strokeWidth_5="1.14"/>
+								<case minzoom="17" maxzoom="17" strokeWidth_5="1.23"/>
+								<case minzoom="18" maxzoom="18" strokeWidth_5="1.31"/>
+								<case minzoom="19" strokeWidth_5="1.4"/>
 							</case>
 							<case baseAppMode="car">
-								<case minzoom="14" strokeWidth_5="1"/>
+								<case minzoom="14" maxzoom="14" strokeWidth_5="1"/>
+								<case minzoom="15" maxzoom="15" strokeWidth_5="1.07"/>
+								<case minzoom="16" maxzoom="16" strokeWidth_5="1.14"/>
+								<case minzoom="17" maxzoom="17" strokeWidth_5="1.23"/>
+								<case minzoom="18" maxzoom="18" strokeWidth_5="1.31"/>
+								<case minzoom="19" strokeWidth_5="1.4"/>
 							</case>
 							<case minzoom="12" maxzoom="12" strokeWidth_5="0.7"/>
 							<case minzoom="13" strokeWidth_5="1"/>
@@ -1295,11 +1425,27 @@
 						<!-- (1) If path/footway has no designation -> black/red native color stays -->
 
 						<!-- (2) Bicycle profile + bicycle=designated -> blue (with emphasis) -->
-						<apply_if baseAppMode="bicycle" additional="bicycle=designated" minzoom="12" color_5="$cyclewayColor" strokeWidth_5="2" pathEffect_5="8_4"/>
+						<apply_if baseAppMode="bicycle" additional="bicycle=designated" minzoom="12" color_5="$cyclewayColor" pathEffect_5="8_4">
+							<apply_if maxzoom="13" strokeWidth_5="2"/>
+							<apply_if minzoom="14" maxzoom="14" strokeWidth_5="2"/>
+							<apply_if minzoom="15" maxzoom="15" strokeWidth_5="2.14"/>
+							<apply_if minzoom="16" maxzoom="16" strokeWidth_5="2.29"/>
+							<apply_if minzoom="17" maxzoom="17" strokeWidth_5="2.45"/>
+							<apply_if minzoom="18" maxzoom="18" strokeWidth_5="2.62"/>
+							<apply_if minzoom="19" strokeWidth_5="2.81"/>
+						</apply_if>
 
 						<!-- (3) Non-bicycle profile + bicycle=designated -> blue (no emphasis) -->
 						<apply_if baseAppMode="pedestrian" additional="bicycle=designated" minzoom="12" maxzoom="12" color_5="$cyclewayColor" strokeWidth_5="0.7"/>
-						<apply_if baseAppMode="pedestrian" additional="bicycle=designated" minzoom="13" color_5="$cyclewayColor" strokeWidth_5="1"/>
+						<apply_if baseAppMode="pedestrian" additional="bicycle=designated" minzoom="13" color_5="$cyclewayColor">
+							<apply_if maxzoom="13" strokeWidth_5="1"/>
+							<apply_if minzoom="14" maxzoom="14" strokeWidth_5="1"/>
+							<apply_if minzoom="15" maxzoom="15" strokeWidth_5="1.07"/>
+							<apply_if minzoom="16" maxzoom="16" strokeWidth_5="1.14"/>
+							<apply_if minzoom="17" maxzoom="17" strokeWidth_5="1.23"/>
+							<apply_if minzoom="18" maxzoom="18" strokeWidth_5="1.31"/>
+							<apply_if minzoom="19" strokeWidth_5="1.4"/>
+						</apply_if>
 						<apply_if baseAppMode="default" additional="bicycle=designated" minzoom="12" color_5="$cyclewayColor"/>
 						<apply_if baseAppMode="public_transport" additional="bicycle=designated" minzoom="12" color_5="$cyclewayColor"/>
 
@@ -1308,14 +1454,14 @@
 						<apply_if baseAppMode="pedestrian" additional="foot=designated" tag="highway" value="path" minzoom="12">
 							<!-- Restore pedestrian emphasis -->
 							<case minzoom="12" maxzoom="12" color_5="$pathColor" strokeWidth_5="1.4"/>
-							<case minzoom="13" maxzoom="13"	color_5="$pathColor" strokeWidth_5="2"/>
-							<case minzoom="14" color_5="$pathColor" strokeWidth_5="3"/>
+							<case minzoom="13" maxzoom="13" color_5="$pathColor" strokeWidth_5="2"/>
+							<case minzoom="14" color_5="$pathColor"/>
 							<apply_if nightMode="true" color_5="$pathColorNight"/>
 						</apply_if>
 						<apply_if baseAppMode="pedestrian" additional="foot=designated" tag="highway" value="footway" minzoom="12">
 							<case minzoom="12" maxzoom="12" color_5="$footwayColor" strokeWidth_5="1.4"/>
-							<case minzoom="13" maxzoom="13"	color_5="$footwayColor" strokeWidth_5="2"/>
-							<case minzoom="14" color_5="$footwayColor" strokeWidth_5="3"/>
+							<case minzoom="13" maxzoom="13" color_5="$footwayColor" strokeWidth_5="2"/>
+							<case minzoom="14" color_5="$footwayColor"/>
 						</apply_if>
 						<!-- default -->
 						<apply_if baseAppMode="default" additional="foot=designated" tag="highway" value="path" minzoom="12">
@@ -1357,7 +1503,12 @@
 						<apply>
 							<case minzoom="12" maxzoom="12" strokeWidth_5="1.4"/>
 							<case minzoom="13" maxzoom="13" strokeWidth_5="2"/>
-							<case minzoom="14" strokeWidth_5="3"/>
+							<case minzoom="14" maxzoom="14" strokeWidth_5="3"/>
+							<case minzoom="15" maxzoom="15" strokeWidth_5="3.21"/>
+							<case minzoom="16" maxzoom="16" strokeWidth_5="3.43"/>
+							<case minzoom="17" maxzoom="17" strokeWidth_5="3.68"/>
+							<case minzoom="18" maxzoom="18" strokeWidth_5="3.93"/>
+							<case minzoom="19" strokeWidth_5="4.21"/>
 						</apply>
 
 						<!-- 2023-07 CAI scheme support (applies mostly to the entire relation!). Falls back to SAC where no CAI tagging -->
@@ -1396,8 +1547,18 @@
 					<apply color_5="$footwayColor" pathEffect_5="1_2" color="$null">
 						<case baseAppMode="pedestrian" minzoom="12" maxzoom="12" strokeWidth_5="1.4"/>
 						<case baseAppMode="pedestrian" minzoom="13" maxzoom="13" strokeWidth_5="3"/>
-						<case baseAppMode="pedestrian" minzoom="14" strokeWidth_5="4" pathEffect_5="2_2"/>
-						<case minzoom="14" strokeWidth_5="4"/>
+						<case baseAppMode="pedestrian" minzoom="14" maxzoom="14" strokeWidth_5="4" pathEffect_5="2_2"/>
+						<case baseAppMode="pedestrian" minzoom="15" maxzoom="15" strokeWidth_5="4.28" pathEffect_5="2_2"/>
+						<case baseAppMode="pedestrian" minzoom="16" maxzoom="16" strokeWidth_5="4.58" pathEffect_5="2_2"/>
+						<case baseAppMode="pedestrian" minzoom="17" maxzoom="17" strokeWidth_5="4.9" pathEffect_5="2_2"/>
+						<case baseAppMode="pedestrian" minzoom="18" maxzoom="18" strokeWidth_5="5.24" pathEffect_5="2_2"/>
+						<case baseAppMode="pedestrian" minzoom="19" strokeWidth_5="5.61" pathEffect_5="2_2"/>
+						<case minzoom="14" maxzoom="14" strokeWidth_5="4"/>
+						<case minzoom="15" maxzoom="15" strokeWidth_5="4.28"/>
+						<case minzoom="16" maxzoom="16" strokeWidth_5="4.58"/>
+						<case minzoom="17" maxzoom="17" strokeWidth_5="4.9"/>
+						<case minzoom="18" maxzoom="18" strokeWidth_5="5.24"/>
+						<case minzoom="19" strokeWidth_5="5.61"/>
 					</apply>
 				</switch>
 
@@ -1406,8 +1567,18 @@
 					<apply color_5="$cyclewayColor" pathEffect_5="8_4" color="$null">
 						<case baseAppMode="bicycle" minzoom="12" maxzoom="12" strokeWidth_5="1.4"/>
 						<case baseAppMode="bicycle" minzoom="13" maxzoom="13" strokeWidth_5="2"/>
-						<case baseAppMode="bicycle" minzoom="14" strokeWidth_5="3"/>
-						<case baseAppMode="pedestrian" minzoom="14" strokeWidth_5="2"/>
+						<case baseAppMode="bicycle" minzoom="14" maxzoom="14" strokeWidth_5="3"/>
+						<case baseAppMode="bicycle" minzoom="15" maxzoom="15" strokeWidth_5="3.21"/>
+						<case baseAppMode="bicycle" minzoom="16" maxzoom="16" strokeWidth_5="3.43"/>
+						<case baseAppMode="bicycle" minzoom="17" maxzoom="17" strokeWidth_5="3.68"/>
+						<case baseAppMode="bicycle" minzoom="18" maxzoom="18" strokeWidth_5="3.93"/>
+						<case baseAppMode="bicycle" minzoom="19" strokeWidth_5="4.21"/>
+						<case baseAppMode="pedestrian" minzoom="14" maxzoom="14" strokeWidth_5="2"/>
+						<case baseAppMode="pedestrian" minzoom="15" maxzoom="15" strokeWidth_5="2.14"/>
+						<case baseAppMode="pedestrian" minzoom="16" maxzoom="16" strokeWidth_5="2.29"/>
+						<case baseAppMode="pedestrian" minzoom="17" maxzoom="17" strokeWidth_5="2.45"/>
+						<case baseAppMode="pedestrian" minzoom="18" maxzoom="18" strokeWidth_5="2.62"/>
+						<case baseAppMode="pedestrian" minzoom="19" strokeWidth_5="2.81"/>
 						<case minzoom="12" maxzoom="12" strokeWidth_5="0.7"/>
 						<case minzoom="13" strokeWidth_5="1"/>
 					</apply>
@@ -1418,19 +1589,24 @@
 					<apply color_5="$bridlewayColor" pathEffect_5="8_4" color="$null">
 						<case baseAppMode="pedestrian" minzoom="12" maxzoom="12" strokeWidth_5="1.4"/>
 						<case baseAppMode="pedestrian" minzoom="13" maxzoom="13" strokeWidth_5="2"/>
-						<case baseAppMode="pedestrian" minzoom="14" strokeWidth_5="3"/>
+						<case baseAppMode="pedestrian" minzoom="14" maxzoom="14" strokeWidth_5="3"/>
+						<case baseAppMode="pedestrian" minzoom="15" maxzoom="15" strokeWidth_5="3.21"/>
+						<case baseAppMode="pedestrian" minzoom="16" maxzoom="16" strokeWidth_5="3.43"/>
+						<case baseAppMode="pedestrian" minzoom="17" maxzoom="17" strokeWidth_5="3.68"/>
+						<case baseAppMode="pedestrian" minzoom="18" maxzoom="18" strokeWidth_5="3.93"/>
+						<case baseAppMode="pedestrian" minzoom="19" strokeWidth_5="4.21"/>
 						<case minzoom="12" maxzoom="12" strokeWidth_5="0.7"/>
 						<case minzoom="13" strokeWidth_5="1"/>
 					</apply>
 				</switch>
 
 				<!-- Assign strokeWidth for surface, smoothness and access -->
-				<apply_if minzoom="14" maxzoom="14" strokeWidth_2="3:3" strokeWidth_3="3:3" pathEffect_3="2_9"/>
-				<apply_if minzoom="15" maxzoom="15" strokeWidth_2="3:3" strokeWidth_3="3:3" pathEffect_3="2_10"/>
-				<apply_if minzoom="16" maxzoom="16" strokeWidth_2="3.7:3.7" strokeWidth_3="3.7:3.7" pathEffect_3="3_12"/>
-				<apply_if minzoom="17" maxzoom="17" strokeWidth_2="4.5:4.5" strokeWidth_3="4.5:4.5" pathEffect_3="4_17"/>
-				<apply_if minzoom="18" maxzoom="18" strokeWidth_2="5:5" strokeWidth_3="5:5" pathEffect_3="4_25"/>
-				<apply_if minzoom="19" strokeWidth_2="6.5:6.5" strokeWidth_3="6.5:6.5" pathEffect_3="5_30"/>
+				<apply_if minzoom="14" maxzoom="14" strokeWidth_2="3.5" strokeWidth_3="3.5" pathEffect_3="2_9"/>
+				<apply_if minzoom="15" maxzoom="15" strokeWidth_2="4.38" strokeWidth_3="4.38" pathEffect_3="2_10"/>
+				<apply_if minzoom="16" maxzoom="16" strokeWidth_2="5.47" strokeWidth_3="5.47" pathEffect_3="3_12"/>
+				<apply_if minzoom="17" maxzoom="17" strokeWidth_2="6.84" strokeWidth_3="6.84" pathEffect_3="4_17"/>
+				<apply_if minzoom="18" maxzoom="18" strokeWidth_2="8.54" strokeWidth_3="8.54" pathEffect_3="4_25"/>
+				<apply_if minzoom="19" strokeWidth_2="10.68" strokeWidth_3="10.68" pathEffect_3="5_30"/>
 
 				<!-- showSurfaces -->
 				<apply_if showSurfaces="true" color_3="$routeInfo_surface" cap_3="SQUARE"/>
@@ -1440,13 +1616,23 @@
 					<switch minzoom="14">
 						<case additional="tunnel=yes"/>
 						<case additional="covered=yes"/>
-						<apply_if nightMode="true" color_0="#9F9F9F" strokeWidth_0="4:1" pathEffect_0="3_3" color__1="#ffffff" strokeWidth__1="4:2.5" pathEffect__1="3_3"/>
-						<apply_if color_0="#ffffff" strokeWidth_0="4:1" pathEffect_0="3_3" color__1="#000000" strokeWidth__1="4:2.5" pathEffect__1="3_3"/>
+						<apply_if color_0="#ffffff" strokeWidth_0="4.4" pathEffect_0="3_3" color__1="#000000" strokeWidth__1="5" pathEffect__1="3_3"/>
+						<apply_if nightMode="true" color_0="#9F9F9F" strokeWidth_0="4.4" pathEffect_0="3_3" color__1="#ffffff" strokeWidth__1="5" pathEffect__1="3_3"/>
 					</switch>
 				</apply>
 				<apply_if additional="bridge=yes">
-					<case nightMode="true" minzoom="14" color_0="#9F9F9F" strokeWidth_0="4:1" color__1="#ffffff" strokeWidth__1="4:2.5"/>
-					<case minzoom="14" color_0="#ffffff" strokeWidth_0="4:1" color__1="#000000" strokeWidth__1="4:2.5"/>
+					<case nightMode="true" minzoom="14" maxzoom="14" color_0="#9F9F9F" strokeWidth_0="4.4" color__1="#ffffff" strokeWidth__1="5"/>
+					<case nightMode="true" minzoom="15" maxzoom="15" color_0="#9F9F9F" strokeWidth_0="4.71" color__1="#ffffff" strokeWidth__1="5.35"/>
+					<case nightMode="true" minzoom="16" maxzoom="16" color_0="#9F9F9F" strokeWidth_0="5.04" color__1="#ffffff" strokeWidth__1="5.72"/>
+					<case nightMode="true" minzoom="17" maxzoom="17" color_0="#9F9F9F" strokeWidth_0="5.39" color__1="#ffffff" strokeWidth__1="6.13"/>
+					<case nightMode="true" minzoom="18" maxzoom="18" color_0="#9F9F9F" strokeWidth_0="5.77" color__1="#ffffff" strokeWidth__1="6.55"/>
+					<case nightMode="true" minzoom="19" color_0="#9F9F9F" strokeWidth_0="6.17" color__1="#ffffff" strokeWidth__1="7.01"/>
+					<case minzoom="14" maxzoom="14" color_0="#ffffff" strokeWidth_0="4.4" color__1="#000000" strokeWidth__1="5"/>
+					<case minzoom="15" maxzoom="15" color_0="#ffffff" strokeWidth_0="4.71" color__1="#000000" strokeWidth__1="5.35"/>
+					<case minzoom="16" maxzoom="16" color_0="#ffffff" strokeWidth_0="5.04" color__1="#000000" strokeWidth__1="5.72"/>
+					<case minzoom="17" maxzoom="17" color_0="#ffffff" strokeWidth_0="5.39" color__1="#000000" strokeWidth__1="6.13"/>
+					<case minzoom="18" maxzoom="18" color_0="#ffffff" strokeWidth_0="5.77" color__1="#000000" strokeWidth__1="6.55"/>
+					<case minzoom="19" color_0="#ffffff" strokeWidth_0="6.17" color__1="#000000" strokeWidth__1="7.01"/>
 				</apply_if>
 
 				<!-- oneway, for OpenGL engine only -->
@@ -1477,13 +1663,13 @@
 						<case baseAppMode="car" additional="toll:motorcar=yes" color_3="$tollColor"/>
 						<case baseAppMode="car" additional="toll:motorcar=no"/>
 						<case additional="toll=yes" color_3="$tollColor"/>
-						<apply_if strokeWidth_3="2:2" pathEffect_3="1_7"/>
-						<apply_if minzoom="14" maxzoom="14" strokeWidth_3="2:2" pathEffect_3="1_8"/>
-						<apply_if minzoom="15" maxzoom="15" strokeWidth_3="3:3"/>
-						<apply_if minzoom="16" maxzoom="16" strokeWidth_3="3.7:3.7"/>
-						<apply_if minzoom="17" maxzoom="17" strokeWidth_3="4.5:4.5"/>
-						<apply_if minzoom="18" maxzoom="18" strokeWidth_3="5:5"/>
-						<apply_if minzoom="19" strokeWidth_3="6.5:6.5"/>
+						<apply_if strokeWidth_3="2.8" pathEffect_3="1_7"/>
+						<apply_if minzoom="14" maxzoom="14" strokeWidth_3="2.8" pathEffect_3="1_8"/>
+						<apply_if minzoom="15" maxzoom="15" strokeWidth_3="3.5"/>
+						<apply_if minzoom="16" maxzoom="16" strokeWidth_3="4.38"/>
+						<apply_if minzoom="17" maxzoom="17" strokeWidth_3="5.47"/>
+						<apply_if minzoom="18" maxzoom="18" strokeWidth_3="6.84"/>
+						<apply_if minzoom="19" strokeWidth_3="8.54"/>
 					</switch>
 
 					<switch minzoom="15" showAccess="true">
@@ -1632,20 +1818,20 @@
 		<!-- Cycleway offsets for wider unclassified roads -->
 		<switch engine_v1="false" baseAppMode="bicycle" minzoom="15">
 			<case tag="osmand_cycleway_unclassified_left" value="true">
-				<apply_if maxzoom="15" hmargin="1.75:3.25"/>
-				<apply_if minzoom="16" maxzoom="16" hmargin="3:3.5"/>
-				<apply_if minzoom="17" maxzoom="17" hmargin="4.5:4"/>
-				<apply_if minzoom="18" maxzoom="18" hmargin="6:5.5"/>
-				<apply_if minzoom="19" hmargin="7:6"/>
+				<apply_if maxzoom="15" hmargin="4.5"/>
+				<apply_if minzoom="16" maxzoom="16" hmargin="5.67"/>
+				<apply_if minzoom="17" maxzoom="17" hmargin="7.18"/>
+				<apply_if minzoom="18" maxzoom="18" hmargin="9.17"/>
+				<apply_if minzoom="19" hmargin="11.74"/>
 			</case>
 			<case tag="osmand_cycleway_unclassified_right" value="true">
-				<apply_if maxzoom="15" hmargin="-1.75:-3.25"/>
-				<apply_if minzoom="16" maxzoom="16" hmargin="-3:-3.5"/>
-				<apply_if minzoom="17" maxzoom="17" hmargin="-4.5:-4"/>
-				<apply_if minzoom="18" maxzoom="18" hmargin="-6:-5.5"/>
-				<apply_if minzoom="19" hmargin="-7:-6"/>
+				<apply_if maxzoom="15" hmargin="-4.5"/>
+				<apply_if minzoom="16" maxzoom="16" hmargin="-5.67"/>
+				<apply_if minzoom="17" maxzoom="17" hmargin="-7.18"/>
+				<apply_if minzoom="18" maxzoom="18" hmargin="-9.17"/>
+				<apply_if minzoom="19" hmargin="-11.74"/>
 			</case>
-			<apply strokeWidth="1:1" pathEffect="8_4"/>
+			<apply strokeWidth="1.4" pathEffect="8_4"/>
 			<apply color="$cyclewayColor"/>
 		</switch>
 
