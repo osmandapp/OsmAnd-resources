@@ -767,6 +767,19 @@ message RouteData {
 
 }
 
+// How to pass from road "from" to road "to": connection of lanes and corrections of the turn
+message LaneConnectivity {
+	// indexes in IdTable
+	required int32 from = 1;
+	required int32 to = 2;
+	repeated int32 via = 3; // roads between from and to in the order of travel, empty if from and to share a point
+	// key, value, key, value... unknown keys are ignored
+	// l - lanes "1:1|2:2,(3)" as in the OSM tag connectivity, numbered from left to right in the direction of travel
+	// i - "1" ignore turn:lanes of the road from
+	// m - "1" mute the turn: it is shown but not spoken
+	repeated string tags = 4;
+}
+
 message OsmAndRoutingIndex {
 	required string name = 1;
 	repeated RouteEncodingRule rules = 2;
@@ -807,6 +820,7 @@ message OsmAndRoutingIndex {
 		repeated RouteData dataObjects = 6;
 		repeated RestrictionData restrictions = 7;
 		optional StringTable stringTable = 8;
+		repeated LaneConnectivity laneConnectivity = 9;
 
 	}
 }
