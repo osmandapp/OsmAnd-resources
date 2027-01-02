@@ -566,8 +566,39 @@
 	<text>
 		<!-- TravelGpx track name/ref/shield -->
 		<!-- Note: route=segment is used for GPX-in-OBF only, not for OSM routes -->
+		<!-- Short name/ref (1-3 characters) is framed in the track color -->
+		<switch minzoom="9" tag="route" value="segment" additional="!shield_bg" textSize="12" textBold="true" textMinDistance="10" textOrder="2">
+			<switch additional="!shield_fg">
+				<case nameTag="" textLength="1" textColor="#ffffff" textShield="osmc_red_bg"/>
+				<case nameTag="" textLength="2" textColor="#ffffff" textShield="osmc_red_bg"/>
+				<case nameTag="" textLength="3" textSize="10" textColor="#ffffff" textShield="osmc_red_bg"/>
+				<case nameTag="ref" textLength="1" textColor="#ffffff" textShield="osmc_red_bg"/>
+				<case nameTag="ref" textLength="2" textColor="#ffffff" textShield="osmc_red_bg"/>
+				<case nameTag="ref" textLength="3" textSize="10" textColor="#ffffff" textShield="osmc_red_bg"/>
+				<apply>
+					<apply_if additional="track_color=white" textShield="osmc_white_bg" textColor="#000000"/>
+					<apply_if additional="track_color=gray" textShield="osmc_gray_bg"/>
+					<apply_if additional="track_color=orange" textShield="osmc_orange_bg"/>
+					<apply_if additional="track_color=brown" textShield="osmc_brown_bg"/>
+					<apply_if additional="track_color=darkyellow" textShield="osmc_yellow_bg" textColor="#000000"/>
+					<apply_if additional="track_color=yellow" textShield="osmc_yellow_bg" textColor="#000000"/>
+					<apply_if additional="track_color=lightgreen" textShield="osmc_green_bg"/>
+					<apply_if additional="track_color=green" textShield="osmc_green_bg"/>
+					<apply_if additional="track_color=lightblue" textShield="osmc_blue_bg"/>
+					<apply_if additional="track_color=blue" textShield="osmc_blue_bg"/>
+					<apply_if additional="track_color=purple" textShield="osmc_purple_bg"/>
+					<apply_if additional="track_color=black" textShield="osmc_black_bg"/>
+				</apply>
+			</switch>
+		</switch>
 		<switch minzoom="12" tag="route" value="segment" textSize="11" textMinDistance="60" textOrder="2">
-			<case nameTag="" textOnPath="true" textColor="#0078ff" textHaloColor="#ccebf4ff" textHaloRadius="1"/>
+			<case nameTag="" textOnPath="true" textColor="#0078ff" textHaloColor="#ccebf4ff" textHaloRadius="1">
+				<apply_if textLength="4" textOnPath="false"/>
+				<apply_if textLength="5" textOnPath="false"/>
+				<apply_if textLength="6" textOnPath="false"/>
+				<apply_if textLength="7" textOnPath="false"/>
+				<apply_if textLength="8" textOnPath="false"/>
+			</case>
 
 			<!-- TravelGpx relation track icons (use tiny text size for icon-captions which are not based on shield_text) -->
 			<case additional="shield_fg" nameTag="shield_text" textShield="?shield_bg?" icon="?shield_fg?" icon_2="?shield_fg_2?"/>
@@ -579,15 +610,8 @@
 			<case additional="shield_bg" nameTag="ref" textShield="?shield_bg?" icon="?shield_fg?" icon_2="?shield_fg_2?"/>
 			<case additional="shield_bg" nameTag="shield_stub_name" textShield="?shield_bg?" icon="?shield_fg?" icon_2="?shield_fg_2?" textSize="1"/>
 
-			<!-- TravelGpx usual shields (based on textLength) -->
-			<case nameTag="ref" textOnPath="false" textColor="#404040" textShield="yellow_square_9_road_shield">
-				<apply_if textLength="1" textShield="yellow_hexagon_3_road_shield"/>
-				<apply_if textLength="2" textShield="yellow_hexagon_4_road_shield"/>
-				<apply_if textLength="3" textShield="yellow_hexagon_5_road_shield"/>
-				<apply_if textLength="4" textShield="yellow_square_6_road_shield"/>
-				<apply_if textLength="5" textShield="yellow_square_7_road_shield"/>
-				<apply_if textLength="6" textShield="yellow_square_8_road_shield"/>
-			</case>
+			<!-- TravelGpx long ref without shield -->
+			<case nameTag="ref" textOnPath="false" textColor="#0078ff" textHaloColor="#ccebf4ff" textHaloRadius="1"/>
 
 			<!-- TravelGpx shield_textcolor (osmc_textcolor) -->
 			<apply_if additional="shield_textcolor=red" textColor="$osmcRedTextColor"/>
@@ -609,11 +633,7 @@
 
 		<!-- TravelGpx point name -->
 		<switch>
-			<case minzoom="11" tag="route" value="point" nameTag="" textWrapWidth="25" textHaloRadius="1" textColor="#0078ff" textHaloColor="#ccebf4ff" textOrder="1" textDy="2">
-				<case maxzoom="11" textSize="10"/>
-				<case maxzoom="12" textSize="11"/>
-				<case maxzoom="13" textSize="12"/>
-				<case minzoom="14" textSize="13"/>
+			<case minzoom="14" tag="route" value="point" nameTag="" textWrapWidth="25" textHaloRadius="1" textColor="#0078ff" textHaloColor="#ccebf4ff" textOrder="1" textDy="2" textSize="13">
 				<apply_if nightMode="true" textColor="#dddddd" textHaloColor="#66000000"/>
 			</case>
 		</switch>
@@ -902,7 +922,7 @@
 
 	<point>
 		<!-- TravelGpx point icon -->
-		<switch minzoom="11" tag="route" value="point" icon="osmand_fav" iconOrder="1">
+		<switch minzoom="13" tag="route" value="point" icon="osmand_fav" iconOrder="1">
 			<!--<case additional="background=octagon">
                 there are not enough shield icons for the octagon shape
             </case>-->
@@ -995,9 +1015,15 @@
 
 	<line>
 		<!-- TravelGpx track -->
-		<switch minzoom="11" tag="route" value="segment" color="$redColor" cap="ROUND">
+		<switch minzoom="9" tag="route" value="segment" color="$redColor" color_0="#ffffff" cap="ROUND">
 			<!-- TravelGpx track width -->
-			<case strokeWidth="2"/> <!-- width=thin is considered as default -->
+			<!-- width=thin is considered as default -->
+			<case maxzoom="9" strokeWidth="2.5" strokeWidth_0="4.5"/>
+			<case maxzoom="11" strokeWidth="3" strokeWidth_0="5.5"/>
+			<case maxzoom="13" strokeWidth="4" strokeWidth_0="7"/>
+			<case strokeWidth="5" strokeWidth_0="8"/>
+			<apply_if nightMode="true" color_0="#202020"/>
+			<apply_if additional="translucent_line_colors=yes" color_0="$null"/>
 			<apply>
 				<apply_if additional="width=medium">
 					<apply_if minzoom="3" maxzoom="5" strokeWidth="1"/>
