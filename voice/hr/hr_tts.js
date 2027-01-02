@@ -202,7 +202,43 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + " " + distance(dist, "nom") + (tts ? ", " : " ") + dictionary["time"] + " " + time(timeVal) + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist, grm_case) {
+	var words = {
+		"around_1_mile_nom": "približno jedna nautička milja",
+		"around_1_mile_gen": "približno jedne nautičke milje",
+		"around_1_mile_acc": "približno jednu nautičku milju",
+		"mile_nom": "nautička milja",
+		"mile_gen": "nautičke milje",
+		"mile_acc": "nautičku milju",
+		"miles": "nautičkih milja",
+		"miles_2-4": "nautičke milje",
+		"tenths_of_a_mile": "desetina nautičke milje",
+		"tenths_of_a_mile_2-4": "desetine nautičke milje"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist, grm_case);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist, grm_case) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist, grm_case);
+	}
 	var kms = Math.round(dist/1000.0);
 	var miles = Math.round(dist/1609.3);
 	switch (metricConst) {

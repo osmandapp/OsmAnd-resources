@@ -357,7 +357,40 @@ function getStreetType(street) {
 	}
 }
 
+function nautical_distance(dist, declension) {
+	var words = {
+		"tenths_of_a_mile": "kümnendikku meremiili",
+		"around_1_mile": "umbes üks meremiil",
+		"miles": "meremiili",
+		"of_1_tenth_of_a_mile": "ühe kümnendiku meremiili",
+		"of_tenths_of_a_mile": "kümnendiku meremiili",
+		"of_around_1_mile": "umbes ühe meremiili",
+		"of_miles": "meremiili"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist, declension);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist, declension) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist, declension);
+	}
 	switch (metricConst) {
 		case "km-m":
 			if (dist < 17 ) {

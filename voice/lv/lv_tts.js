@@ -162,7 +162,39 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + " " + distance(dist, "2") + (tts ? ", " : " ") + dictionary["time"] + " " + time(timeVal) + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist, declension) {
+	var words = {
+		"tenths_of_a_mile_1": "desmitdaļas jūras jūdzes",
+		"tenths_of_a_mile_2": "desmitdaļas jūras jūdzes",
+		"around_1_mile_1": "apmēram vienu jūras jūdzi",
+		"around_1_mile_2": "apmēram vienu jūras jūdzi",
+		"miles_1": "jūras jūdzes",
+		"miles_2": "jūras jūdzes"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist, declension);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist, declension) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist, declension);
+	}
 	switch (metricConst) {
 		case "km-m":
 			if (dist < 17 ) {

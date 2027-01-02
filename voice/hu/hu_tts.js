@@ -162,7 +162,39 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + " " + distance(dist, "nom") + (tts ? ", " : " ") + dictionary["time"] + " " + time(timeVal) + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist, declension) {
+	var words = {
+		"tenths_of_a_mile_nom": "tized tengeri mérföld",
+		"tenths_of_a_mile_acc": "tized tengeri mérföldet",
+		"around_1_mile_nom": "körülbelül egy tengeri mérföld",
+		"around_1_mile_acc": "körülbelül egy tengeri mérföldet",
+		"miles_nom": "tengeri mérföld",
+		"miles_acc": "tengeri mérföldet"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist, declension);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist, declension) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist, declension);
+	}
 	switch (metricConst) {
 		case "km-m":
 			if (dist < 17 ) {

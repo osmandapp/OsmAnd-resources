@@ -192,7 +192,39 @@ function route_new_calc(dist, timeVal) {
     return dictionary["route_is"] + " " + distance(dist, "accusative", false) + " " + dictionary["time"] + " " + time(timeVal) + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist, declension, isWorkaround) {
+	var words = {
+		"tenths_of_a_mile_accusative": "dźesaćiny mórskeje mile",
+		"tenths_of_a_mile_locative": "dźesaćinach mórskeje mile",
+		"around_1_mile_accusative": "něhdźe mórsku milu",
+		"around_1_mile_locative": "něhdźe jednej mórskej mili",
+		"miles_accusative": "mórskich milow",
+		"miles_locative": "mórskich milach"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist, declension, isWorkaround);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist, declension, isWorkaround) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist, declension, isWorkaround);
+	}
     var accusative = declension == "accusative";
     switch (metricConst) {
         case "km-m":

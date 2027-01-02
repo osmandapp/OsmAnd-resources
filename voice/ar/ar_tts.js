@@ -414,7 +414,41 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + " " + distance(dist, "acc") + (tts ? "، " : " ") + dictionary["time"] + " " + time(timeVal, "acc") + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist, grm_case) {
+	var words = {
+		"1_tenth_of_a_mile": "عُشْر ميل بحري",
+		"2_tenths_of_a_mile": "عُشْرَي ميل بحري",
+		"tenths_of_a_mile": "أعْشار ميل بحري",
+		"around_1_mile": "حوالي ميل بحري واحِد",
+		"around_2_miles": "حوالي ميلَيْنِ بحريَّيْنِ",
+		"2_miles": "ميلَين بحريَّين",
+		"mile": "ميل بحري",
+		"miles": "أميال بحرية"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 245 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 245);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist, grm_case);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist, grm_case) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist, grm_case);
+	}
 	var kms = Math.round(dist/1000.0);
 	var mls = Math.round(dist/1609.3);
     var ft =  Math.round(2*dist/100.0/0.3048)*50;

@@ -214,7 +214,36 @@ function route_new_calc(dist, timeVal) {
 	return dictionary["route_is"] + (tts ? ": " : " ") + distance(dist) + (tts ? ". " : " ") + dictionary["time"] + (tts ? ": " : " ") + time(timeVal) + (tts ? ". " : " ");
 }
 
+function nautical_distance(dist) {
+	var words = {
+		"around_1_mile": "aproximadament una milla nàutica",
+		"miles": "milles nàutiques",
+		"tenths_of_a_mile": "dècimes de milla nàutica"
+	};
+	var metrics = metricConst;
+	var miles = {};
+	if (dist < (metrics == "nm-f" ? 320 : 1300)) {
+		metricConst = metrics.replace("nm", "mi");
+	} else {
+		metricConst = "mi-f";
+		dist = Math.max(dist*1609.3/1852, 320);
+		for (var key in words) {
+			miles[key] = dictionary[key];
+			dictionary[key] = tts ? words[key] : miles[key];
+		}
+	}
+	var result = distance(dist);
+	for (var key in miles) {
+		dictionary[key] = miles[key];
+	}
+	metricConst = metrics;
+	return result;
+}
+
 function distance(dist) {
+	if (metricConst && metricConst.indexOf("nm-") == 0) {
+		return nautical_distance(dist);
+	}
 	switch (metricConst) {
 		case "km-m":
 			if (dist < 17 ) {
