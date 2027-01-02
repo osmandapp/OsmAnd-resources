@@ -5535,7 +5535,9 @@
 					<apply_if minzoom="13" maxzoom="13" textSize="13"/>
 					<apply_if minzoom="14" textSize="14"/>
 				</switch>
-				<case minzoom="17" tag="railway" value="subway_entrance" nameTag="" nameTag2="ref" textSize="13"/>
+				<case minzoom="17" tag="railway" value="subway_entrance" nameTag="" nameTag2="ref" textSize="13">
+					<apply_if baseAppMode="car" moreDetailed="false" maxzoom="17" disable="true"/>
+				</case>
 				<apply textColor="$subwayTextDefaultColor" textWrapWidth="25" textHaloRadius="$textHaloRadius" textBold="true" textOrder="1"/>
 				<apply_if additional="color_red" textColor="$subwayTextRedColor"/>
 				<apply_if additional="color_brown" textColor="$subwayTextBrownColor"/>
@@ -5588,6 +5590,7 @@
 			<switch hidePOILabels="false" >
 				<case minzoom="16" tag="railway" value="subway_entrance" nameTag="" nameTag2="ref" textSize="12" textColor="$subwayEntranceTextColor" textHaloColor="#ffffff" textHaloRadius="$textHaloRadius" textBold="true" textWrapWidth="25" textOrder="75"/>
 				<apply_if minzoom="17" textSize="13"/>
+				<apply_if baseAppMode="car" moreDetailed="false" maxzoom="17" disable="true"/>
 				<apply_if engine_v1="true" textDy="2"/>
 				<apply_if nightMode="true" textColor="$subwayEntranceTextColorNight" textHaloColor="#bb4563a7"/>
 			</switch>
@@ -6666,7 +6669,9 @@
 						<case minzoom="14" tag="highway" value="services" icon="highway_services" iconOrder="60" />
 						<case minzoom="15" tag="highway" value="rest_area" icon="rest_area" />
 						<case minzoom="14" tag="amenity" value="fuel" icon="amenity_fuel" />
-						<case minzoom="15" tag="amenity" value="charging_station" icon="charging_station" />
+						<case minzoom="15" tag="amenity" value="charging_station" icon="charging_station">
+							<apply_if moreDetailed="false" maxzoom="16" icon=""/>
+						</case>
 						<case minzoom="16" tag="amenity" value="car_pooling" icon="car_pooling" />
 						<case minzoom="16" tag="amenity" value="car_rental" icon="amenity_car_rental" />
 						<case minzoom="16" tag="amenity" value="car_sharing" icon="amenity_car_sharing" />
@@ -6678,14 +6683,22 @@
 						<case minzoom="15" tag="barrier" value="border_control" icon="barrier_border_control" iconOrder="140"/>
 						<case minzoom="16" tag="shop" value="car_repair" icon="shop_car_repair">
 							<case additional="service=tyres" icon="service_tyres"/>
+							<apply_if moreDetailed="false" maxzoom="16" icon=""/>
 						</case>
-						<case minzoom="16" tag="shop" value="car_parts" icon="shop_car_parts"/>
-						<case minzoom="16" tag="shop" value="tyres" icon="tyres"/>
+						<case minzoom="16" tag="shop" value="car_parts" icon="shop_car_parts">
+							<apply_if moreDetailed="false" maxzoom="16" icon=""/>
+						</case>
+						<case minzoom="16" tag="shop" value="tyres" icon="tyres">
+							<apply_if moreDetailed="false" maxzoom="16" icon=""/>
+						</case>
 						<case minzoom="16" tag="amenity" value="car_wash" icon="amenity_car_wash">
 							<case additional="self_service=yes" icon="car_wash_self_service"/>
+							<apply_if moreDetailed="false" maxzoom="16" icon=""/>
 						</case>
 						<case minzoom="16" tag="amenity" value="vehicle_ramp" icon="amenity_vehicle_ramp" />
-						<case minzoom="16" tag="amenity" value="vehicle_inspection" icon="vehicle_inspection" />
+						<case minzoom="16" tag="amenity" value="vehicle_inspection" icon="vehicle_inspection">
+							<apply_if moreDetailed="false" maxzoom="16" icon=""/>
+						</case>
 						<apply_if nightMode="true" shield="gray_round_night_shield"/>
 					</switch>
 				</switch>
@@ -7192,7 +7205,9 @@
 					</apply_if>
 				</case>
 				<case minzoom="18" tag="highway" value="steps" icon="osmand_steps" iconVisibleSize="8" iconOrder="165"/>
-				<case minzoom="17" tag="osmand_highway" value="steps" icon="osmand_steps" iconVisibleSize="8" iconOrder="165"/>
+				<case minzoom="17" tag="osmand_highway" value="steps" icon="osmand_steps" iconVisibleSize="8" iconOrder="165">
+					<apply_if baseAppMode="car" moreDetailed="false" maxzoom="17" icon=""/>
+				</case>
 				<case minzoom="16" tag="ladder" value="yes" icon="ladder"/>
 				<case minzoom="16" tag="highway" value="via_ferrata" icon="via_ferrata_map" shield="via_ferrata_shield"/>
 				<case minzoom="16" tag="osmand_highway" value="via_ferrata" icon="via_ferrata_map" shield="via_ferrata_shield"/>
@@ -7237,6 +7252,7 @@
 					</switch>
 					<case minzoom="16" tag="amenity" value="motorcycle_parking" icon="amenity_motorcycle_parking" iconVisibleSize="32" iconOrder="152" >
 						<case additional="fee=yes" icon="amenity_motorcycle_parking_paid"/>
+						<apply_if baseAppMode="car" moreDetailed="false" maxzoom="17" icon=""/>
 					</case>
 					<case minzoom="20" tag="amenity" value="parking_space" additional="disabled=yes" icon="amenity_parking_disabled" iconOrder="155" />
 					<apply_if nightMode="true" shield="blue_round_night_shield" iconVisibleSize="50"/>
@@ -7351,6 +7367,7 @@
 					<case shield="blue_square_shield" intersectionSizeFactor="1">
 						<apply_if nightMode="true" shield="blue_square_night_shield"/>
 					</case>
+					<apply_if baseAppMode="car" moreDetailed="false" maxzoom="16" icon=""/>
 				</case>
 
 				<switch minzoom="10" tag="aeroway" value="aerodrome" >
@@ -7430,8 +7447,12 @@
 					<case additional="information=route_marker" icon="information_route_marker" shield="information_route_marker_shield"/>
 				</case>
 				<switch iconOrder="85">
-					<case minzoom="$picnicSiteIconMinZoom" tag="tourism" value="picnic_site" icon="tourism_picnic_site" shield="picnic_shield"/>
-					<case minzoom="$picnicSiteIconMinZoom" tag="leisure" value="picnic_table" icon="tourism_picnic_site" shield="picnic_shield"/>
+					<case minzoom="$picnicSiteIconMinZoom" tag="tourism" value="picnic_site" icon="tourism_picnic_site" shield="picnic_shield">
+						<apply_if baseAppMode="car" moreDetailed="false" maxzoom="17" icon=""/>
+					</case>
+					<case minzoom="$picnicSiteIconMinZoom" tag="leisure" value="picnic_table" icon="tourism_picnic_site" shield="picnic_shield">
+						<apply_if baseAppMode="car" moreDetailed="false" maxzoom="17" icon=""/>
+					</case>
 					<apply_if moreDetailed="false" maxzoom="15" icon="" shield=""/>
 				</switch>
 				<case minzoom="17" tag="leisure" value="firepit" icon="firepit" shield="firepit_shield">
